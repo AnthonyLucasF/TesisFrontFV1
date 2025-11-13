@@ -1,0 +1,114 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="materiasprimas"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{id == 0 ? 'Nuevo ' : 'Editar '}}Materia Prima</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <!-- Item para Lote de la Materia Prima -->
+    <ion-item>
+      <ion-label position="stacked">Lote:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_codigo"
+        placeholder="Lote de la Materia Prima"></ion-input>
+    </ion-item>
+
+    <!-- Item para Esado del camarón -->
+    <ion-item>
+      <ion-label position="stacked">Estado:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.tipo_id"></ion-input>
+    </ion-item>
+
+    <!-- Item para Proveedor -->
+    <ion-item>
+      <ion-label position="stacked">Proveedor:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.proveedor_id"></ion-input>
+    </ion-item>
+
+    <!-- Item para Vehículo -->
+    <ion-item>
+      <ion-label position="stacked">Vehículo:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.vehiculo_id"></ion-input>
+    </ion-item>
+
+    <!-- Item para Chofer -->
+    <ion-item>
+      <ion-label position="stacked">Chofer:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.chofer_id"></ion-input>
+    </ion-item>
+
+    <!-- Item para Fecha de Ingreso -->
+    <ion-item>
+      <ion-label position="stacked">Fecha de Ingreso:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_fecha_ingreso"></ion-input>
+    </ion-item>
+
+    <!-- Item para Hora de Ingreso -->
+    <ion-item>
+      <ion-label position="stacked">Hora de Ingreso:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_hora_ingreso"></ion-input>
+    </ion-item>
+
+    <!-- Item para Libras Remitidas -->
+    <ion-item>
+      <ion-label position="stacked">Libras Remitidas:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_libras_remitidas"></ion-input>
+    </ion-item>
+
+    <!-- Item para Peso Promedio -->
+    <ion-item>
+      <ion-label position="stacked">Peso Promedio:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_peso_promedio"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de la piscina -->
+    <ion-item>
+      <ion-label position="stacked">N° Piscina:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_piscina"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de de Bines -->
+    <ion-item>
+      <ion-label position="stacked">Número de Bines:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_bines"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de Gavetas Cónicas -->
+    <ion-item>
+      <ion-label position="stacked">Número de Gavetas Cónicas:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_gavetas_conicas"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de Sacos de Hielo -->
+    <ion-item>
+      <ion-label position="stacked">Número de Sacos de Hielo:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_sacos_hielo"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de Sacos de Metasulfito -->
+    <ion-item>
+      <ion-label position="stacked">Número de Gavetas Caladas:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_sacos_metasulfito"></ion-input>
+    </ion-item>
+
+    <!-- Item para Número de Sacos de Sal -->
+    <ion-item>
+      <ion-label position="stacked">Número de Sacos de Sal:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_n_sacos_sal"></ion-input>
+    </ion-item>
+
+    <!-- Item para Observaciones -->
+    <ion-item>
+      <ion-label position="stacked">Observaciones:</ion-label>
+      <ion-input type="text" [(ngModel)]="objMateriaPrima.lote_observaciones"></ion-input>
+    </ion-item>
+  </ion-list>
+</ion-content>

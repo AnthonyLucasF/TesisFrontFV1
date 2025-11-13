@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title class="custom-title">Mi Tesis XD</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <div class="center-content">
+    <div class="login-card glass">
+      <div class="image-container">
+        <img src="assets/img/logo.png" alt="Logo" class="logo">
+      </div>
+
+      <ion-item>
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-label position="floating">Usuario</ion-label>
+        <ion-input [(ngModel)]="username" type="text"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'"></ion-input>
+        <ion-button fill="clear" slot="end" (click)="togglePassword()">
+          <ion-icon id="eye-icon" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="login()" rippleEffect>Ingresar</ion-button> <!-- Ripple para dinámico -->
+    </div>
+  </div>
+
+  <ion-toolbar class="footer-bar" slot="bottom">
+    <ion-title size="small" class="footer-version">Versión 2.6b.7b.8a M.2-5Fc</ion-title>
+  </ion-toolbar>
+</ion-content>

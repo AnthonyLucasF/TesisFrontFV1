@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m2-l-listar-lotes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Lote' : 'Editar Lote' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">Código Lote</ion-label>
+      <ion-input [(ngModel)]="objLote.lote_codigo"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Responsable</ion-label>
+      <ion-select [(ngModel)]="objLote.usuario_id">
+        <ion-select-option *ngFor="let usuario of listaUsuarios" [value]="usuario.usuario_id">{{ usuario.usuario_nombre
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Fecha Ingreso</ion-label>
+      <ion-datetime [(ngModel)]="objLote.lote_fecha_ingreso"></ion-datetime>
+    </ion-item>
+    <ion-item>
+      <ion-label>Hora Ingreso</ion-label>
+      <ion-datetime presentation="time" [(ngModel)]="objLote.lote_hora_ingreso"></ion-datetime>
+    </ion-item>
+    <ion-item>
+      <ion-label>Tipo Camarón</ion-label>
+      <ion-select [(ngModel)]="objLote.tipo_id">
+        <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Proveedor</ion-label>
+      <ion-select [(ngModel)]="objLote.proveedor_id">
+        <ion-select-option *ngFor="let proveedor of listaProveedores" [value]="proveedor.proveedor_id">{{
+          proveedor.proveedor_nombre }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Chofer</ion-label>
+      <ion-select [(ngModel)]="objLote.chofer_id" (ionChange)="autoFillVehiculo()">
+        <ion-select-option *ngFor="let chofer of listaChoferes" [value]="chofer.chofer_id">{{ chofer.chofer_nombre
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Vehículo</ion-label>
+      <ion-input [(ngModel)]="vehiculoSeleccionado" readonly></ion-input>
+    </ion-item>
+    <!--     <ion-item>
+      <ion-label>Chofer</ion-label>
+      <ion-select [(ngModel)]="objLote.chofer_id" (ionChange)="onChoferChange($event)">
+        <ion-select-option *ngFor="let chofer of listaChoferes" [value]="chofer.chofer_id">{{ chofer.chofer_nombre
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Vehículo</ion-label>
+      <ion-select [(ngModel)]="objLote.vehiculo_id" [disabled]="true"> Deshabilitado
+        <ion-select-option *ngFor="let vehiculo of listaVehiculos" [value]="vehiculo.vehiculo_id">{{
+          vehiculo.vehiculo_placa }}</ion-select-option>
+      </ion-select>
+    </ion-item> -->
+    <ion-item>
+      <ion-label position="floating">Libras Remitidas</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_libras_remitidas"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Peso Promedio</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_peso_promedio"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">N° Piscina</ion-label>
+      <ion-input [(ngModel)]="objLote.lote_n_piscina"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Bines</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_bines"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Gavetas Cónicas</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_gavetas_conicas"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Gavetas Caladas</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_gavetas_caladas"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Sacos Hielo</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_sacos_hielo"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Sacos Metasulfito</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_sacos_metasulfito"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating"># Sacos Sal</ion-label>
+      <ion-input type="number" [(ngModel)]="objLote.lote_n_sacos_sal"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Observaciones</ion-label>
+      <ion-input [(ngModel)]="objLote.lote_observaciones"></ion-input>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+</ion-content>

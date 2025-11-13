@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Liquidación Entero</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nueva
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let liquidacion of listaFiltrada" (click)="verDetalle(liquidacion.liquidacion_id)">
+      <ion-label>
+        Código: {{ liquidacion.liquidacion_codigo }}<br>
+        Lote: {{ liquidacion.lote_codigo }}<br>
+        Rendimiento: {{ liquidacion.liquidacion_rendimiento }}%<br>
+        Basura: {{ liquidacion.liquidacion_basura }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <p *ngIf="listaFiltrada.length === 0" class="no-data">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    No hay liquidaciones entero disponibles
+  </p>
+</ion-content>

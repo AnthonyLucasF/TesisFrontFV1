@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Página No Encontrada</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>¡Ups! Página No Encontrada</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+      <p>404 - La página que buscas no existe o ha sido movida. ¿Quizás un lote de camarón se escapó del masterizado?</p>
+      <ion-button expand="block" color="primary" (click)="volverInicio()">Volver al Inicio</ion-button>
+      <ion-button expand="block" color="secondary" (click)="reportarIncidencia()">Reportar Incidencia</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <!-- Botón de regresar en la izquierda -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="principal"></ion-back-button>
+    </ion-buttons>
+
+    <!-- Título con estilo mejorado -->
+    <ion-title class="custom-title">Listas</ion-title>
+
+    <!-- Botón de acción (si lo necesitas), como búsqueda, opciones, etc. -->
+    <ion-buttons slot="end">
+      <ion-icon name="search-circle-outline" slot="icon-only" (click)="buscar()"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <!-- boton 1 -->
+      <ion-col>
+        <ion-card class="colorboton1" (click)="servG.irA('/maquinas')">
+          <ion-card-content>
+            <ion-icon name="cube-outline"></ion-icon>
+          </ion-card-content>
+          <ion-card-title>Máquinas</ion-card-title>
+        </ion-card>
+      </ion-col>
+      <!-- boton 2 -->
+      <ion-col>
+        <ion-card class="colorboton2" (click)="servG.irA('/cortes')">
+          <ion-card-content>
+            <ion-icon name="cut-outline"></ion-icon>
+          </ion-card-content>
+          <ion-card-title>Cortes</ion-card-title>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <!-- boton 3 -->
+      <ion-col>
+        <ion-card class="colorboton1" (click)="servG.irA('/tallas')">
+          <ion-card-content>
+            <ion-icon name="fish-outline"></ion-icon>
+          </ion-card-content>
+          <ion-card-title>Tallas</ion-card-title>
+        </ion-card>
+      </ion-col>
+      <!-- boton 4 -->
+      <ion-col>
+        <ion-card class="colorboton2" (click)="servG.irA('/pesos')">
+          <ion-card-content>
+            <ion-icon name="scale-outline"></ion-icon>
+          </ion-card-content>
+          <ion-card-title>Pesos</ion-card-title>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <!-- boton 5 -->
+      <ion-col>
+        <ion-card class="colorboton1" (click)="servG.irA('/otros')">
+          <ion-card-content>
+            <ion-icon name="construct-outline"></ion-icon>
+          </ion-card-content>
+          <ion-card-title>Otras Opciones</ion-card-title>
+        </ion-card>
+      </ion-col>
+      <!-- boton 6 -->
+      <ion-col>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

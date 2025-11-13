@@ -1,0 +1,46 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Proveedores</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item *ngFor="let proveedor of listaProveedores" (click)="verDetalle(proveedor.proveedor_id)">
+      <ion-label>{{ proveedor.proveedor_nombre }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content> -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Proveedores</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar por nombre..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let proveedor of listaFiltrada" (click)="verDetalle(proveedor.proveedor_id)">
+      <ion-label>{{ proveedor.proveedor_nombre }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

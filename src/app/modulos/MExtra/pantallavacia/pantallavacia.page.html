@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Página en Desarrollo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>¡Ups! Página en Desarrollo</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-icon name="construct-outline" size="large" color="primary"></ion-icon>
+      <p>Esta página está en mantenimiento o desarrollo. Vuelve pronto para ver las novedades.</p>
+      <ion-button expand="block" color="primary" (click)="volverInicio()">Volver al Inicio</ion-button>
+      <ion-button expand="block" color="secondary" (click)="reportarIncidencia()">Reportar Incidencia</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

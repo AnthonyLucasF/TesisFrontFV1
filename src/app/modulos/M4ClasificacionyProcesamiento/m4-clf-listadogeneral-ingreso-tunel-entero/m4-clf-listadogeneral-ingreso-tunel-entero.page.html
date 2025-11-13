@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ingresos Entero para Lote {{ lote_codigo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar coche..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let coche of listaFiltrada" (click)="verDetalle(coche.ingresotunel_id)">
+      <ion-label>
+        Código: {{ coche.ingresotunel_codigo }}<br>
+        Talla: {{ coche.talla_descripcion }}<br>
+        Rendimiento: {{ coche.ingresotunel_rendimiento }}%
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

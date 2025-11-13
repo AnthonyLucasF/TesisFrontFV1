@@ -1,0 +1,58 @@
+<ion-menu menuId="primerMenu" contentId="principal">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>Menú</ion-title>
+    </ion-toolbar>
+    <ion-item lines="none" class="menu-bienvenida">
+      <ion-label class="welcome-text">
+        Bienvenido, <strong>{{ nombreUsuario }}</strong>
+      </ion-label>
+    </ion-item>
+    <ion-item lines="none" class="toggle-item">
+      <ion-label>Modo Oscuro</ion-label>
+      <ion-toggle slot="end" (ionChange)="toggleDarkMode($event)"></ion-toggle>
+    </ion-item>
+  </ion-header>
+
+  <ion-content class="menu-fondo">
+    <ion-list lines="none">
+      <ng-container *ngFor="let objMenu of listamenu">
+        <ng-container *ngIf="objMenu.submenu?.length > 0; else sinSubmenu">
+          <ion-item button (click)="toggleSubmenu(objMenu)" class="menu-principal-item">
+            <ion-icon slot="start" [name]="objMenu.icono"></ion-icon>
+            <ion-label>{{ objMenu.descripcion }}</ion-label>
+            <ion-icon slot="end" name="chevron-down-outline" class="arrow-icon"></ion-icon>
+          </ion-item>
+
+          <div *ngIf="objMenu.expanded" class="submenu-container">
+            <ng-container *ngFor="let sub of objMenu.submenu">
+              <ion-item button class="menu-sub-item"
+                (click)="sub.subsubmenu ? toggleSubSubmenu(sub) : irAPagina(sub.url)">
+                <ion-icon slot="start" [name]="sub.icono"></ion-icon>
+                <ion-label>{{ sub.descripcion }}</ion-label>
+                <ion-icon *ngIf="sub.subsubmenu" slot="end" name="chevron-down-outline" class="arrow-icon"></ion-icon>
+              </ion-item>
+
+              <div *ngIf="sub.expanded && sub.subsubmenu?.length" class="subsubmenu-container">
+                <ion-item *ngFor="let subsub of sub.subsubmenu" (click)="irAPagina(subsub.url)"
+                  class="menu-subsub-item">
+                  <ion-icon slot="start" [name]="subsub.icono"></ion-icon>
+                  <ion-label>{{ subsub.descripcion }}</ion-label>
+                </ion-item>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+
+        <ng-template #sinSubmenu>
+          <ion-menu-toggle>
+            <ion-item class="menu-principal-item" (click)="irAPagina(objMenu.url)">
+              <ion-icon slot="start" [name]="objMenu.icono"></ion-icon>
+              <ion-label>{{ objMenu.descripcion }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ng-template>
+      </ng-container>
+    </ion-list>
+  </ion-content>
+</ion-menu>

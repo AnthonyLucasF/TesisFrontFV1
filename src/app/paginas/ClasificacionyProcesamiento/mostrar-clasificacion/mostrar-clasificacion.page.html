@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-title class="custom-title">Clasificación</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="principal"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="fun_nuevaClasificacion()" class="add-button">
+        <ion-icon name="add-outline"></ion-icon>
+        <span class="button-text">New</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let lote of listaLotes" #ionItemSliding>
+      <ion-item button detail (click)="fun_irAClasificacionesPorLote(lote.lote_id)">
+        <ion-label>
+          <h2><strong>Lote {{ lote.lote_codigo }}</strong></h2>
+          <!-- <h3><strong>Clasificación {{ lote.clasificacion_codigo }}</strong></h3> -->
+          <h3><strong>Clasificación {{ lote.clasificacion_codigo || 'Sin código' }}</strong></h3>
+          <p>Proveedor: {{ lote.lote_proveedor_nombre || 'Desconocido' }}</p>
+          <p>Fecha: {{ lote.lote_fecha_ingreso | date:'dd/MM/yyyy' }}</p>
+          <p>Hora: {{ lote.lote_hora_ingreso }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,53 @@
+/* .fondo {
+  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 15s ease infinite;
+  padding: 16px;
+}
+
+ion-grid {
+  width: 100%;
+}
+
+ion-row {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+ion-col {
+  padding: 12px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+ion-button {
+  margin: 16px 0;
+} */
+
+
+.fondo {
+  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 15s ease infinite;
+  padding: 16px;
+}
+
+.detalle-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+ion-row {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+ion-col {
+  padding: 12px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+ion-button {
+  margin: 16px 0;
+}

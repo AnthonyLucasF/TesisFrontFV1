@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="proveedores"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{id==0? 'Nuevo ':'Editar '}}Proveedor</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<ion-list>
+  <!-- Item para Nombre del proveedor -->
+  <ion-item>
+    <ion-label position="stacked">Nombre:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.proveedor_nombre"></ion-input>
+  </ion-item>
+
+  <!-- Item para RUC del proveedor -->
+   <ion-item>
+    <ion-label position="stacked" >RUC:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.proveedor_ruc"></ion-input>
+   </ion-item>
+
+     <!-- Item para Código del proveedor -->
+   <ion-item>
+    <ion-label position="stacked" >Código:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.proveedor_codigo"></ion-input>
+   </ion-item>
+
+     <!-- Item para Camaronera del proveedor -->
+   <ion-item>
+    <ion-label position="stacked" >Camaronera:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.proveedor_camaronera"></ion-input>
+   </ion-item>
+
+        <!-- Item para Contacto del proveedor -->
+   <ion-item>
+    <ion-label position="stacked" >Contacto:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.proveedor_contacto"></ion-input>
+   </ion-item>
+
+        <!-- Item para Dirección del proveedor -->
+   <ion-item>
+    <ion-label position="stacked" >Dirección:</ion-label>
+    <ion-input type="text" [(ngModel)]="objProveedor.chofer_direccion"></ion-input>
+   </ion-item>
+</ion-list>
+</ion-content>
+

@@ -1,0 +1,114 @@
+<ion-header translucent>
+  <ion-toolbar color="success">
+    <ion-title class="custom-title">Lote {{ codigoLote }}</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/defectos"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <!--   <ion-list *ngIf="listaDefectos.length > 0; else sinDefectos">
+    <ion-item *ngFor="let d of listaDefectos">
+      <ion-label>
+        <h2><b>Defecto ID:</b> {{ d.defectos_id }}</h2>
+        <h3 style="margin-top: 6px;">🧠 Físicos</h3>
+        <p>Cabeza Roja: {{ d.defectos_cabeza_roja }}</p>
+        <p>Cabeza Naranja: {{ d.defectos_cabeza_naranja }}</p>
+        <p>Cabeza Floja: {{ d.defectos_cabeza_floja }}</p>
+        <p>Hepato Reventado: {{ d.defectos_hepato_reventado }}</p>
+        <p>Corbata: {{ d.defectos_corbata }}</p>
+        <p>Deformes: {{ d.defectos_deformes }}</p>
+        <p>Deshidratado Leve: {{ d.defectos_deshidratado_leve }}</p>
+        <p>Deshidratado Moderado: {{ d.defectos_deshidratado_moderado }}</p>
+        <p>Deterioro: {{ d.defectos_deterioro }}</p>
+        <p>Rojo: {{ d.defectos_rojo }}</p>
+        <p>Juvenil: {{ d.defectos_juvenil }}</p>
+        <p>Flácido: {{ d.defectos_flacido }}</p>
+        <p>Mudado: {{ d.defectos_mudado }}</p>
+        <p>Mal Descabezado: {{ d.defectos_mal_descabezado }}</p>
+        <p>Mezclas de Especies: {{ d.defectos_mezclas_de_especies }}</p>
+        <p>Necrosis Leve: {{ d.defectos_necrosis_leve }}</p>
+        <p>Necrosis Moderada: {{ d.defectos_necrosis_moderada }}</p>
+        <p>Quebrado: {{ d.defectos_quebrado }}</p>
+        <p>Pequeños: {{ d.defectos_pequenios }}</p>
+        <p>Melanosis: {{ d.defectos_melanosis }}</p>
+        <p>3er Segmento Separado: {{ d.defectos_3er_segmento_separado }}</p>
+
+        <h3 style="margin-top: 10px;">✂️ Cortes</h3>
+        <p>% Cáscara: {{ d.defectos_porcentaje_cascara }}</p>
+        <p>% Intestino: {{ d.defectos_porcentaje_intestino }}</p>
+        <p>% Sin Telón: {{ d.defectos_porcentaje_sin_telon }}</p>
+        <p>% Falta de Corte: {{ d.defectos_porcentaje_falta_de_corte }}</p>
+        <p>% Corte Profundo: {{ d.defectos_porcentaje_corte_profundo }}</p>
+        <p>% Corte Desviado: {{ d.defectos_porcentaje_corte_desviado }}</p>
+
+        <h3 style="margin-top: 10px;">🧹 Otros</h3>
+        <p>Basura: {{ d.defectos_basura }}</p>
+        <p><b>Total Defectos:</b> {{ d.defectos_total_defectos }}</p>
+        <p><b>Observaciones:</b> {{ d.defectos_observaciones || 'Ninguna' }}</p>
+        <p><b>Acciones Correctivas:</b> {{ d.defectos_acciones_correctivas || 'Ninguna' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list> -->
+
+  <ion-item-sliding *ngFor="let d of listaDefectos" #ionItemSliding>
+    <ion-item>
+      <ion-label>
+        <h2><b>Defecto ID:</b> {{ d.defectos_id }}</h2>
+        <h3 style="margin-top: 6px;">🧠 Físicos</h3>
+        <p>Cabeza Roja: {{ d.defectos_cabeza_roja }}</p>
+        <p>Cabeza Naranja: {{ d.defectos_cabeza_naranja }}</p>
+        <p>Cabeza Floja: {{ d.defectos_cabeza_floja }}</p>
+        <p>Hepato Reventado: {{ d.defectos_hepato_reventado }}</p>
+        <p>Corbata: {{ d.defectos_corbata }}</p>
+        <p>Deformes: {{ d.defectos_deformes }}</p>
+        <p>Deshidratado Leve: {{ d.defectos_deshidratado_leve }}</p>
+        <p>Deshidratado Moderado: {{ d.defectos_deshidratado_moderado }}</p>
+        <p>Deterioro: {{ d.defectos_deterioro }}</p>
+        <p>Rojo: {{ d.defectos_rojo }}</p>
+        <p>Juvenil: {{ d.defectos_juvenil }}</p>
+        <p>Flácido: {{ d.defectos_flacido }}</p>
+        <p>Mudado: {{ d.defectos_mudado }}</p>
+        <p>Mal Descabezado: {{ d.defectos_mal_descabezado }}</p>
+        <p>Mezclas de Especies: {{ d.defectos_mezclas_de_especies }}</p>
+        <p>Necrosis Leve: {{ d.defectos_necrosis_leve }}</p>
+        <p>Necrosis Moderada: {{ d.defectos_necrosis_moderada }}</p>
+        <p>Quebrado: {{ d.defectos_quebrado }}</p>
+        <p>Pequeños: {{ d.defectos_pequenios }}</p>
+        <p>Melanosis: {{ d.defectos_melanosis }}</p>
+        <p>3er Segmento Separado: {{ d.defectos_3er_segmento_separado }}</p>
+
+        <h3 style="margin-top: 10px;">✂️ Cortes</h3>
+        <p>% Cáscara: {{ d.defectos_porcentaje_cascara }}</p>
+        <p>% Intestino: {{ d.defectos_porcentaje_intestino }}</p>
+        <p>% Sin Telón: {{ d.defectos_porcentaje_sin_telon }}</p>
+        <p>% Falta de Corte: {{ d.defectos_porcentaje_falta_de_corte }}</p>
+        <p>% Corte Profundo: {{ d.defectos_porcentaje_corte_profundo }}</p>
+        <p>% Corte Desviado: {{ d.defectos_porcentaje_corte_desviado }}</p>
+
+        <h3 style="margin-top: 10px;">🧹 Otros</h3>
+        <p>Basura: {{ d.defectos_basura }}</p>
+        <p><b>Total Defectos:</b> {{ d.defectos_total_defectos }}</p>
+        <p><b>Observaciones:</b> {{ d.defectos_observaciones || 'Ninguna' }}</p>
+        <p><b>Acciones Correctivas:</b> {{ d.defectos_acciones_correctivas || 'Ninguna' }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item-options side="end">
+      <ion-item-option color="secondary" (click)="fun_editar(d.defectos_id, ionItemSliding)">
+        <ion-icon name="create-outline"></ion-icon> Editar
+      </ion-item-option>
+      <ion-item-option color="danger" (click)="fun_eliminar(d, ionItemSliding)">
+        <ion-icon name="trash-outline"></ion-icon> Eliminar
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+
+  <ng-template #sinDefectos>
+    <ion-item>
+      <ion-label color="medium">No se encontraron defectos para este lote.</ion-label>
+    </ion-item>
+  </ng-template>
+
+</ion-content>

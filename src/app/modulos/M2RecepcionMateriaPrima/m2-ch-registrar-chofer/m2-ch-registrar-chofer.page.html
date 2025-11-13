@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m2-ch-listar-choferes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Chofer' : 'Editar Chofer' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- <ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">Cédula</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_cedula"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Licencia</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_licencia"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Teléfono</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_telefono"></ion-input>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+</ion-content> -->
+
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">Cédula</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_cedula"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Licencia</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_licencia"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Teléfono</ion-label>
+      <ion-input [(ngModel)]="objChofer.chofer_telefono"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Vehículo</ion-label>
+      <ion-select [(ngModel)]="objChofer.vehiculo_id">
+        <ion-select-option *ngFor="let vehiculo of listaVehiculos" [value]="vehiculo.vehiculo_id">{{
+          vehiculo.vehiculo_placa }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+</ion-content>

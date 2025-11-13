@@ -1,0 +1,74 @@
+<!-- <app-menu></app-menu>
+<ion-router-outlet id="principal"></ion-router-outlet>
+
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    Botón de menú a la izquierda
+    <ion-buttons slot="start">
+      <ion-menu-button menu="primerMenu"></ion-menu-button>
+    </ion-buttons>
+
+    Título centrado
+    <ion-title class="custom-title">Mi Tesis XD</ion-title>
+
+    Botón de información a la derecha
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="servG.irA('/info')">
+        <ion-icon name="information-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo" [fullscreen]="true">
+  <div class="principal-content">
+    <img src="assets/img/logo.png" alt="Logo" class="background-image pulse" />
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear">
+        <ion-icon color="medium" name="alert-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-label color="medium">
+      Versión <strong>2.6b.7b.8a M.2-5Fc</strong>
+    </ion-label>
+  </ion-toolbar>
+</ion-footer> -->
+
+<app-menu></app-menu>
+<ion-router-outlet id="principal"></ion-router-outlet>
+
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button menu="primerMenu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="custom-title">Mi Tesis XD</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="servG.irA('/info')">
+        <ion-icon name="information-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-animado" [fullscreen]="true">
+  <div class="principal-content">
+    <img src="assets/img/logo.png" alt="Logo" class="logo-pulse" />
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-label>Versión <strong>2.6b.7b.8a M.2-5Fc</strong></ion-label>
+  </ion-toolbar>
+</ion-footer>

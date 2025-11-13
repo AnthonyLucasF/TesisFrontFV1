@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Guía de Recepción</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>Instrucciones para el Módulo de Recepción</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            Bienvenido al Módulo de Recepción de PROMAROSA. Aquí podrás gestionar los datos iniciales de la recepción de camarón:
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Choferes:</strong> Registra y visualiza información de choferes (cédula, nombre, teléfono, licencia). Usa la lista para ver detalles o editar.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Vehículos:</strong> Administra los vehículos (placa, tipo, capacidad) usados para transportar el camarón.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Proveedores:</strong> Registra proveedores (RUC, código, nombre, camaronera, contacto, dirección) para asociarlos a los lotes.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Lotes:</strong> Ingresa lotes de camarón con detalles (código, fecha, hora, proveedor, vehículo, chofer, libras, etc.). Asegúrate de completar todos los campos obligatorios.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Consejo:</strong> Usa el botón "Nuevo" en cada sección para crear registros. Los datos se sincronizan en tiempo real con WebSockets para que otros usuarios vean las actualizaciones al instante.
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

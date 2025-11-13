@@ -1,0 +1,148 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m6-op-listar-ordenes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nueva Orden' : 'Editar Orden' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+
+<ion-content class="fondo">
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+      <ion-tab-button tab="detalles">
+        <ion-icon name="clipboard-outline"></ion-icon>
+        Detalles
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="general">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Cliente</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_cliente"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Lote Cliente</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_lote_cliente"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Fecha Producción</ion-label>
+          <ion-datetime [(ngModel)]="objOrden.orden_fecha_produccion"></ion-datetime>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="detalles">
+      <ion-list>
+        <ion-item>
+          <ion-label>Talla</ion-label>
+          <ion-select [(ngModel)]="objOrden.talla_id">
+            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Total Master</ion-label>
+          <ion-input type="number" [(ngModel)]="objOrden.orden_total_master"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Total Libras</ion-label>
+          <ion-input type="number" [(ngModel)]="objOrden.orden_total_libras"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Microlote (Orden)</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_microlote"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Descripción</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_descripcion"></ion-input>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+  </ion-tabs>
+
+</ion-content> -->
+
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m6-op-listar-ordenes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nueva Orden' : 'Editar Orden' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+
+<ion-content class="fondo">
+
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+      <ion-tab-button tab="detalles">
+        <ion-icon name="list-outline"></ion-icon>
+        Detalles
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="general">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Cliente</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_cliente"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Lote Cliente</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_lote_cliente"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Fecha Producción</ion-label>
+          <ion-datetime [(ngModel)]="objOrden.orden_fecha_produccion"></ion-datetime>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="detalles">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Talla</ion-label>
+          <ion-select [(ngModel)]="objOrden.talla_id">
+            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-note>Múltiples órdenes por talla OK, cumplimiento por fecha creación.</ion-note>
+        <ion-item>
+          <ion-label position="floating">Total Master</ion-label>
+          <ion-input type="number" [(ngModel)]="objOrden.orden_total_master"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Total Libras</ion-label>
+          <ion-input type="number" [(ngModel)]="objOrden.orden_total_libras"></ion-input>
+        </ion-item>
+        <ion-card>
+          <ion-card-header>Pendientes: {{ objOrden.orden_libras_pendientes || objOrden.orden_total_libras
+            }}</ion-card-header>
+        </ion-card>
+        <ion-item>
+          <ion-label position="floating">Microlote (Orden)</ion-label>
+          <ion-input [(ngModel)]="objOrden.orden_microlote"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Descripción</ion-label>
+          <ion-textarea [(ngModel)]="objOrden.orden_descripcion"></ion-textarea>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+  </ion-tabs>
+</ion-content>

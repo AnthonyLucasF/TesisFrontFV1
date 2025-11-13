@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Órdenes de Producción</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nueva
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="toggleShowAll()">{{ showAll ? 'Mostrar Último' : 'Mostrar Todos' }}</ion-button>
+    </ion-buttons>
+    <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  </ion-toolbar>
+
+  <ion-list>
+    <ion-item *ngFor="let orden of listaFiltrada" (click)="verDetalle(orden.orden_id)">
+      <ion-label>
+        Orden: {{ orden.orden_microlote }}<br>
+        Talla: {{ orden.talla_descripcion }}<br>
+        Total Master: {{ orden.orden_total_master }}<br>
+        Estado: <span
+          [ngStyle]="{'color': orden.orden_estado === 'pendiente' ? 'orange' : orden.orden_estado === 'cumplida' ? 'green' : 'inherit'}">{{
+          orden.orden_estado }}</span>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <p *ngIf="listaFiltrada.length === 0" class="no-data">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    No hay órdenes disponibles
+  </p>
+</ion-content>

@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-lqd-e-listar-liquidacionentero"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nueva Liquidación Entero' : 'Editar Liquidación Entero' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+      <ion-tab-button tab="detalles">
+        <ion-icon name="clipboard-outline"></ion-icon>
+        Detalles
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="general">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Código Liquidación</ion-label>
+          <ion-input [(ngModel)]="objLiquidacion.liquidacion_codigo"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Clasificación</ion-label>
+          <ion-select [(ngModel)]="objLiquidacion.clasificacion_id">
+            <ion-select-option *ngFor="let clasif of listaClasificacions" [value]="clasif.clasificacion_id">{{ clasif.clasificacion_codigo }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Tipo</ion-label>
+          <ion-select [(ngModel)]="objLiquidacion.liquidacion_tipo">
+            <ion-select-option value="entero">Entero</ion-select-option>
+            <ion-select-option value="cola">Cola</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="detalles">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Rendimiento (%)</ion-label>
+          <ion-input type="number" [(ngModel)]="objLiquidacion.liquidacion_rendimiento"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Basura (lb)</ion-label>
+          <ion-input type="number" [(ngModel)]="objLiquidacion.liquidacion_basura"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Observaciones</ion-label>
+          <ion-input [(ngModel)]="objLiquidacion.liquidacion_observaciones"></ion-input>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+  </ion-tabs>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+</ion-content>

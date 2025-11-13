@@ -1,0 +1,83 @@
+/* Estilos personalizados para el título */
+.custom-title {
+    font-size: 26px;
+    /* Tamaño grande y atractivo */
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    transition: font-size 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto de reducción y cambio de color al hacer scroll */
+ion-header.ion-header-translucent {
+    --background: rgba(255, 255, 255, 0.9);
+    /* Fondo blanco ligeramente translúcido */
+}
+
+ion-title {
+    transition: all 0.3s ease;
+}
+
+ion-content {
+    padding-top: 56px;
+    /* Asegura que el contenido no se sobreponga al header */
+}
+
+/* Animación cuando el usuario hace scroll */
+ion-header {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para dar profundidad */
+}
+
+ion-header.sticky {
+    background: rgba(0, 0, 0, 0.85);
+    /* Fondo oscuro y sólido al hacer scroll */
+}
+
+ion-title.sticky {
+    font-size: 22px;
+    /* Reducir tamaño del título al hacer scroll */
+    color: #f4f4f4;
+    /* Cambiar color a blanco */
+}
+
+
+/* Estilo para el botón 'New' */
+.add-button {
+    --background: #4CAF50;
+    /* Fondo verde más vibrante */
+    --border-radius: 25px;
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --height: 40px;
+    color: white;
+}
+
+.add-button .button-text {
+    font-size: 14px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+
+/* Estilo personalizado para el mensaje */
+.Mensaje {
+    color: white;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Estilo para el título */
+.mensaje-titulo {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Estilo para el subtítulo */
+.mensaje-subtitulo {
+    font-size: 15px;
+    font-weight: normal;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 0;
+}

@@ -1,0 +1,38 @@
+.fondo {
+  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 15s ease infinite;
+}
+
+.detalle-card {
+  margin: 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.detalle-card:hover {
+  transform: translateY(-5px);
+}
+
+ion-card-title {
+  color: #2193b0;
+  font-weight: 700;
+}
+
+ion-item {
+  --background: transparent;
+}
+
+ion-button {
+  margin-top: 12px;
+}
+
+/* Tabs */
+ion-tab-bar {
+  --background: #fff;
+}
+
+ion-tab-button {
+  --color-selected: #2193b0;
+}

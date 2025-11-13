@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lotes con Ingresos de Túnel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar lote..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let lote of listaFiltrada" (click)="verLote(lote.lote_id)">
+      <ion-label>
+        Lote: {{ lote.lote_codigo }}<br>
+        Libras Remitidas: {{ lote.lote_libras_remitidas }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

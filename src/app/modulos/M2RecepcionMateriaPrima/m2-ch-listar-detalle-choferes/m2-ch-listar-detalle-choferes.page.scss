@@ -1,0 +1,79 @@
+/* .fondo {
+  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 15s ease infinite;
+}
+
+.detalle-card {
+  margin: 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.detalle-card:hover {
+  transform: translateY(-5px);
+}
+
+ion-card-title {
+  color: #2193b0;
+  font-weight: 700;
+}
+
+ion-item {
+  --background: transparent;
+}
+
+ion-button {
+  margin-top: 12px;
+} */
+
+
+.fondo {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-size: 200% 200%;
+  animation: fondoMovimiento 20s ease infinite;
+  padding: 16px;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.detalle-card {
+  max-width: 800px;
+  margin: 16px auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px var(--shadow-color);
+  transition: transform 0.3s ease;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+}
+
+.detalle-card:hover {
+  transform: translateY(-5px);
+}
+
+ion-card-title {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+ion-item {
+  --background: transparent;
+}
+
+ion-button {
+  --background: var(--accent-color);
+  --border-radius: 12px;
+  --color: #FFFFFF;
+  margin: 12px 0;
+}
+
+@media (min-width: 768px) {
+  .detalle-card {
+    max-width: 80%;
+  }
+}

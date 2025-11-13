@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m3-cc-listar-controlcalidad"></ion-back-button>
+    </ion-buttons>
+    <!-- <ion-title>Detalle de Análisis ID: {{ objControlCalidad.c_calidad_id }}</ion-title> -->
+    <ion-title>Código: {{ objControlCalidad.c_calidad_codigo || 'Sin código' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-grid class="detalle-grid">
+    <ion-row>
+      <ion-col size="12">Lote: {{ objControlCalidad.lote_codigo || 'Ninguno' }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">Proveedor: {{ objControlCalidad.proveedor_nombre || 'Ninguno' }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">Libras Remitidas: {{ objControlCalidad.lote_libras_remitidas || 0 }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">Responsable: {{ objControlCalidad.usuario_nombre || 'Ninguno' }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6">Hora Control: {{ objControlCalidad.c_calidad_hora_control }}</ion-col>
+      <ion-col size="6">Talla Real: {{ objControlCalidad.c_calidad_talla_real }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6">Talla Marcada: {{ objControlCalidad.c_calidad_talla_marcada }}</ion-col>
+      <ion-col size="6">Peso Bruto: {{ objControlCalidad.c_calidad_peso_bruto }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6">Peso Neto: {{ objControlCalidad.c_calidad_peso_neto }}</ion-col>
+      <ion-col size="6">Cuenta por Libra: {{ objControlCalidad.c_calidad_cuenta_x_libra }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6">Total: {{ objControlCalidad.c_calidad_total }}</ion-col>
+      <ion-col size="6">Uniformidad: {{ objControlCalidad.c_calidad_uniformidad }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6">Olor: {{ objControlCalidad.c_calidad_olor }}</ion-col>
+      <ion-col size="6">Sabor: {{ objControlCalidad.c_calidad_sabor }}</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">Observaciones: {{ objControlCalidad.c_calidad_observaciones || 'Ninguna' }}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+</ion-content>

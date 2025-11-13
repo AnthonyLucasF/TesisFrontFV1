@@ -1,0 +1,164 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m3-df-listar-defectos"></ion-back-button>
+    </ion-buttons>
+    <!-- <ion-title>Detalle de Defecto ID: {{ objDefecto.defectos_id }}</ion-title> -->
+    <ion-title>Código: {{ objDefecto.defectos_codigo || 'Sin código' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+<ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+
+<ion-content class="fondo">
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+      <ion-tab-button tab="fisicos">
+        <ion-icon name="body-outline"></ion-icon>
+        Físicos
+      </ion-tab-button>
+      <ion-tab-button tab="cortes">
+        <ion-icon name="cut-outline"></ion-icon>
+        Cortes
+      </ion-tab-button>
+      <ion-tab-button tab="otros">
+        <ion-icon name="trash-outline"></ion-icon>
+        Otros
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="general">
+      <ion-list>
+        <ion-item>
+          <ion-label><strong>Lote:</strong> {{ objDefecto.lote_codigo || 'Ninguno' }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Proveedor:</strong> {{ objDefecto.proveedor_nombre || 'Ninguno' }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Libras Remitidas:</strong> {{ objDefecto.lote_libras_remitidas || 0 }} lbs</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Responsable:</strong> {{ objDefecto.usuario_nombre || 'Ninguno' }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="fisicos">
+      <ion-list>
+        <ion-item>
+          <ion-label><strong>Cabeza Roja:</strong> {{ objDefecto.defectos_cabeza_roja }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Cabeza Naranja:</strong> {{ objDefecto.defectos_cabeza_naranja }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Cabeza Floja:</strong> {{ objDefecto.defectos_cabeza_floja }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Hepato Reventado:</strong> {{ objDefecto.defectos_hepato_reventado }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Corbata:</strong> {{ objDefecto.defectos_corbata }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Deformes:</strong> {{ objDefecto.defectos_deformes }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Deshidratado Leve:</strong> {{ objDefecto.defectos_deshidratado_leve }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Deshidratado Moderado:</strong> {{ objDefecto.defectos_deshidratado_moderado }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Deterioro:</strong> {{ objDefecto.defectos_deterioro }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Rojo:</strong> {{ objDefecto.defectos_rojo }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Juvenil:</strong> {{ objDefecto.defectos_juvenil }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Flácido:</strong> {{ objDefecto.defectos_flacido }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Mudado:</strong> {{ objDefecto.defectos_mudado }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Mal Descabezado:</strong> {{ objDefecto.defectos_mal_descabezado }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Mezclas de Especies:</strong> {{ objDefecto.defectos_mezclas_de_especies }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Necrosis Leve:</strong> {{ objDefecto.defectos_necrosis_leve }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Necrosis Moderada:</strong> {{ objDefecto.defectos_necrosis_moderada }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Quebrado:</strong> {{ objDefecto.defectos_quebrado }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Pequeños:</strong> {{ objDefecto.defectos_pequenios }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Melanosis:</strong> {{ objDefecto.defectos_melanosis }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>3er Segmento Separado:</strong> {{ objDefecto.defectos_3er_segmento_separado }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="cortes">
+      <ion-list>
+        <ion-item>
+          <ion-label><strong>% Cáscara:</strong> {{ objDefecto.defectos_porcentaje_cascara }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>% Intestino:</strong> {{ objDefecto.defectos_porcentaje_intestino }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>% Sin Telón:</strong> {{ objDefecto.defectos_porcentaje_sin_telon }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>% Falta de Corte:</strong> {{ objDefecto.defectos_porcentaje_falta_de_corte }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>% Corte Profundo:</strong> {{ objDefecto.defectos_porcentaje_corte_profundo }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>% Corte Desviado:</strong> {{ objDefecto.defectos_porcentaje_corte_desviado }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="otros">
+      <ion-list>
+        <ion-item>
+          <ion-label><strong>Basura:</strong> {{ objDefecto.defectos_basura }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Total Defectos:</strong> {{ objDefecto.defectos_total_defectos }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Observaciones:</strong> {{ objDefecto.defectos_observaciones || 'Ninguna' }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Acciones Correctivas:</strong> {{ objDefecto.defectos_acciones_correctivas || 'Ninguna'
+            }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+  </ion-tabs>
+
+  <!--   <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button> -->
+</ion-content>

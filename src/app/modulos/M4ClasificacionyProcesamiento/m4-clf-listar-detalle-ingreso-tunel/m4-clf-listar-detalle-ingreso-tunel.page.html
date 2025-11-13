@@ -1,0 +1,162 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Ingreso ID: {{ objIngreso.clasificacion_id }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="detalle-card">
+    <ion-card-header>
+      <ion-card-title>Código: {{ objIngreso.clasificacion_codigo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Lote: {{ objIngreso.lote_codigo }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Proveedor: {{ objIngreso.proveedor_nombre }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Tipo: {{ objIngreso.tipo_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Clase: {{ objIngreso.clase_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Color: {{ objIngreso.color_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Corte: {{ objIngreso.corte_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Talla: {{ objIngreso.talla_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Peso: {{ objIngreso.peso_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Glaseo: {{ objIngreso.glaseo_cantidad }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Presentación: {{ objIngreso.presentacion_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label># Cajas: {{ objIngreso.clasificacion_n_cajas }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Libras Netas: {{ objIngreso.clasificacion_libras_netas }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Total: {{ objIngreso.clasificacion_total }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Rendimiento: {{ objIngreso.clasificacion_rendimiento }}%</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Coche: {{ objIngreso.coche_descripcion }} (Estado: {{ objIngreso.coche_estado }})</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Orden: {{ objIngreso.orden_codigo }} (Estado: {{ objIngreso.orden_estado }})</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Sobrante (lb): {{ objIngreso.sobrantes_lb }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Basura (lb): {{ objIngreso.basura_lb }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Observaciones: {{ objIngreso.clasificacion_observaciones }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+  <ion-button expand="block" color="success" (click)="generarLiquidacion()">Generar Liquidación</ion-button>
+</ion-content> -->
+
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Ingreso ID: {{ objIngreso.ingresotunel_id }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card>
+    <ion-card-header>
+      Código: {{ objIngreso.ingresotunel_codigo }}
+    </ion-card-header>
+  </ion-card>
+
+  <ion-list>
+    <ion-item>
+      <ion-label>Lote: {{ objIngreso.lote_codigo }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Proveedor: {{ objIngreso.proveedor_nombre }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Tipo: {{ objIngreso.tipo_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Clase: {{ objIngreso.clase_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Color: {{ objIngreso.color_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Corte: {{ objIngreso.corte_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Talla: {{ objIngreso.talla_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Peso: {{ objIngreso.peso_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Glaseo: {{ objIngreso.glaseo_cantidad }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Presentación: {{ objIngreso.presentacion_descripcion }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label># Cajas: {{ objIngreso.ingresotunel_n_cajas }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Libras Netas: {{ objIngreso.ingresotunel_libras_netas }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Total: {{ objIngreso.ingresotunel_total }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Rendimiento: {{ objIngreso.ingresotunel_rendimiento }}%</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Coche: {{ objIngreso.coche_descripcion }} (Estado: {{ objIngreso.coche_estado }})</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Orden: {{ objIngreso.orden_codigo }} (Estado: {{ objIngreso.orden_estado }})</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Sobrante (lb): {{ objIngreso.ingresotunel_sobrante }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Basura (lb): {{ objIngreso.ingresotunel_basura }}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Observaciones: {{ objIngreso.ingresotunel_observaciones }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+  <ion-button expand="block" color="secondary" (click)="generarLiquidacion()">Generar Liquidación</ion-button>
+</ion-content>

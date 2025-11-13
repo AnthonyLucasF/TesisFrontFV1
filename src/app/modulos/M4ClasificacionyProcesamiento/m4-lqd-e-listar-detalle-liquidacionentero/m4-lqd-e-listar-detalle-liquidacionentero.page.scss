@@ -1,0 +1,52 @@
+.fondo {
+  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 15s ease infinite;
+  padding: 16px; /* Espacio general */
+}
+
+.detalle-card {
+  padding: 8px;
+}
+
+ion-row {
+  margin-bottom: 8px;
+}
+
+ion-col {
+  padding: 4px;
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease;
+}
+
+ion-item:focus-within {
+  box-shadow: 0 4px 12px rgba(33, 147, 176, 0.3);
+}
+
+ion-button {
+  margin: 16px auto;
+  width: 90%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(33, 147, 176, 0.3);
+}
+
+/* Tabs */
+ion-tab-bar {
+  --background: #fff;
+}
+
+ion-tab-button {
+  --color-selected: #2193b0;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .detalle-card {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+}

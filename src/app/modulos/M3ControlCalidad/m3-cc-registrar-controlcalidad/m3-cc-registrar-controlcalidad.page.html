@@ -1,0 +1,152 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m3-cc-listar-controlcalidad"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Análisis' : 'Editar Análisis' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+
+<ion-content class="fondo">
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+      <ion-tab-button tab="analisis">
+        <ion-icon name="analytics-outline"></ion-icon>
+        Análisis
+      </ion-tab-button>
+      <ion-tab-button tab="pesos">
+        <ion-icon name="scale-outline"></ion-icon>
+        Pesos
+      </ion-tab-button>
+      <ion-tab-button tab="otros">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Otros
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="general">
+      <ion-list>
+        <ion-item>
+          <ion-label>Lote</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.lote_id">
+            <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Responsable</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.usuario_id">
+            <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Código Control Calidad</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_codigo"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Tipo Camarón</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.tipo_id" (ionChange)="onTipoChange()">
+            <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Clase</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.clase_id">
+            <ion-select-option *ngFor="let clase of listaClases" [value]="clase.clase_id">{{ clase.clase_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="analisis">
+      <ion-list>
+        <ion-item>
+          <ion-label>Color</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.color_id">
+            <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">{{ color.color_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Hora Control</ion-label>
+          <ion-datetime presentation="time" [(ngModel)]="objControlCalidad.c_calidad_hora_control"></ion-datetime>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Uniformidad</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_uniformidad"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Olor</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_olor"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Sabor</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_sabor"></ion-input>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="pesos">
+      <ion-list>
+        <ion-item>
+          <ion-label>Talla Real</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_real">
+            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Talla Marcada</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_marcada">
+            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Peso Bruto</ion-label>
+          <ion-input type="number" [(ngModel)]="objControlCalidad.c_calidad_peso_bruto"
+            (ionChange)="calcularTotal()"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Peso Neto</ion-label>
+          <ion-input type="number" [(ngModel)]="objControlCalidad.c_calidad_peso_neto"
+            (ionChange)="calcularTotal()"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Cuenta por Libra</ion-label>
+          <ion-input type="number" [(ngModel)]="objControlCalidad.c_calidad_cuenta_x_libra"
+            (ionChange)="calcularTotal()"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Total (automático): {{ objControlCalidad.c_calidad_total }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <ion-tab tab="otros">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Observaciones</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_observaciones"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Defecto Asociado</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.defectos_id">
+            <ion-select-option *ngFor="let def of listaDefectos" [value]="def.defectos_id">{{ def.defectos_codigo
+              }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-tab>
+  </ion-tabs>
+  <!--   <ion-button expand="block" (click)="Grabar()">Grabar</ion-button> -->
+</ion-content>

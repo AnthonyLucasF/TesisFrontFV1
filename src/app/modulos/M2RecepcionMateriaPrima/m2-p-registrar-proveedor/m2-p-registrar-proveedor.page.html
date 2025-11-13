@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m2-p-listar-proveedores"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Proveedor' : 'Editar Proveedor' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">RUC</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_ruc"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Código</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_codigo"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Camaronera</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_camaronera"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Contacto</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_contacto"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Dirección</ion-label>
+      <ion-input [(ngModel)]="objProveedor.proveedor_direccion"></ion-input>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+</ion-content>

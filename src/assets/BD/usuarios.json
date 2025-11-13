@@ -1,0 +1,104 @@
+[
+    {
+      "cedula": "1111100001",
+      "nombres": "Usuario Proveedor :D",
+      "usuario": "user.proveedor",
+      "clave": "Pr0v33d0R",
+      "estado": true,
+      "tipo": "Proveedor"
+    },
+
+    {
+      "cedula": "2222200001",
+      "nombres": "Recepcionista 1",
+      "usuario": "user.recepcion01",
+      "clave": "R3c3pci0N-01",
+      "estado": true,
+      "tipo": "RecepcionMateriaPrima"
+    },
+    {
+      "cedula": "2222200002",
+      "nombres": "Recepcionista 2",
+      "usuario": "user.recepcion02",
+      "clave": "R3c3pci0N-02",
+      "estado": true,
+      "tipo": "RecepcionMateriaPrima"
+    },
+
+    {
+      "cedula": "3333300001",
+      "nombres": "Calidad 1",
+      "usuario": "user.calidad01",
+      "clave": "Ca1!daD-01",
+      "estado": true,
+      "tipo": "ControlCalidad"
+    },
+    {
+      "cedula": "3333300002",
+      "nombres": "Calidad 2",
+      "usuario": "user.calidad02",
+      "clave": "Ca1!daD-02",
+      "estado": true,
+      "tipo": "ControlCalidad"
+    },
+
+    {
+      "cedula": "4444400001",
+      "nombres": "Liquidador 1",
+      "usuario": "user.clasificacion01",
+      "clave": "L!Qu!daD0R-01",
+      "estado": true,
+      "tipo": "ClasificacionyProcesamiento"
+    },
+    {
+      "cedula": "4444400002",
+      "nombres": "Liquidador 2",
+      "usuario": "user.clasificacion02",
+      "clave": "L!Qu!daD0R-02",
+      "estado": true,
+      "tipo": "ClasificacionyProcesamiento"
+    },
+
+    {
+      "cedula": "5555500001",
+      "nombres": "Masterizado 1",
+      "usuario": "user.masterizado01",
+      "clave": "Ma5teR!zaD0-01",
+      "estado": true,
+      "tipo": "Masterizado"
+    },
+    {
+      "cedula": "5555500002",
+      "nombres": "Masterizado 2",
+      "usuario": "user.masterizado02",
+      "clave": "Ma5teR!zaD0-02",
+      "estado": true,
+      "tipo": "Masterizado"
+    },
+
+    {
+      "cedula": "6666600001",
+      "nombres": "Boss 1",
+      "usuario": "user.gerencia01",
+      "clave": "G3R3nc!A-01",
+      "estado": true,
+      "tipo": "Gerencia"
+    },
+    {
+      "cedula": "6666600002",
+      "nombres": "Boss 2",
+      "usuario": "user.gerencia02",
+      "clave": "G3R3nc!A-02",
+      "estado": true,
+      "tipo": "Gerencia"
+    },
+
+    {
+      "cedula": "2450284902",
+      "nombres": "Anthony Lucas F",
+      "usuario": "ASLFadmin",
+      "clave": "Al7746Ly2450",
+      "estado": true,
+      "tipo": "Administrador"
+    }
+  ]

@@ -1,0 +1,45 @@
+<ion-header translucent>
+  <ion-toolbar color="success">
+    <ion-title class="custom-title">Lote {{ codigoLote }}</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mostrar-analisis"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <ion-item-sliding *ngFor="let cc of listaControlCalidad" #ionItemSliding>
+    <ion-item>
+      <ion-label>
+        <h2><b>Control Calidad ID:</b> {{ cc.c_calidad_id }}</h2>
+        <h3 style="margin-top: 6px;">🧠 Análisis</h3>
+        <p>Olor: {{ cc.c_calidad_olor }}</p>
+        <p>Sabor: {{ cc.c_calidad_sabor }}</p>
+        <p>Color: A{{ cc.color_id }}</p>
+        <p>Talla Real: {{ cc.c_calidad_talla_real }}</p>
+        <p>Talla Marcada: {{ cc.c_calidad_talla_marcada }}</p>
+        <p>Peso Bruto: {{ cc.c_calidad_peso_bruto }}</p>
+        <p>Peso Neto: {{ cc.c_calidad_peso_neto }}</p>
+        <p>Cuenta por Libra Leve: {{ cc.c_calidad_cuenta_x_libra }}</p>
+        <p>Total: {{ cc.c_calidad_total }}</p>
+        <p>Uniformidad: {{ cc.c_calidad_uniformidad }}</p>
+        <p>Observaciones: {{ cc.c_calidad_observaciones }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item-options side="end">
+      <ion-item-option color="secondary" (click)="fun_editar(cc.c_calidad_id, ionItemSliding)">
+        <ion-icon name="create-outline"></ion-icon> Editar
+      </ion-item-option>
+      <ion-item-option color="danger" (click)="fun_eliminar(cc, ionItemSliding)">
+        <ion-icon name="trash-outline"></ion-icon> Eliminar
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+
+  <ng-template #sinDatos>
+    <ion-item>
+      <ion-label color="medium">No se encontró análisis registrado para este lote.</ion-label>
+    </ion-item>
+  </ng-template>
+</ion-content>

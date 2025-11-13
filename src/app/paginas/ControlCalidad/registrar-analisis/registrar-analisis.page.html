@@ -1,0 +1,154 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="mostrar-analisis"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id == 0 ? 'Nuevo ' : 'Editar ' }}Análisis</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <!--     <ion-item>
+      <ion-label position="stacked">Lote:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.lote_id" interface="popover" [disabled]="id > 0">
+        <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item> -->
+
+    <ion-item>
+      <ion-label position="stacked">Lote:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.lote_id" interface="popover" [disabled]="id > 0"
+        (ionChange)="asignarDefectoAlLoteSeleccionado()">
+        <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">
+          {{ lote.lote_codigo }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Responsable:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.usuario_id" interface="popover">
+        <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Código de Control de Calidad:</ion-label>
+      <ion-input type="text" name="c_calidad_codigo" [(ngModel)]="objControlCalidad.c_calidad_codigo"
+        placeholder="Cc-xxx-2025"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tipo de Camarón:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.tipo_id" interface="popover">
+        <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Clase:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.clase_id" interface="popover">
+        <ion-select-option *ngFor="let clase of listaClases" [value]="clase.clase_id">
+          {{ clase.clase_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Color -->
+    <ion-item>
+      <ion-label position="stacked">Color</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.color_id">
+        <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">
+          {{ color.color_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Hora de Control:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_hora_control" type="time"></ion-input>
+    </ion-item>
+
+    <!--     <ion-item>
+      <ion-label position="stacked">Talla Real:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_talla_real"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Talla Marcada:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_talla_marcada"></ion-input>
+    </ion-item> -->
+
+    <ion-item>
+      <ion-label position="stacked">Talla Real:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_real" interface="popover">
+        <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_descripcion">
+          {{ talla.talla_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Talla Marcada:</ion-label>
+      <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_marcada" interface="popover">
+        <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_descripcion">
+          {{ talla.talla_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Peso Bruto:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_peso_bruto" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Peso Neto:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_peso_neto" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cuenta por Libra Leve:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_cuenta_x_libra" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Total:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_total" type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Uniformidad:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_uniformidad"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Olor:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_olor"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Sabor:</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.c_calidad_sabor"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Observaciones:</ion-label>
+      <ion-textarea [(ngModel)]="objControlCalidad.c_calidad_observaciones"></ion-textarea>
+    </ion-item>
+
+    <!--     <ion-item>
+      <ion-label position="stacked">ID de Defectos (si aplica):</ion-label>
+      <ion-input [(ngModel)]="objControlCalidad.defectos_id" type="number"></ion-input>
+    </ion-item> -->
+  </ion-list>
+</ion-content>

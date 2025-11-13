@@ -1,0 +1,46 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Choferes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item *ngFor="let chofer of listaChoferes" (click)="verDetalle(chofer.chofer_id)">
+      <ion-label>{{ chofer.chofer_nombre }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content> -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Choferes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar por nombre..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-list>
+    <ion-item *ngFor="let chofer of listaFiltrada" (click)="verDetalle(chofer.chofer_id)">
+      <ion-label>{{ chofer.chofer_nombre }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

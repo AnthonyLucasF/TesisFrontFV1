@@ -1,0 +1,244 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="mostrar-clasificacion"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo ' : 'Editar ' }}Clasificación</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+
+    <!-- Lote -->
+    <ion-item>
+      <ion-label position="stacked">Lote</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.lote_id" [disabled]="id > 0" (ionChange)="onLoteSeleccionado()">
+        <ion-select-option *ngFor="let l of listaLotes" [value]="l.lote_id">
+          {{ l.lote_codigo }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Usuario -->
+    <ion-item>
+      <ion-label position="stacked">Usuario Responsable</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.usuario_id">
+        <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">
+          {{ u.usuario_nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Código de Clasificación -->
+    <ion-item>
+      <ion-label position="stacked">Código de Clasificación</ion-label>
+      <ion-input type="text" [(ngModel)]="objClasificacion.clasificacion_codigo" placeholder="Cf-xxx-2025"></ion-input>
+    </ion-item>
+
+    <!-- Fecha -->
+    <ion-item>
+      <ion-label position="stacked">Fecha de Ingreso</ion-label>
+      <ion-datetime presentation="date" [value]="objClasificacion.clasificacion_coche_fecha"
+        (ionChange)="asignarFecha($event.detail.value, 'fecha')"></ion-datetime>
+    </ion-item>
+
+    <!-- Hora -->
+    <ion-item>
+      <ion-label position="stacked">Hora de Ingreso</ion-label>
+      <ion-datetime presentation="time" [value]="objClasificacion.clasificacion_coche_hora"
+        (ionChange)="asignarFecha($event.detail.value, 'hora')"></ion-datetime>
+    </ion-item>
+
+    <!-- Proveedor (autocompletado) -->
+    <ion-item>
+      <ion-label position="stacked">Proveedor</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.proveedor_id" disabled>
+        <ion-select-option *ngFor="let proveedor of listaProveedores" [value]="proveedor.proveedor_id">
+          {{ proveedor.proveedor_nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Grupo -->
+    <ion-item>
+      <ion-label position="stacked">Grupo</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.grupo_id">
+        <ion-select-option *ngFor="let grupo of listaGrupos" [value]="grupo.grupo_id">
+          {{ grupo.grupo_nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Defectos (autocompletado) -->
+    <ion-item>
+      <ion-label position="stacked">Defecto ID</ion-label>
+      <ion-input type="text" [value]="objClasificacion.defectos_id" readonly></ion-input>
+    </ion-item>
+
+    <!-- Control Calidad (autocompletado) -->
+    <ion-item>
+      <ion-label position="stacked">Control Calidad ID</ion-label>
+      <ion-input type="text" [value]="objClasificacion.c_calidad_id" readonly></ion-input>
+    </ion-item>
+
+    <!-- Máquina -->
+    <ion-item>
+      <ion-label position="stacked">Máquina</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.maquina_id">
+        <ion-select-option *ngFor="let maquina of listaMaquinas" [value]="maquina.maquina_id">
+          {{ maquina.maquina_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Coche -->
+    <ion-item>
+      <ion-label position="stacked">Coche</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.coche_id">
+        <ion-select-option *ngFor="let c of listaCoches" [value]="c.coche_id">
+          {{ c.coche_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Orden -->
+    <ion-item>
+      <ion-label position="stacked">Orden</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.orden_id">
+        <ion-select-option *ngFor="let orden of listaOrdenes" [value]="orden.orden_id">
+          {{ orden.orden_codigo }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Tipo (autocompletado) -->
+    <ion-item>
+      <ion-label position="stacked">Tipo</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.tipo_id" disabled>
+        <ion-select-option *ngFor="let t of listaTipos" [value]="t.tipo_id">
+          {{ t.tipo_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Clase (autocompletado) -->
+    <ion-item>
+      <ion-label position="stacked">Clase</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.clase_id" disabled>
+        <ion-select-option *ngFor="let clase of listaClases" [value]="clase.clase_id">
+          {{ clase.clase_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Color (autocompletado) -->
+    <!--     <ion-item>
+      <ion-label position="stacked">Color</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.color_id">
+        <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">
+          {{ color.color_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item> -->
+    <ion-item>
+      <ion-label position="stacked">Color</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.color_id" disabled>
+        <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">
+          {{ color.color_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Talla -->
+    <ion-item>
+      <ion-label position="stacked">Talla</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.talla_id">
+        <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">
+          {{ talla.talla_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Corte -->
+    <ion-item>
+      <ion-label position="stacked">Corte</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.corte_id">
+        <ion-select-option *ngFor="let corte of listaCortes" [value]="corte.corte_id">
+          {{ corte.corte_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Peso (afecta libras netas) -->
+    <ion-item>
+      <ion-label position="stacked">Peso</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.peso_id" (ionChange)="onPesoSeleccionado()">
+        <ion-select-option *ngFor="let peso of listaPesos" [value]="peso.peso_id">
+          {{ peso.peso_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Glaseo -->
+    <ion-item>
+      <ion-label position="stacked">Glaseo</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.glaseo_id">
+        <ion-select-option *ngFor="let glaseo of listaGlaseos" [value]="glaseo.glaseo_id">
+          {{ glaseo.glaseo_cantidad }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Presentación -->
+    <ion-item>
+      <ion-label position="stacked">Presentación</ion-label>
+      <ion-select [(ngModel)]="objClasificacion.presentacion_id">
+        <ion-select-option *ngFor="let presentacion of listaPresentaciones" [value]="presentacion.presentacion_id">
+          {{ presentacion.presentacion_descripcion }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Datos numéricos -->
+    <ion-item>
+      <ion-label position="stacked">Peso Neto</ion-label>
+      <!-- <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_peso_neto"></ion-input> -->
+      <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_peso_neto" readonly></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">N° Cajas</ion-label>
+      <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_n_cajas"
+        (ionInput)="recalcularTotales()"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Libras Netas</ion-label>
+      <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_libras_netas" readonly></ion-input>
+    </ion-item>
+
+    <!-- Subtotal y total -->
+    <ion-item>
+      <ion-label position="stacked">Subtotal</ion-label>
+      <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_subtotales" readonly></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Total</ion-label>
+      <ion-input type="number" [(ngModel)]="objClasificacion.clasificacion_total" readonly></ion-input>
+    </ion-item>
+
+    <!-- Observaciones -->
+    <ion-item>
+      <ion-label position="stacked">Observaciones</ion-label>
+      <ion-input type="text" [(ngModel)]="objClasificacion.clasificacion_observaciones"></ion-input>
+    </ion-item>
+
+  </ion-list>
+</ion-content>

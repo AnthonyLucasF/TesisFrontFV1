@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="vehiculos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{id==0? 'Nuevo ':'Editar '}}Vehículo</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<ion-list>
+  <!-- Item para Placa del Vehículo -->
+  <ion-item>
+    <ion-label position="stacked">Placa:</ion-label>
+    <ion-input type="text" [(ngModel)]="objVehiculo.vehiculo_placa"></ion-input>
+  </ion-item>
+
+  <!-- Item para Tipo del Vehículo -->
+   <ion-item>
+    <ion-label position="stacked" >Tipo:</ion-label>
+    <ion-input type="text" [(ngModel)]="objVehiculo.vehiculo_tipo"></ion-input>
+   </ion-item>
+
+     <!-- Item para Capacidad del Vehículo -->
+   <ion-item>
+    <ion-label position="stacked" >Capacidad:</ion-label>
+    <ion-input type="text" [(ngModel)]="objVehiculo.vehiculo_capacidad"></ion-input>
+   </ion-item>
+</ion-list>
+</ion-content>

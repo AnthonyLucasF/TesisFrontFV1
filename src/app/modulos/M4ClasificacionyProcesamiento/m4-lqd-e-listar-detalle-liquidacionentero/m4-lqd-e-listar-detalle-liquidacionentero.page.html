@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-lqd-e-listar-liquidacionentero"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Liquidación Entero ID: {{ objLiquidacion.liquidacion_id }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="detalle-card">
+    <ion-card-header>
+      <ion-card-title>Código: {{ objLiquidacion.liquidacion_codigo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Lote: {{ objLiquidacion.lote_codigo }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Rendimiento: {{ objLiquidacion.liquidacion_rendimiento }}%</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Basura: {{ objLiquidacion.liquidacion_basura }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>Observaciones: {{ objLiquidacion.liquidacion_observaciones }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+</ion-content>

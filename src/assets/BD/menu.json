@@ -1,0 +1,452 @@
+[
+    {
+        "descripcion": "Proveedores",
+        "icono": "business-outline",
+        "url": "",
+        "rol": "Proveedor",
+        "submenu": [
+            {
+                "descripcion": "Proveedores",
+                "icono": "information-circle-outline",
+                "url": "/pantallavacia",
+                "rol": "Proveedor"
+            }
+        ]
+    },
+    {
+        "descripcion": "Choferes y Vehículos",
+        "icono": "cube-outline",
+        "url": "",
+        "rol": "RecepcionMateriaPrima",
+        "submenu": [
+            {
+                "descripcion": "Vehículos",
+                "icono": "car-sport-outline",
+                "url": "/m2-vh-listar-vehiculos",
+                "rol": "RecepcionMateriaPrima"
+            },
+            {
+                "descripcion": "Choferes",
+                "icono": "people-outline",
+                "url": "/m2-ch-listar-choferes",
+                "rol": "RecepcionMateriaPrima"
+            },
+            {
+                "descripcion": "Proveedores",
+                "icono": "business-outline",
+                "url": "/m2-p-listar-proveedores",
+                "rol": "RecepcionMateriaPrima"
+            }
+        ]
+    },
+    {
+        "descripcion": "Recepción de Materia Prima",
+        "icono": "archive-outline",
+        "url": "",
+        "rol": "RecepcionMateriaPrima",
+        "submenu": [
+            {
+                "descripcion": "Peso Promedio",
+                "icono": "scale-outline",
+                "url": "/pantallavacia",
+                "rol": "RecepcionMateriaPrima"
+            },
+            {
+                "descripcion": "Lotes (Materia Prima)",
+                "icono": "fish-outline",
+                "url": "/m2-l-listar-lotes",
+                "rol": "RecepcionMateriaPrima"
+            }
+        ]
+    },
+    {
+        "descripcion": "Control de Calidad",
+        "icono": "checkmark-circle-outline",
+        "url": "",
+        "rol": "ControlCalidad",
+        "submenu": [
+            {
+                "descripcion": "Análisis de Defectos",
+                "icono": "bug-outline",
+                "url": "/m3-df-listar-defectos",
+                "rol": "ControlCalidad"
+            },
+            {
+                "descripcion": "Análisis de Materia Prima",
+                "icono": "eyedrop-outline",
+                "url": "/m3-cc-listar-controlcalidad",
+                "rol": "ControlCalidad"
+            }
+        ]
+    },
+    {
+        "descripcion": "Clasificación y Procesamiento",
+        "icono": "layers-outline",
+        "url": "",
+        "rol": "ClasificacionyProcesamiento",
+        "submenu": [
+            {
+                "descripcion": "Órdenes de Producción",
+                "icono": "document-text-outline",
+                "url": "/m6-op-listar-ordenes",
+                "rol": "ClasificacionyProcesamiento"
+            },
+            {
+                "descripcion": "Ingreso de Túnel",
+                "icono": "enter-outline",
+                "url": "/m4-clf-listar-ingreso-tunel",
+                "rol": "ClasificacionyProcesamiento"
+            },
+            {
+                "descripcion": "Valor Agregado",
+                "icono": "ellipsis-horizontal-outline",
+                "url": "",
+                "rol": "ClasificacionyProcesamiento",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Valor Agregado (Proceso Descabezado)",
+                        "icono": "cut-outline",
+                        "url": "/m4-va-listar-descabezado",
+                        "rol": "ClasificacionyProcesamiento"
+                    },
+                    {
+                        "descripcion": "Valor Agregado (Proceso Pelado)",
+                        "icono": "cut-outline",
+                        "url": "/m4-va-listar-pelado",
+                        "rol": "ClasificacionyProcesamiento"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Liquidación",
+                "icono": "ellipsis-vertical-outline",
+                "url": "",
+                "rol": "ClasificacionyProcesamiento",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Liquidación (Entero)",
+                        "icono": "receipt-outline",
+                        "url": "/m4-lqd-e-listar-liquidacionentero",
+                        "rol": "ClasificacionyProcesamiento"
+                    },
+                    {
+                        "descripcion": "Liquidación (Cola)",
+                        "icono": "receipt-outline",
+                        "url": "/m4-lqd-c-listar-liquidacioncola'",
+                        "rol": "ClasificacionyProcesamiento"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "descripcion": "Masterizado",
+        "icono": "cube-outline",
+        "url": "",
+        "rol": "Masterizado",
+        "submenu": [
+            {
+                "descripcion": "Masterizado",
+                "icono": "cube-outline",
+                "url": "/m5-m-listar-master",
+                "rol": "Masterizado"
+            }
+        ]
+    },
+    {
+        "descripcion": "Gerencia",
+        "icono": "desktop-outline",
+        "url": "",
+        "rol": "Gerencia",
+        "submenu": [
+            {
+                "descripcion": "Órdenes de Producción",
+                "icono": "reader-outline",
+                "url": "/m6-op-listar-ordenes",
+                "rol": "Gerencia"
+            },
+            {
+                "descripcion": "Liquidación",
+                "icono": "ellipsis-vertical-outline",
+                "url": "",
+                "rol": "Gerencia",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Liquidación de entero",
+                        "icono": "receipt-outline",
+                        "url": "/liquidaciones-enteros",
+                        "rol": "Gerencia"
+                    },
+                    {
+                        "descripcion": "Liquidación de cola",
+                        "icono": "receipt-outline",
+                        "url": "/liquidaciones-colas",
+                        "rol": "Gerencia"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Trazabilidad Lotes",
+                "icono": "trail-sign-outline",
+                "url": "/trazabilidad",
+                "rol": "Gerencia"
+            }
+        ]
+    },
+    {
+        "descripcion": "Administrador",
+        "icono": "person-outline",
+        "url": "",
+        "rol": "Administrador",
+        "submenu": [
+            {
+                "descripcion": "Opciones del Desarrollador",
+                "icono": "person-outline",
+                "url": "/pantallavacia",
+                "rol": "Administrador"
+            }
+        ]
+    },
+    {
+        "descripcion": "Información",
+        "icono": "information-circle-outline",
+        "url": "/m2info",
+        "rol": "RecepcionMateriaPrima"
+    },
+    {
+        "descripcion": "Información",
+        "icono": "information-circle-outline",
+        "url": "/pantallavacia",
+        "rol": "ControlCalidad"
+    },
+    {
+        "descripcion": "Información",
+        "icono": "information-circle-outline",
+        "url": "/pantallavacia",
+        "rol": "ClasificacionyProcesamiento"
+    },
+    {
+        "descripcion": "Información",
+        "icono": "information-circle-outline",
+        "url": "/pantallavacia",
+        "rol": "Masterizado"
+    },
+    {
+        "descripcion": "Información",
+        "icono": "information-circle-outline",
+        "url": "/pantallavacia",
+        "rol": "Gerencia"
+    },
+    {
+        "descripcion": "Listas",
+        "icono": "folder-open-outline",
+        "url": "/listas",
+        "rol": ""
+    },
+    {
+        "descripcion": "Guía del Usuario",
+        "icono": "help-circle-outline",
+        "url": "/pantallavacia",
+        "rol": ""
+    },
+    {
+        "descripcion": "Antiguo Menú",
+        "icono": "business-outline",
+        "url": "",
+        "rol": "Administrador",
+        "submenu": [
+            {
+                "descripcion": "Proveedores",
+                "icono": "business-outline",
+                "url": "",
+                "rol": "Proveedor",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Proveedores",
+                        "icono": "information-circle-outline",
+                        "url": "/proveedores",
+                        "rol": "Proveedor"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Choferes y Vehículos",
+                "icono": "cube-outline",
+                "url": "",
+                "rol": "RecepcionMateriaPrima",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Choferes",
+                        "icono": "people-outline",
+                        "url": "/choferes",
+                        "rol": "RecepcionMateriaPrima"
+                    },
+                    {
+                        "descripcion": "Vehículos",
+                        "icono": "car-sport-outline",
+                        "url": "/vehiculos",
+                        "rol": "RecepcionMateriaPrima"
+                    },
+                    {
+                        "descripcion": "Proveedores",
+                        "icono": "business-outline",
+                        "url": "/proveedores",
+                        "rol": "RecepcionMateriaPrima"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Recepción de Materia Prima",
+                "icono": "archive-outline",
+                "url": "",
+                "rol": "RecepcionMateriaPrima",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Peso Promedio",
+                        "icono": "scale-outline",
+                        "url": "/pesos-promedios",
+                        "rol": "RecepcionMateriaPrima"
+                    },
+                    {
+                        "descripcion": "Lotes (Materia Prima)",
+                        "icono": "fish-outline",
+                        "url": "/lotes",
+                        "rol": "RecepcionMateriaPrima"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Control de Calidad",
+                "icono": "checkmark-circle-outline",
+                "url": "",
+                "rol": "ControlCalidad",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Análisis de Defectos",
+                        "icono": "bug-outline",
+                        "url": "/defectos",
+                        "rol": "ControlCalidad"
+                    },
+                    {
+                        "descripcion": "Análisis de Materia Prima",
+                        "icono": "eyedrop-outline",
+                        "url": "/analisis-materia-prima",
+                        "rol": "ControlCalidad"
+                    }
+                ]
+            },
+            {
+                "descripcion": "Clasificación y Procesamiento",
+                "icono": "layers-outline",
+                "url": "",
+                "rol": "ClasificacionyProcesamiento",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Órdenes de Producción",
+                        "icono": "document-text-outline",
+                        "url": "/ordenes-produccion",
+                        "rol": "ClasificacionyProcesamiento"
+                    },
+                    {
+                        "descripcion": "Ingreso de Túnel",
+                        "icono": "enter-outline",
+                        "url": "/mostrar-clasificacion",
+                        "rol": "ClasificacionyProcesamiento"
+                    },
+                    {
+                        "descripcion": "Valor Agregado",
+                        "icono": "ellipsis-horizontal-outline",
+                        "url": "",
+                        "rol": "ClasificacionyProcesamiento",
+                        "subsubmenu": [
+                            {
+                                "descripcion": "Valor Agregado (Proceso Descabezado)",
+                                "icono": "cut-outline",
+                                "url": "/liquidaciones-enteros",
+                                "rol": "ClasificacionyProcesamiento"
+                            },
+                            {
+                                "descripcion": "Valor Agregado (Proceso Pelado)",
+                                "icono": "cut-outline",
+                                "url": "/liquidaciones-colas",
+                                "rol": "ClasificacionyProcesamiento"
+                            }
+                        ]
+                    },
+                    {
+                        "descripcion": "Liquidación",
+                        "icono": "ellipsis-vertical-outline",
+                        "url": "",
+                        "rol": "ClasificacionyProcesamiento",
+                        "subsubmenu": [
+                            {
+                                "descripcion": "Liquidación (Entero)",
+                                "icono": "receipt-outline",
+                                "url": "/liquidaciones-enteros",
+                                "rol": "ClasificacionyProcesamiento"
+                            },
+                            {
+                                "descripcion": "Liquidación (Cola)",
+                                "icono": "receipt-outline",
+                                "url": "/liquidaciones-colas",
+                                "rol": "ClasificacionyProcesamiento"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "descripcion": "Masterizado",
+                "icono": "cube-outline",
+                "url": "/masterizado",
+                "rol": "Masterizado"
+            },
+            {
+                "descripcion": "Gerencia",
+                "icono": "desktop-outline",
+                "url": "",
+                "rol": "Gerencia",
+                "subsubmenu": [
+                    {
+                        "descripcion": "Órdenes de Producción",
+                        "icono": "reader-outline",
+                        "url": "/ordenes",
+                        "rol": "Gerencia"
+                    },
+                    {
+                        "descripcion": "Liquidación",
+                        "icono": "ellipsis-vertical-outline",
+                        "url": "",
+                        "rol": "Gerencia",
+                        "subsubmenu": [
+                            {
+                                "descripcion": "Liquidación de entero",
+                                "icono": "receipt-outline",
+                                "url": "/liquidaciones-enteros",
+                                "rol": "Gerencia"
+                            },
+                            {
+                                "descripcion": "Liquidación de cola",
+                                "icono": "receipt-outline",
+                                "url": "/liquidaciones-colas",
+                                "rol": "Gerencia"
+                            }
+                        ]
+                    },
+                    {
+                        "descripcion": "Trazabilidad Lotes",
+                        "icono": "trail-sign-outline",
+                        "url": "/trazabilidad",
+                        "rol": "Gerencia"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "descripcion": "Salir",
+        "icono": "log-out-outline",
+        "url": "/loginxd",
+        "rol": ""
+    }
+]

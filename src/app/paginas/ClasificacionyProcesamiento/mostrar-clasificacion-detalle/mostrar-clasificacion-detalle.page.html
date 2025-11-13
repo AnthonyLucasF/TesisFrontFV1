@@ -1,0 +1,56 @@
+<ion-header translucent>
+  <ion-toolbar color="success">
+    <ion-title class="custom-title">Lote {{ codigoLote }}</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mostrar-clasificacion"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <ion-item-sliding *ngFor="let c of listaClasificacion" #ionItemSliding>
+    <ion-item>
+      <ion-label>
+        <h2><strong>Coche Nº:</strong> {{ c.clasificacion_n_coche }}</h2>
+        <p><strong>Usuario:</strong> {{ c.usuario_nombre || c.usuario_id }}</p>
+        <p><strong>Orden:</strong> {{ c.orden_codigo || c.orden_id }}</p>
+        <p><strong>Grupo:</strong> {{ c.grupo_nombre || c.grupo_id }}</p>
+        <p><strong>Máquina:</strong> {{ c.maquina_descripcion || c.maquina_id }}</p>
+        <p><strong>Proveedor:</strong> {{ c.proveedor_nombre || c.proveedor_id }}</p>
+        <p><strong>Tipo:</strong> {{ c.tipo_descripcion || c.tipo_id }}</p>
+        <p><strong>Clase:</strong> {{ c.clase_descripcion || c.clase_id }}</p>
+        <p><strong>Corte:</strong> {{ c.corte_descripcion || c.corte_id }}</p>
+        <p><strong>Color:</strong> {{ c.color_descripcion || c.color_id }}</p>
+        <p><strong>Talla:</strong> {{ c.talla_descripcion || c.talla_id }}</p>
+        <p><strong>Peso:</strong> {{ c.peso_descripcion || c.peso_id }}</p>
+        <p><strong>Glaseo:</strong> {{ c.glaseo_cantidad || c.glaseo_id }}</p>
+        <p><strong>Presentación:</strong> {{ c.presentacion_descripcion || c.presentacion_id }}</p>
+        <p><strong>Peso Neto:</strong> {{ c.clasificacion_peso_neto }} lb</p>
+        <p><strong>N° Cajas:</strong> {{ c.clasificacion_n_cajas }}</p>
+        <p><strong>Libras Netas:</strong> {{ c.clasificacion_libras_netas }}</p>
+        <p><strong>Subtotal:</strong> {{ c.clasificacion_subtotales }}</p>
+        <p><strong>Total:</strong> {{ c.clasificacion_total }}</p>
+        <p><strong>Observaciones:</strong> {{ c.clasificacion_observaciones }}</p>
+        <p><strong>Fecha de Coche:</strong> {{ c.clasificacion_coche_fecha | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Hora de Coche:</strong> {{ c.clasificacion_coche_hora }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item-options side="end">
+      <ion-item-option color="secondary" (click)="fun_editar(c.clasificacion_id, ionItemSliding)">
+        <ion-icon name="create-outline"></ion-icon> Editar
+      </ion-item-option>
+      <ion-item-option color="danger" (click)="fun_eliminar(c, ionItemSliding)">
+        <ion-icon name="trash-outline"></ion-icon> Eliminar
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+
+  <ng-template #sinClasificacion>
+    <ion-item>
+      <ion-label color="medium">No se encontraron clasificaciones para este lote.</ion-label>
+    </ion-item>
+  </ng-template>
+
+</ion-content>

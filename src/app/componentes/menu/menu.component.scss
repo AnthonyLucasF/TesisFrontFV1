@@ -1,0 +1,228 @@
+@import "src/theme/variables.scss";
+
+.menu-fondo {
+  --background: linear-gradient(135deg, var(--card-bg), rgba(255,255,255,0.05));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  background-attachment: fixed;
+}
+
+// === BIENVENIDA ===
+.menu-bienvenida {
+  --background: var(--glass-bg);
+  border-radius: 18px;
+  margin: 16px 16px 10px;
+  padding: 16px;
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 6px 20px var(--shadow-color);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.welcome-text {
+  font-size: 17.5px !important;
+  font-weight: 700;
+  color: var(--text-primary) !important;
+  text-shadow: 0 1px 3px var(--shadow-color);
+}
+
+// === TOGGLE ===
+.toggle-item {
+  --background: var(--glass-bg);
+  border-radius: 16px;
+  margin: 8px 16px;
+  padding: 12px;
+  border: 1.5px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+
+  ion-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+
+  ion-toggle {
+    --handle-background-checked: var(--accent-color);
+    --background-checked: rgba(249, 115, 22, 0.2);
+  }
+}
+
+// === ÍTEMS PRINCIPALES ===
+.menu-principal-item {
+  --background: var(--glass-bg);
+  --border-radius: 18px;
+  margin: 10px 16px;
+  padding: 17px 18px;
+  border: 1.5px solid var(--glass-border);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 12px var(--shadow-color);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  ion-icon[slot="start"] {
+    font-size: 29px;
+    margin-right: 16px;
+    color: var(--icon-color);
+    transition: all 0.3s ease;
+  }
+
+  ion-label {
+    font-size: 18.5px !important;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    letter-spacing: 0.5px;
+  }
+
+  .arrow-icon {
+    font-size: 25px;
+    color: var(--neutral-color);
+    transition: all 0.3s ease;
+  }
+
+  &.expanded .arrow-icon {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+  }
+}
+
+.menu-principal-item:hover {
+  --background: var(--glass-bg);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 32px var(--shadow-color);
+  border-color: var(--accent-color);
+  z-index: 10;
+
+  &::before { opacity: 1; }
+
+  ion-icon[slot="start"] {
+    color: var(--icon-hover);
+    transform: scale(1.15);
+  }
+
+  .arrow-icon {
+    color: var(--accent-color);
+  }
+}
+
+// === ÍTEM ACTIVO ===
+.menu-principal-item.active {
+  border-left: 5px solid var(--accent-color);
+  background: linear-gradient(90deg, rgba(249,115,22,0.15) 5px, var(--card-bg) 5px);
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(249,115,22,0.2);
+
+  ion-icon[slot="start"] {
+    color: var(--accent-color);
+  }
+}
+
+// === SUBMENÚS ===
+.submenu-container {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  margin: 0 16px 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--glass-border);
+  animation: slideDown 0.45s ease-out;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.menu-sub-item {
+  --background: transparent;
+  padding-left: 70px !important;
+  padding-right: 18px;
+  min-height: 56px;
+  border-bottom: 1px dashed var(--glass-border);
+  transition: all 0.3s ease;
+
+  ion-icon[slot="start"] {
+    font-size: 25px;
+    margin-right: 14px;
+    color: var(--icon-color);
+  }
+
+  ion-label {
+    font-size: 17px !important;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+  }
+
+  .arrow-icon {
+    font-size: 23px;
+    color: var(--neutral-color);
+  }
+}
+
+.menu-sub-item:hover {
+  --background: rgba(255, 255, 255, 0.15);
+  padding-left: 74px !important;
+  border-left: 4px solid var(--accent-color);
+}
+
+// === SUBSUBMENÚS ===
+.subsubmenu-container {
+  background: rgba(0, 0, 0, 0.05);
+  animation: slideDown 0.4s ease-out;
+  border-left: 3px solid var 无(--accent-color);
+  margin-left: 20px;
+  padding-left: 10px;
+}
+
+.menu-subsub-item {
+  --background: transparent;
+  padding-left: 88px !important;
+  padding-right: 18px;
+  min-height: 50px;
+  transition: background 0.3s;
+
+  ion-icon[slot="start"] {
+    font-size: 23px;
+    margin-right: 12px;
+    color: var(--icon-color);
+  }
+
+  ion-label {
+    font-size: 16px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+  }
+}
+
+.menu-subsub-item:hover {
+  --background: rgba(255, 255, 255, 0.12);
+  color: var(--accent-color) !important;
+}
+
+// === ANIMACIONES ===
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; transform: translateY(-12px); }
+  to { opacity: 1; max-height: 800px; transform: translateY(0); }
+}
+
+// === RESPONSIVE ===
+@media (max-width: 600px) {
+  .menu-principal-item {
+    padding: 15px;
+    margin: 8px 12px;
+    ion-label { font-size: 17.5px !important; }
+    ion-icon[slot="start"] { font-size: 27px; }
+  }
+  .menu-sub-item { padding-left: 60px !important; }
+  .menu-subsub-item { padding-left: 76px !important; }
+}

@@ -1,0 +1,53 @@
+@import "src/theme/variables.scss";
+
+.fondo {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-size: 200% 200%;
+  animation: fondoMovimiento 20s ease-in-out infinite;
+  padding: 16px;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.info-card {
+  max-width: 800px;
+  margin: 16px auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px var(--shadow-color);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+ion-card-title {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+p {
+  font-size: 16px;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+ion-button {
+  --background: var(--accent-color);
+  --border-radius: 12px;
+  --color: #FFFFFF;
+  margin: 8px 0;
+}
+
+@media (min-width: 768px) {
+  .info-card {
+    max-width: 80%;
+  }
+}

@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-title class="custom-title">Proveedores</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="principal"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="servG.irA('/proveedor/' + 0)" class="add-button">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <span class="button-text">New</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-item-sliding *ngFor=" let proveedor of listaProveedores " #ionItemSliding>
+      <ion-item>
+        <ion-label>
+          <h2>{{proveedor.proveedor_nombre}}</h2>
+          <p>Camaronera: {{proveedor.proveedor_camaronera}}</p>
+          <p>RUC: {{proveedor.proveedor_ruc}}</p>
+          <p>Código:{{proveedor.proveedor_codigo}} </p>
+          <p>Dirección:{{proveedor.chofer_direccion}} </p>
+          <p>Contacto:{{proveedor.proveedor_contacto}} </p>
+        </ion-label>
+      </ion-item>
+      <!-- botones -->
+      <ion-item-options side="end">
+        <ion-item-option color="secondary" (click)="fun_editar(proveedor.proveedor_id,ionItemSliding)">
+          <ion-icon name="create-outline"></ion-icon>Editar</ion-item-option>
+        <ion-item-option color="danger" (click)="fun_eliminar(proveedor,ionItemSliding)">
+          <ion-icon name="trash-outline"></ion-icon>Eliminar</ion-item-option>
+      </ion-item-options>
+      <!--    fin botones -->
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

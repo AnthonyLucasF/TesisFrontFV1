@@ -1,0 +1,16 @@
+/* Estilo para el botón 'Save' */
+.save-button {
+    --background: #4CAF50;
+    /* Fondo verde más vibrante */
+    --border-radius: 25px;
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --height: 40px;
+    color: white;
+}
+
+.save-button .button-text {
+    font-size: 14px;
+    margin-left: 8px;
+    font-weight: 600;
+}

@@ -1,0 +1,219 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="defectos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{id==0? 'Nuevo ':'Editar '}}Defecto</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <!-- Item Código del Lote -->
+    <ion-item>
+      <ion-label position="stacked">Lote:</ion-label>
+      <ion-select [(ngModel)]="objDefecto.lote_id" interface="popover" [disabled]="id > 0">
+        <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">
+          {{ lote.lote_codigo }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Responsable:</ion-label>
+      <ion-select [(ngModel)]="objDefecto.usuario_id" interface="popover">
+        <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">
+          {{ u.usuario_nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Código de Defecto:</ion-label>
+      <ion-input type="text" name="defectos_codigo" [(ngModel)]="objDefecto.defectos_codigo" placeholder="Df-xxx-2025"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cabeza Roja:</ion-label>
+      <ion-input type="number" name="defectos_cabeza_roja" [(ngModel)]="objDefecto.defectos_cabeza_roja"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cabeza Naranja:</ion-label>
+      <ion-input type="number" name="defectos_cabeza_naranja"
+        [(ngModel)]="objDefecto.defectos_cabeza_naranja"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cabeza Floja:</ion-label>
+      <ion-input type="number" name="defectos_cabeza_floja" [(ngModel)]="objDefecto.defectos_cabeza_floja"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Hepato Reventado:</ion-label>
+      <ion-input type="number" name="defectos_hepato_reventado"
+        [(ngModel)]="objDefecto.defectos_hepato_reventado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Corbata:</ion-label>
+      <ion-input type="number" name="defectos_corbata" [(ngModel)]="objDefecto.defectos_corbata"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Deformes:</ion-label>
+      <ion-input type="number" name="defectos_deformes" [(ngModel)]="objDefecto.defectos_deformes"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Deshidratado Leve:</ion-label>
+      <ion-input type="number" name="defectos_deshidratado_leve"
+        [(ngModel)]="objDefecto.defectos_deshidratado_leve"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Deshidratado Moderado:</ion-label>
+      <ion-input type="number" name="defectos_deshidratado_moderado"
+        [(ngModel)]="objDefecto.defectos_deshidratado_moderado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Deterioro:</ion-label>
+      <ion-input type="number" name="defectos_deterioro" [(ngModel)]="objDefecto.defectos_deterioro"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Rojo:</ion-label>
+      <ion-input type="number" name="defectos_rojo" [(ngModel)]="objDefecto.defectos_rojo"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Juvenil:</ion-label>
+      <ion-input type="number" name="defectos_juvenil" [(ngModel)]="objDefecto.defectos_juvenil"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Flácidos:</ion-label>
+      <ion-input type="number" name="defectos_flacido" [(ngModel)]="objDefecto.defectos_flacido"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Mudado:</ion-label>
+      <ion-input type="number" name="defectos_mudado" [(ngModel)]="objDefecto.defectos_mudado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Mal Descabezado:</ion-label>
+      <ion-input type="number" name="defectos_mal_descabezado"
+        [(ngModel)]="objDefecto.defectos_mal_descabezado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Mezclas de Especies:</ion-label>
+      <ion-input type="number" name="defectos_mezclas_de_especies"
+        [(ngModel)]="objDefecto.defectos_mezclas_de_especies"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Necrosis Leve:</ion-label>
+      <ion-input type="number" name="defectos_necrosis_leve"
+        [(ngModel)]="objDefecto.defectos_necrosis_leve"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Necrosis Moderada:</ion-label>
+      <ion-input type="number" name="defectos_necrosis_moderada"
+        [(ngModel)]="objDefecto.defectos_necrosis_moderada"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Quebrado:</ion-label>
+      <ion-input type="number" name="defectos_quebrado" [(ngModel)]="objDefecto.defectos_quebrado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Pequeños:</ion-label>
+      <ion-input type="number" name="defectos_pequenios" [(ngModel)]="objDefecto.defectos_pequenios"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Melanosis:</ion-label>
+      <ion-input type="number" name="defectos_melanosis" [(ngModel)]="objDefecto.defectos_melanosis"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">3er Segmento Separado:</ion-label>
+      <ion-input type="number" name="defectos_3er_segmento_separado"
+        [(ngModel)]="objDefecto.defectos_3er_segmento_separado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Cáscara:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_cascara"
+        [(ngModel)]="objDefecto.defectos_porcentaje_cascara"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Intestino:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_intestino"
+        [(ngModel)]="objDefecto.defectos_porcentaje_intestino"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Sin telón:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_sin_telon"
+        [(ngModel)]="objDefecto.defectos_porcentaje_sin_telon"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Falta de Corte:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_falta_de_corte"
+        [(ngModel)]="objDefecto.defectos_porcentaje_falta_de_corte"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Corte Profundo:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_corte_profundo"
+        [(ngModel)]="objDefecto.defectos_porcentaje_corte_profundo"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">% Corte Desviado:</ion-label>
+      <ion-input type="number" name="defectos_porcentaje_corte_desviado"
+        [(ngModel)]="objDefecto.defectos_porcentaje_corte_desviado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Basura:</ion-label>
+      <ion-input type="number" name="defectos_basura" [(ngModel)]="objDefecto.defectos_basura"></ion-input>
+    </ion-item>
+
+    <!--     <ion-item>
+      <ion-label position="stacked">Total Defectos:</ion-label>
+      <ion-input type="number" [(ngModel)]="objDefecto.defectos_total_defectos"></ion-input>
+    </ion-item> -->
+
+    <ion-item>
+      <ion-label position="stacked"><b>Total Defectos (automático):</b></ion-label>
+      <ion-input type="number" [value]="calcularTotalDefectos()" disabled></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Observaciones:</ion-label>
+      <ion-textarea rows="3" name="defectos_observaciones"
+        [(ngModel)]="objDefecto.defectos_observaciones"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Acciones Correctivas:</ion-label>
+      <ion-textarea rows="3" name="defectos_acciones_correctivas"
+        [(ngModel)]="objDefecto.defectos_acciones_correctivas"></ion-textarea>
+    </ion-item>
+
+  </ion-list>
+</ion-content>

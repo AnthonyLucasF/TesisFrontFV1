@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Listado de Defectos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- <ion-content class="fondo">
+  <ion-list>
+    <ion-item *ngFor="let defecto of listaDefectos" (click)="verDetalle(defecto.defectos_id)">
+      <ion-label>
+        ID: {{ defecto.defectos_id }}<br>
+        Código: {{ defecto.defectos_codigo || 'Sin código' }}<br>
+        Lote: {{ defecto.lote_codigo || 'Desconocido' }}<br>
+        Total Defectos: {{ defecto.defectos_total_defectos }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content> -->
+
+<ion-content class="fondo">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="toggleShowAll()">{{ showAll ? 'Mostrar Último' : 'Mostrar Todos' }}</ion-button>
+    </ion-buttons>
+    <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  </ion-toolbar>
+  <ion-list>
+    <ion-item *ngFor="let defecto of listaFiltrada" (click)="verDetalle(defecto.defectos_id)">
+      <ion-label>
+        Lote: {{ defecto.lote_codigo || 'Desconocido' }}<br>
+        Código Defecto: {{ defecto.defectos_codigo || 'Sin código' }}<br>
+        Proveedor: {{ defecto.lote_proveedor_nombre || 'Desconocido' }}<br>
+        Total Defectos: {{ defecto.defectos_total_defectos }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <p *ngIf="listaFiltrada.length === 0" class="no-data">No hay defectos disponibles</p>
+</ion-content>

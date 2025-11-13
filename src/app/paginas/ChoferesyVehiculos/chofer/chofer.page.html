@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="choferes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{id==0? 'Nuevo ':'Editar '}}Chofer</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" (click)="Grabar()">
+        <ion-icon name="save-outline"></ion-icon> Grabar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<ion-list>
+  <!-- Item Nombre del chofer -->
+  <ion-item>
+    <ion-label position="stacked">Nombre:</ion-label>
+    <ion-input type="text" [(ngModel)]="objChofer.chofer_nombre"></ion-input>
+  </ion-item>
+
+  <!-- Item para Cédula del chofer -->
+   <ion-item>
+    <ion-label position="stacked" >Cedula:</ion-label>
+    <ion-input type="text" [(ngModel)]="objChofer.chofer_cedula"></ion-input>
+   </ion-item>
+
+     <!-- Item para Licencia del chofer -->
+   <ion-item>
+    <ion-label position="stacked" >Licencia:</ion-label>
+    <ion-input type="text" [(ngModel)]="objChofer.chofer_licencia"></ion-input>
+   </ion-item>
+
+     <!-- Item para Teléfono del chofer -->
+   <ion-item>
+    <ion-label position="stacked" >Teléfono:</ion-label>
+    <ion-input type="text" [(ngModel)]="objChofer.chofer_telefono"></ion-input>
+   </ion-item>
+</ion-list>
+</ion-content>

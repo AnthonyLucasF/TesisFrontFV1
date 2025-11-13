@@ -1,0 +1,111 @@
+/* Estilos personalizados para el título */
+.custom-title {
+    font-size: 26px;
+    /* Tamaño grande y atractivo */
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    transition: font-size 0.3s ease, color 0.3s ease;
+}
+/* Estilos personalizados para el título */
+.custom-title {
+    font-size: 26px;
+    /* Tamaño grande y atractivo */
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    transition: font-size 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto de reducción y cambio de color al hacer scroll */
+ion-header.ion-header-translucent {
+    --background: rgba(255, 255, 255, 0.9);
+    /* Fondo blanco ligeramente translúcido */
+}
+
+ion-title {
+    transition: all 0.3s ease;
+}
+
+ion-content {
+    padding-top: 56px;
+    /* Asegura que el contenido no se sobreponga al header */
+}
+
+/* Animación cuando el usuario hace scroll */
+ion-header {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para dar profundidad */
+}
+
+ion-header.sticky {
+    background: rgba(0, 0, 0, 0.85);
+    /* Fondo oscuro y sólido al hacer scroll */
+}
+
+ion-title.sticky {
+    font-size: 22px;
+    /* Reducir tamaño del título al hacer scroll */
+    color: #f4f4f4;
+    /* Cambiar color a blanco */
+}
+/* Efecto de reducción y cambio de color al hacer scroll */
+ion-header.ion-header-translucent {
+    --background: rgba(255, 255, 255, 0.9);
+    /* Fondo blanco ligeramente translúcido */
+}
+
+ion-title {
+    transition: all 0.3s ease;
+}
+
+ion-content {
+    padding-top: 56px;
+    /* Asegura que el contenido no se sobreponga al header */
+}
+
+/* Animación cuando el usuario hace scroll */
+ion-header {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    /* Sombra suave para dar profundidad */
+}
+
+ion-header.sticky {
+    background: rgba(0, 0, 0, 0.85);
+    /* Fondo oscuro y sólido al hacer scroll */
+}
+
+ion-title.sticky {
+    font-size: 22px;
+    /* Reducir tamaño del título al hacer scroll */
+    color: #f4f4f4;
+    /* Cambiar color a blanco */
+}
+
+
+
+ion-icon {
+    font-size: 80px;
+}
+
+ion-card-content {
+    font-size: 80px;
+    text-align: center;
+}
+
+ion-card-title {
+    font-size: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.colorboton1 {
+    --ion-background-color: #12285e;
+    color: rgb(12, 243, 247);
+}
+
+.colorboton2 {
+    --ion-background-color: #345e12;
+    color: rgb(12, 243, 247);
+}
+

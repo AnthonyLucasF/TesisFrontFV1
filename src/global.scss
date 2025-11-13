@@ -35,3 +35,161 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+
+/* === RESET & BASE === */
+* {
+  box-sizing: border-box;
+}
+
+/* === FONT GLOBAL (NUNITO) === */
+body, ion-app {
+  font-family: 'Nunito', sans-serif;
+}
+
+/* === FONDO ANIMADO GLOBAL === */
+.fondo-animado {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), #2980b9);
+  background-size: 200% 200%;
+  animation: fondoMovimiento 18s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@keyframes fondoMovimiento {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* === HEADER PREMIUM === */
+ion-header ion-toolbar {
+  --background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px var(--shadow-color);
+}
+
+.custom-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 1px 3px var(--shadow-color);
+  animation: fadeInTitle 0.8s ease-out;
+}
+
+@keyframes fadeInTitle {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === BOTONES HEADER === */
+ion-menu-button, ion-button[fill="clear"] {
+  --color: var(--text-primary);
+  transition: transform 0.2s ease;
+}
+
+ion-menu-button:hover, ion-button[fill="clear"]:hover {
+  transform: scale(1.15);
+  --color: var(--accent-color);
+}
+
+/* === CARDS PREMIUM === */
+ion-card {
+  --background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 20px var(--shadow-color);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--glass-border);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  margin: 12px;
+  overflow: hidden;
+}
+
+ion-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px var(--shadow-color);
+  border-color: var(--accent-color);
+}
+
+ion-card-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+ion-card-content {
+  text-align: center;
+  padding: 20px;
+}
+
+ion-card ion-icon {
+  font-size: 72px;
+  color: var(--icon-color);
+  margin-bottom: 12px;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+ion-card:hover ion-icon {
+  color: var(--icon-hover);
+  transform: scale(1.1);
+}
+
+/* === BOTONES ACCIÓN === */
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: 0 4px 12px var(--shadow-color);
+  text-transform: none;
+  font-weight: 600;
+  margin: 8px 0;
+  height: 48px;
+}
+
+/* === FOOTER === */
+ion-footer ion-toolbar {
+  --background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -4px 16px var(--shadow-color);
+}
+
+ion-footer ion-label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* === LOGO PULSE === */
+.logo-pulse {
+  animation: pulseSutil 2.5s infinite ease-in-out;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(33, 147, 176, 0.3);
+  transition: all 0.4s ease;
+}
+
+.logo-pulse:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 20px 40px rgba(33, 147, 176, 0.5);
+}
+
+@keyframes pulseSutil {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .custom-title { font-size: 24px; }
+  .logo-pulse { width: 180px; }
+  ion-card ion-icon { font-size: 60px; }
+}
+
+@media (min-width: 768px) {
+  .logo-pulse { width: 260px; }
+}
