@@ -1,13 +1,60 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M4-VA-registrar-pelado</ion-title>
+<!-- src/app/m4-va-registrar-pelado/m4-va-registrar-pelado.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-va-listar-pelado"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Pelado' : 'Editar Pelado' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M4-VA-registrar-pelado</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label>Lote</ion-label>
+      <ion-select [(ngModel)]="objPelado.lote_id">
+        <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Responsable</ion-label>
+      <ion-select [(ngModel)]="objPelado.usuario_id">
+        <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Orden</ion-label>
+      <ion-select [(ngModel)]="objPelado.orden_id">
+        <ion-select-option *ngFor="let orden of listaOrdenes" [value]="orden.orden_id">{{ orden.orden_microlote }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Coche</ion-label>
+      <ion-select [(ngModel)]="objPelado.coche_id">
+        <ion-select-option *ngFor="let coche of listaCoches" [value]="coche.coche_id">{{ coche.coche_descripcion }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label>Corte</ion-label>
+      <ion-select [(ngModel)]="objPelado.corte_id">
+        <ion-select-option *ngFor="let corte of listaCortes" [value]="corte.corte_id">{{ corte.corte_descripcion }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Libras Peladas</ion-label>
+      <ion-input type="number" [(ngModel)]="objPelado.pelado_libras_peladas" (ionChange)="calcularRendimiento()"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Basura</ion-label>
+      <ion-input type="number" [(ngModel)]="objPelado.pelado_basura" (ionChange)="calcularRendimiento()"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Rendimiento: {{ objPelado.pelado_rendimiento }}%</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Observaciones</ion-label>
+      <ion-input [(ngModel)]="objPelado.pelado_observaciones"></ion-input>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
 </ion-content>

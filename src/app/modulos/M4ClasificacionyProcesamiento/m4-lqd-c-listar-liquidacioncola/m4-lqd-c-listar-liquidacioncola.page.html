@@ -1,32 +1,72 @@
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-lqd-c-listar-liquidacioncola/m4-lqd-c-listar-liquidacioncola.page.html -->
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Liquidaciones Cola</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-searchbar placeholder="Buscar por ID o Lote..." (ionInput)="filtrar($event)">
+  </ion-searchbar>
+
+  <ion-list>
+    <ion-item *ngFor="let liq of listaFiltrada" (click)="verDetalle(liq.liquidacion_id)">
+      <ion-label>
+        <strong>Lote:</strong> {{ liq.lote_codigo }}<br>
+        <strong>Total Empacado:</strong> {{ liq.total_libras }} lbs<br>
+        <strong>Sobrante:</strong> {{ liq.liquidacion_sobrante }} lbs<br>
+        <strong>Rendimiento:</strong> {{ liq.liquidacion_rendimiento | number:'1.2-2' }}%<br>
+        <strong>Basura Total:</strong> {{ liq.liquidacion_basura }} lb<br>
+        <strong>Fecha:</strong> {{ liq.liquidacion_fecha | date:'short' }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content> -->
+
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-lqd-c-listar-liquidacioncola/m4-lqd-c-listar-liquidizacioncola.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/principal"></ion-back-button>
     </ion-buttons>
-    <ion-title>Listado de Liquidación Cola</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="irANuevo()">
-        <ion-icon name="add-outline"></ion-icon>
-        Nueva
-      </ion-button>
-    </ion-buttons>
+    <ion-title>Liquidaciones Cola</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="fondo">
-  <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-searchbar
+    placeholder="Buscar por ID o Lote..."
+    (ionInput)="filtrar($event)"
+  >
+  </ion-searchbar>
+
   <ion-list>
-    <ion-item *ngFor="let liquidacion of listaFiltrada" (click)="verDetalle(liquidacion.liquidacion_id)">
+    <ion-item
+      *ngFor="let liq of listaFiltrada"
+      (click)="verDetalle(liq.liquidacion_id)"
+    >
       <ion-label>
-        Código: {{ liquidacion.liquidacion_codigo }}<br>
-        Lote: {{ liquidacion.lote_codigo }}<br>
-        Rendimiento: {{ liquidacion.liquidacion_rendimiento }}%<br>
-        Basura: {{ liquidacion.liquidacion_basura }}
+        <strong>Lote:</strong> {{ liq.lote_codigo }}<br />
+        <strong>Total Empacado:</strong>
+        {{ liq.total_libras | number: '1.2-2' }} lbs<br />
+        <strong>Sobrante:</strong>
+        {{ liq.liquidacion_sobrante | number: '1.2-2' }} lbs<br />
+        <strong>Rendimiento:</strong>
+        <span
+          [ngStyle]="{
+            color: getRendimientoColor(liq.liquidacion_rendimiento)
+          }"
+        >
+          {{ liq.liquidacion_rendimiento | number: '1.2-2' }}%
+        </span>
+        <br />
+        <strong>Basura Total:</strong> {{ liq.liquidacion_basura }} lb<br />
+        <strong>Fecha:</strong>
+        {{ liq.liquidacion_fecha | date: 'short' }}
       </ion-label>
     </ion-item>
   </ion-list>
-  <p *ngIf="listaFiltrada.length === 0" class="no-data">
-    <ion-icon name="information-circle-outline"></ion-icon>
-    No hay liquidaciones cola disponibles
-  </p>
 </ion-content>

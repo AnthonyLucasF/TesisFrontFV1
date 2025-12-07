@@ -22,6 +22,11 @@ export class DefectosService {
     return this.http.get<any>(miUrl);
   }
 
+  fun_DefectosPorLote(loteId: number) {
+    let url = this.servG.URLAPI + "defectos?lote_id=" + loteId; // Asumir backend endpoint filtro lote
+    return this.http.get<any>(url);
+  }
+
   GrabarDefectos(objDefectos: any) {
     let url = "";
     if (objDefectos.defectos_id > 0) {
@@ -41,4 +46,5 @@ export class DefectosService {
     let url = this.servG.URLAPI + "defectos/" + id;
     return this.http.delete<any>(url);
   }
+
 }

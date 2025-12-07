@@ -1,3 +1,4 @@
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel/m4-clf-listadogeneral-ingreso-tunel.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
@@ -13,8 +14,22 @@
     <ion-item *ngFor="let lote of listaFiltrada" (click)="verLote(lote.lote_id)">
       <ion-label>
         Lote: {{ lote.lote_codigo }}<br>
-        Libras Remitidas: {{ lote.lote_libras_remitidas }}
+        Libras Remitidas: {{ lote.lote_libras_remitidas }} lbs<br>
+        Rendimiento Actual: {{ lote.rendimiento | number:'1.2-2'}} %<br>
+        Total Empacado: {{ lote.total_empacado | number:'1.2-2'}} lbs
       </ion-label>
     </ion-item>
   </ion-list>
+
+  <!-- Mensaje si vacío -->
+  <ion-item *ngIf="listaFiltrada.length === 0">
+    <ion-label>No hay lotes con ingresos de túnel</ion-label>
+  </ion-item>
+
+  <!-- Botón FAB para agregar nuevo ingreso -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="tertiary" (click)="nuevoIngreso()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

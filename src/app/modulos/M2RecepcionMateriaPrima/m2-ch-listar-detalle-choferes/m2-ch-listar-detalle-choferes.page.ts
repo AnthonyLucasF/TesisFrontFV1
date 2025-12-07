@@ -1,3 +1,4 @@
+// src/app/m2-ch-listar-detalle-choferes/m2-ch-listar-detalle-choferes.page.ts (agregar eliminar con confirmación)
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -6,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/servicios/general.service';
 import { ChoferesService } from 'src/app/servicios/choferes.service';
 import { LoadingController, AlertController } from '@ionic/angular';
+import { SocketService } from 'src/app/servicios/socket.service';
 
 @Component({
   selector: 'app-m2-ch-listar-detalle-choferes',
@@ -32,31 +34,15 @@ export class M2ChListarDetalleChoferesPage implements OnInit {
     private servChoferes: ChoferesService,
     private route: ActivatedRoute,
     private loading: LoadingController,
-    private alert: AlertController
-  ) { }
-
-  ngOnInit() {
-    //const id = this.route.snapshot.params['id'];
-    //this.cargarDetalle(id);
+    private alert: AlertController,
+    private socketService: SocketService
+  ) {
     this.id = this.route.snapshot.params['id'];
-    this.cargarChofer();
   }
 
-  /*   async cargarDetalle(id: number) {
-      const l = await this.loading.create({ message: 'Cargando...' });
-      l.present();
-      this.servChoferes.fun_ChoferesxId(id).subscribe(
-        (res: any) => {
-          this.objChofer = res;
-          l.dismiss();
-        },
-        (err) => {
-          l.dismiss();
-          this.servG.fun_Mensaje('Error al cargar detalle', 'danger');
-          this.servG.irA('/m2-ch-listar-choferes');
-        }
-      );
-    } */
+  ngOnInit() {
+    this.cargarChofer();
+  }
 
   async cargarChofer() {
     const l = await this.loading.create({ message: 'Cargando...' });
@@ -93,6 +79,7 @@ export class M2ChListarDetalleChoferesPage implements OnInit {
               () => {
                 l.dismiss();
                 this.servG.fun_Mensaje('Eliminado con éxito');
+                this.socketService.emit('chofer_eliminado', { chofer_id: this.objChofer.chofer_id });
                 this.servG.irA('/m2-ch-listar-choferes');
               },
               (err) => {

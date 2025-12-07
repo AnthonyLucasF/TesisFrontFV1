@@ -1,13 +1,47 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M4-VA-listar-detalle-pelado</ion-title>
+<!-- src/app/m4-va-listar-detalle-pelado/m4-va-listar-detalle-pelado.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-va-listar-pelado"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Pelado ID: {{ objPelado.pelado_id }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M4-VA-listar-detalle-pelado</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-card class="detalle-card">
+    <ion-card-header>
+      <ion-card-title>Lote: {{ objPelado.lote_codigo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label><strong>Libras Peladas:</strong> {{ objPelado.pelado_libras_peladas }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Basura:</strong> {{ objPelado.pelado_basura }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Rendimiento:</strong> {{ objPelado.pelado_rendimiento }}%</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Observaciones:</strong> {{ objPelado.pelado_observaciones }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Responsable:</strong> {{ objPelado.usuario_nombre }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Orden:</strong> {{ objPelado.orden_codigo }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Coche:</strong> {{ objPelado.coche_descripcion }}</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label><strong>Corte:</strong> {{ objPelado.corte_descripcion }}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
 </ion-content>

@@ -1,3 +1,4 @@
+<!-- src/app/m3-cc-registrar-controlcalidad/m3-cc-registrar-controlcalidad.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
@@ -46,9 +47,14 @@
               }}</ion-select-option>
           </ion-select>
         </ion-item>
-        <ion-item>
+        <!--         <ion-item>
           <ion-label position="floating">Código Control Calidad</ion-label>
           <ion-input [(ngModel)]="objControlCalidad.c_calidad_codigo"></ion-input>
+        </ion-item> -->
+        <ion-item>
+          <ion-label position="floating">Código Análisis</ion-label>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_codigo" placeholder="Cc-XXXX-20XX"
+            maxlength="15"></ion-input>
         </ion-item>
         <ion-item>
           <ion-label>Tipo Camarón</ion-label>
@@ -82,15 +88,15 @@
         </ion-item>
         <ion-item>
           <ion-label position="floating">Uniformidad</ion-label>
-          <ion-input [(ngModel)]="objControlCalidad.c_calidad_uniformidad"></ion-input>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_uniformidad" maxlength="15"></ion-input>
         </ion-item>
         <ion-item>
           <ion-label position="floating">Olor</ion-label>
-          <ion-input [(ngModel)]="objControlCalidad.c_calidad_olor"></ion-input>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_olor" maxlength="15"></ion-input>
         </ion-item>
         <ion-item>
           <ion-label position="floating">Sabor</ion-label>
-          <ion-input [(ngModel)]="objControlCalidad.c_calidad_sabor"></ion-input>
+          <ion-input [(ngModel)]="objControlCalidad.c_calidad_sabor" maxlength="15"></ion-input>
         </ion-item>
       </ion-list>
     </ion-tab>
@@ -100,14 +106,16 @@
         <ion-item>
           <ion-label>Talla Real</ion-label>
           <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_real">
-            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
+            <ion-select-option *ngFor="let talla of listaTallasFiltradas" [value]="talla.talla_id">{{
+              talla.talla_descripcion
               }}</ion-select-option>
           </ion-select>
         </ion-item>
         <ion-item>
           <ion-label>Talla Marcada</ion-label>
           <ion-select [(ngModel)]="objControlCalidad.c_calidad_talla_marcada">
-            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
+            <ion-select-option *ngFor="let talla of listaTallasFiltradas" [value]="talla.talla_id">{{
+              talla.talla_descripcion
               }}</ion-select-option>
           </ion-select>
         </ion-item>
@@ -138,11 +146,19 @@
           <ion-label position="floating">Observaciones</ion-label>
           <ion-input [(ngModel)]="objControlCalidad.c_calidad_observaciones"></ion-input>
         </ion-item>
-        <ion-item>
+        <!--         <ion-item>
           <ion-label>Defecto Asociado</ion-label>
           <ion-select [(ngModel)]="objControlCalidad.defectos_id">
             <ion-select-option *ngFor="let def of listaDefectos" [value]="def.defectos_id">{{ def.defectos_codigo
               }}</ion-select-option>
+          </ion-select>
+        </ion-item> -->
+        <ion-item>
+          <ion-label>Defecto Asociado</ion-label>
+          <ion-select [(ngModel)]="objControlCalidad.defectos_id">
+            <ion-select-option *ngFor="let defecto of listaDefectos" [value]="defecto.defectos_id">
+              {{ defecto.defectos_codigo }} - Lote: {{ getLoteCodigo(defecto.lote_id) }}
+            </ion-select-option>
           </ion-select>
         </ion-item>
       </ion-list>

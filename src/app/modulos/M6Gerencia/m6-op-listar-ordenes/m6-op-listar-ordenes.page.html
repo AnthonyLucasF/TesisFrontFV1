@@ -17,25 +17,62 @@
 
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-button fill="clear" (click)="toggleShowAll()">{{ showAll ? 'Mostrar Último' : 'Mostrar Todos' }}</ion-button>
+      <ion-button fill="clear" (click)="toggleShowAll()">
+        {{ showAll ? 'Mostrar Último' : 'Mostrar Todos' }}
+      </ion-button>
     </ion-buttons>
-    <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+    <ion-searchbar placeholder="Buscar por código..." (ionInput)="filtrar($event)" class="search-bar">
+    </ion-searchbar>
   </ion-toolbar>
 
   <ion-list>
+
     <ion-item *ngFor="let orden of listaFiltrada" (click)="verDetalle(orden.orden_id)">
       <ion-label>
-        Orden: {{ orden.orden_microlote }}<br>
-        Talla: {{ orden.talla_descripcion }}<br>
-        Total Master: {{ orden.orden_total_master }}<br>
-        Estado: <span
-          [ngStyle]="{'color': orden.orden_estado === 'pendiente' ? 'orange' : orden.orden_estado === 'cumplida' ? 'green' : 'inherit'}">{{
-          orden.orden_estado }}</span>
+
+        <!-- MICROLOTE -->
+        Orden: {{ orden.orden_microlote }} - {{ orden.orden_lote_cliente }} <br>
+
+        <!-- TALLA -->
+        Talla: {{ orden.talla_descripcion }} <br>
+
+        <!-- LIBRAS PENDIENTES -->
+        <span *ngIf="orden.orden_libras_sobrantes > 0" style="color: green;">
+          {{ orden.orden_libras_sobrantes }} lbs sobrantes de la Orden
+        </span>
+
+        <span *ngIf="orden.orden_libras_pendientes > 0">
+          {{ orden.orden_libras_pendientes }} lbs pendientes
+        </span>
+
+
+        <!-- LIBRAS SOBRANTES -->
+        <span *ngIf="orden.orden_libras_sobrantes === 0">
+          {{ orden.orden_libras_pendientes }} lbs pendientes
+        </span>
+
+        <br>
+
+        <!-- ESTADO INTELIGENTE -->
+        Estado:
+        <span [ngStyle]="{
+        'color': orden.orden_libras_sobrantes > 0
+          ? 'green'
+          : orden.orden_estado === 'pendiente'
+            ? 'orange'
+            : 'inherit'
+      }">
+          {{ orden.orden_libras_sobrantes > 0 ? 'cumplida' : orden.orden_estado }}
+        </span>
+
       </ion-label>
     </ion-item>
+
   </ion-list>
+
   <p *ngIf="listaFiltrada.length === 0" class="no-data">
     <ion-icon name="information-circle-outline"></ion-icon>
     No hay órdenes disponibles
   </p>
+
 </ion-content>

@@ -1,0 +1,46 @@
+/* src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-tipo-ingreso/m4-clf-tipo-ingreso.page.scss */
+@import "src/theme/variables.scss";
+
+.fondo {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-size: 200% 200%;
+  animation: fondoMovimiento 20s ease-in-out infinite;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.summary-card {
+  max-width: 800px;
+  margin: 0 auto 16px;
+  --background: var(--glass-bg);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  backdrop-filter: blur(8px);
+}
+
+ion-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+ion-card {
+  --background: var(--glass-bg);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease;
+}
+
+ion-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (min-width: 768px) {
+  .summary-card, ion-grid {
+    max-width: 80%;
+  }
+}

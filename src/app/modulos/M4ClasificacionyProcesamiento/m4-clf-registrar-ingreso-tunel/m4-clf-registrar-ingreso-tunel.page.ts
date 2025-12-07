@@ -1,314 +1,6 @@
-/* import { Component, OnInit } from '@angular/core';
-import { IonicModule, ToastController } from '@ionic/angular';
-import { Pipe, PipeTransform } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { GeneralService } from 'src/app/servicios/general.service';
-import { LoadingController } from '@ionic/angular';
-import { SocketService } from 'src/app/servicios/socket.service';
-import { LotesService } from 'src/app/servicios/lotes.service';
-import { UsuariosService } from 'src/app/servicios/usuarios.service';
-import { GruposService } from 'src/app/servicios/grupos.service';
-import { MaquinasService } from 'src/app/servicios/maquinas.service';
-import { ProveedoresService } from 'src/app/servicios/proveedores.service';
-import { TiposService } from 'src/app/servicios/tipos.service';
-import { ClasesService } from 'src/app/servicios/clases.service';
-import { ColoresService } from 'src/app/servicios/colores.service';
-import { CortesService } from 'src/app/servicios/cortes.service';
-import { TallasService } from 'src/app/servicios/tallas.service';
-import { PesosService } from 'src/app/servicios/pesos.service';
-import { GlaseosService } from 'src/app/servicios/glaseos.service';
-import { PresentacionesService } from 'src/app/servicios/presentaciones.service';
-import { CochesService } from 'src/app/servicios/coches.service';
-import { DefectosService } from 'src/app/servicios/defectos.service';
-import { ControlCalidadService } from 'src/app/servicios/control-calidad.service';
-import { OrdenesService } from 'src/app/servicios/ordenes.service';
-import { IngresotunelService } from 'src/app/servicios/ingresotunel.service';
-
-@Component({
-  selector: 'app-m4-clf-registrar-ingreso-tunel',
-  templateUrl: './m4-clf-registrar-ingreso-tunel.page.html',
-  styleUrls: ['./m4-clf-registrar-ingreso-tunel.page.scss'],
-  standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule]
-})
-export class M4ClfRegistrarIngresoTunelPage implements OnInit {
-
-  id: number = 0;
-
-  listaLotes: any[] = [];
-  listaUsuarios: any[] = [];
-  listaIngresoTunel: any[] = [];
-  listaGrupos: any[] = [];
-  listaMaquinas: any[] = [];
-  listaProveedores: any[] = [];
-  listaTipos: any[] = [];
-  listaClases: any[] = [];
-  listaColores: any[] = [];
-  listaCortes: any[] = [];
-  listaTallas: any[] = [];
-  listaCortesFiltradas: any[] = [];
-  listaTallasFiltradas: any[] = [];
-  listaPesos: any[] = [];
-  listaGlaseos: any[] = [];
-  listaPresentaciones: any[] = [];
-  listaCoches: any[] = [];
-  listaDefectos: any[] = [];
-  listaControlCalidad: any[] = [];
-  listaOrdenes: any[] = [];
-  listaOrdenesPendientes: any[] = []; // Pendientes por talla
-
-  objIngreso: any = {
-    clasificacion_id: 0,
-    usuario_id: 0,
-    orden_id: 0,
-    grupo_id: 0,
-    maquina_id: 0,
-    lote_id: 0,
-    proveedor_id: 0,
-    tipo_id: 0,
-    color_id: 0,
-    coche_id: 0,
-    clase_id: 0,
-    corte_id: 0,
-    talla_id: 0,
-    peso_id: 0,
-    glaseo_id: 0,
-    presentacion_id: 0,
-    clasificacion_peso_neto: 0,
-    clasificacion_n_cajas: 0,
-    clasificacion_libras_netas: 0,
-    clasificacion_subtotales: 0,
-    clasificacion_total: 0,
-    clasificacion_observaciones: 'Todo Perfecto :D',
-    c_calidad_id: 0,
-    defectos_id: 0,
-    clasificacion_coche_fecha: '',
-    clasificacion_coche_hora: '',
-    clasificacion_codigo: '',
-    sobrantes_lb: 0,
-    basura_lb: 0,
-    clasificacion_rendimiento: 0
-  };
-
-  peso_cantidad: number = 0;
-
-  constructor(
-    public servG: GeneralService,
-    private servIngresoTunel: IngresotunelService,
-    private servLotes: LotesService,
-    private servUsuarios: UsuariosService,
-    private servGrupos: GruposService,
-    private servMaquinas: MaquinasService,
-    private servProveedores: ProveedoresService,
-    private servTipos: TiposService,
-    private servClases: ClasesService,
-    private servColores: ColoresService,
-    private servCortes: CortesService,
-    private servTallas: TallasService,
-    private servPesos: PesosService,
-    private servGlaseos: GlaseosService,
-    private servPresentaciones: PresentacionesService,
-    private servCoches: CochesService,
-    private servDefectos: DefectosService,
-    private servControlCalidad: ControlCalidadService,
-    private toast: ToastController,
-    private route: ActivatedRoute,
-    private loading: LoadingController,
-    private socketService: SocketService,
-    private servOrdenes: OrdenesService
-  ) {
-    this.id = this.route.snapshot.params['id'] ? +this.route.snapshot.params['id'] : 0;
-  }
-
-  ngOnInit() {
-    this.cargarListas();
-    this.socketService.listen('orden_cumplida').subscribe((data: any) => {
-      this.servG.fun_Mensaje('Orden cumplida: ' + data.orden_id);
-      if (this.objIngreso.talla_id) this.cargarOrdenesPendientes(this.objIngreso.talla_id);
-    });
-    this.socketService.listen('liquidacion_generada').subscribe((data: any) => {
-      this.servG.fun_Mensaje('Liquidación generada auto: ' + data.liquidacion_id);
-    });
-    this.socketService.listen('ingreso_tunel_actualizado').subscribe(() => {
-      if (this.id > 0) this.cargarIngreso();
-    });
-  }
-
-  ionViewWillEnter() {
-    if (this.id > 0) {
-      this.cargarIngreso();
-    }
-  }
-
-  async cargarListas() {
-    const l = await this.loading.create({ message: 'Cargando listas...' });
-    l.present();
-
-    this.servTallas.fun_listarTallas().subscribe(
-      (res: any) => {
-        this.listaTallas = res;
-        this.onTipoChange(); // Initial
-      }
-    );
-    this.servCortes.fun_listarCortes().subscribe(
-      (res: any) => {
-        this.listaCortes = res;
-        this.onTipoChange(); // Initial
-      }
-    );
-
-    this.servLotes.fun_listarLotes().subscribe(res => this.listaLotes = res);
-    this.servUsuarios.fun_listarUsuarios().subscribe(res => this.listaUsuarios = res);
-    this.servIngresoTunel.fun_listarIngresoTunel().subscribe(res => this.listaIngresoTunel = res);
-    this.servGrupos.fun_listarGrupos().subscribe(res => this.listaGrupos = res);
-    this.servMaquinas.fun_listarMaquinas().subscribe(res => this.listaMaquinas = res);
-    this.servProveedores.fun_listarProveedores().subscribe(res => this.listaProveedores = res);
-    this.servTipos.fun_listarTipos().subscribe(res => this.listaTipos = res);
-    this.servClases.fun_listarClases().subscribe(res => this.listaClases = res);
-    this.servColores.fun_listarColores().subscribe(res => this.listaColores = res);
-    this.servCortes.fun_listarCortes().subscribe(res => this.listaCortes = res);
-    this.servTallas.fun_listarTallas().subscribe(res => this.listaTallas = res);
-    this.servPesos.fun_listarPesos().subscribe(res => this.listaPesos = res);
-    this.servGlaseos.fun_listarGlaseos().subscribe(res => this.listaGlaseos = res);
-    this.servPresentaciones.fun_listarPresentaciones().subscribe(res => this.listaPresentaciones = res);
-    this.servCoches.fun_listarCoches().subscribe(res => this.listaCoches = res);
-    this.servDefectos.fun_listarDefectos().subscribe(res => this.listaDefectos = res);
-    this.servControlCalidad.fun_listarControlCalidad().subscribe(res => this.listaControlCalidad = res);
-    this.servOrdenes.fun_listarOrdenes().subscribe(res => this.listaOrdenes = res);
-    l.dismiss();
-  }
-
-  onTipoChange() {
-    const isEntéro = this.objIngreso.tipo_id === 1; // Asumir 1=entero, 2=cola
-    this.listaTallasFiltradas = this.listaTallas.filter(t => isEntéro ? t.talla_id >= 1 && t.talla_id <= 8 : t.talla_id >= 9 && t.talla_id <= 25);
-    this.listaCortesFiltradas = this.listaCortes.filter(c => isEntéro ? c.corte_id === 1 : c.corte_id >= 2 && c.corte_id <= 12);
-  }
-
-  async cargarIngreso() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servIngresoTunel.fun_IngresoTunelxId(this.id).subscribe(
-      (res: any) => {
-        this.objIngreso = res;
-        this.cargarOrdenesPendientes(res.talla_id);
-        this.onTipoChange(); // Filter on load
-        l.dismiss();
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar', 'danger');
-        this.servG.irA('/m4-clf-listar-ingreso-tunel');
-      }
-    );
-  }
-
-  onLoteChange() {
-    this.servLotes.fun_LotesxId(this.objIngreso.lote_id).subscribe(
-      (lote: any) => {
-        this.objIngreso.proveedor_id = lote.proveedor_id;
-        this.objIngreso.clase_id = lote.clase_id;
-        this.objIngreso.color_id = lote.color_id;
-        this.objIngreso.tipo_id = lote.tipo_id || this.objIngreso.tipo_id; // If lote has tipo, set; else keep selectable
-        this.onTipoChange(); // Update filters
-        // Coche count validation as prev
-        this.servIngresoTunel.fun_listarPorLote(this.objIngreso.lote_id).subscribe(
-          (ingresos: any[]) => {
-            const count = ingresos.length;
-            if (count >= 330) this.servG.fun_Mensaje('Máximo 330 coches por lote', 'danger');
-          }
-        );
-      }
-    );
-  }
-
-  onTallaChange() {
-    this.cargarOrdenesPendientes(this.objIngreso.talla_id);
-  }
-
-  cargarOrdenesPendientes(talla_id: number) {
-    this.servOrdenes.fun_OrdenesPendientes(talla_id).subscribe(
-      (res: any[]) => {
-        this.listaOrdenesPendientes = res;
-        if (res.length > 0 && !this.objIngreso.orden_id) {
-          this.objIngreso.orden_id = res[0].orden_id;
-          this.objIngreso.orden_libras_pendientes = res[0].orden_libras_pendientes;
-        }
-      },
-      (err) => this.servG.fun_Mensaje('Error al cargar órdenes pendientes', 'danger')
-    );
-  }
-
-  onOrdenChange() {
-    this.servOrdenes.fun_OrdenesxId(this.objIngreso.orden_id).subscribe(
-      (res: any) => this.objIngreso.orden_libras_pendientes = res.orden_libras_pendientes
-    );
-  }
-
-  calcularRendimiento() {
-    const promedio = this.objIngreso.lote_peso_promedio || 0;
-    if (promedio === 0) return;
-    const empacadas = this.objIngreso.clasificacion_libras_netas || 0;
-    const basura = this.objIngreso.clasificacion_basura || 0;
-    this.objIngreso.clasificacion_rendimiento = ((empacadas - basura) / promedio * 100).toFixed(2);
-  }
-
-  async Grabar() {
-    if (this.objIngreso.lote_id <= 0) {
-      this.servG.fun_Mensaje("Lote requerido", 'warning');
-      return;
-    }
-    if (this.objIngreso.orden_microlote <= 0) {
-      this.servG.fun_Mensaje("Orden requerida", 'warning');
-      return;
-    }
-    if (this.objIngreso.coche_id <= 0) {
-      this.servG.fun_Mensaje("Coche requerido", 'warning');
-      return;
-    }
-    // ... (otras validaciones)
-
-    this.calcularRendimiento();
-    if (this.objIngreso.clasificacion_rendimiento < 90) {
-      const toast = await this.toast.create({
-        message: 'Rendimiento bajo (<90%). Continuar?',
-        buttons: [
-          { text: 'Cancelar', role: 'cancel' },
-          { text: 'Continuar', handler: () => this.guardar() }
-        ]
-      });
-      toast.present();
-      return;
-    }
-
-    this.guardar();
-  }
-
-  async guardar() {
-    const l = await this.loading.create({ message: 'Guardando...' });
-    l.present();
-    this.servIngresoTunel.GrabarIngresoTunel(this.objIngreso).subscribe(
-      (res: any) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Guardado con éxito');
-        this.socketService.emit('ingreso_tunel_nuevo', res);
-        this.servG.irA('/m4-clf-listar-ingreso-tunel');
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al guardar', 'danger');
-      }
-    );
-  }
-
-}
- 
- */
-
-
+// src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-registrar-ingreso-tunel/m4-clf-registrar-ingreso-tunel.page.ts
 import { Component, OnInit } from '@angular/core';
-import { IonicModule, ToastController } from '@ionic/angular';
+import { IonicModule, ToastController, AlertController } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -395,11 +87,12 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
     ingresotunel_rendimiento: 0,
     ingresotunel_observaciones: 'Todo Perfecto :D',
 
-    lote_tipo: '', // Added for local calculation
+    lote_peso_promedio: '', // Added for local calculation
     parent_lote_id: 0 // Added for local calculation
   };
 
   pesoDisabled: boolean = false;
+  librasPendientes: number = 0;
 
   constructor(
     public servG: GeneralService,
@@ -424,6 +117,7 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
     private toast: ToastController,
     private loading: LoadingController,
     private socketService: SocketService,
+    private alertController: AlertController,
     private route: ActivatedRoute
   ) {
     this.id = this.route.snapshot.params['id'] ? +this.route.snapshot.params['id'] : 0;
@@ -443,50 +137,69 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
   }
 
   async cargarListas() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servLotes.fun_listarLotes().subscribe(res => this.listaLotes = res);
-    this.servUsuarios.fun_listarUsuarios().subscribe(res => this.listaUsuarios = res);
-    this.servGrupos.fun_listarGrupos().subscribe(res => this.listaGrupos = res);
-    this.servMaquinas.fun_listarMaquinas().subscribe(res => this.listaMaquinas = res);
-    this.servProveedores.fun_listarProveedores().subscribe(res => this.listaProveedores = res);
-    this.servTipos.fun_listarTipos().subscribe(res => this.listaTipos = res);
-    this.servClases.fun_listarClases().subscribe(res => this.listaClases = res);
-    this.servColores.fun_listarColores().subscribe(res => this.listaColores = res);
-    this.servCortes.fun_listarCortes().subscribe(res => {
-      this.listaCortes = res;
-      this.listaCortesFiltrados = res;
-    });
-    this.servTallas.fun_listarTallas().subscribe(res => {
-      this.listaTallas = res;
-      this.listaTallasFiltradas = res;
-    });
-    this.servPesos.fun_listarPesos().subscribe(res => this.listaPesos = res);
-    this.servGlaseos.fun_listarGlaseos().subscribe(res => this.listaGlaseos = res);
-    this.servPresentaciones.fun_listarPresentaciones().subscribe(res => this.listaPresentaciones = res);
-    this.servCoches.fun_listarCoches().subscribe(res => this.listaCoches = res);
-    this.servOrdenes.fun_listarOrdenes().subscribe(res => this.listaOrdenes = res);
-    l.dismiss();
+    let l;
+    try {
+      l = await this.loading.create({ message: 'Cargando...', duration: 5000 });
+      l.present();
+      // Paralelizar
+      const [lotes, usuarios, grupos, maquinas, proveedores, tipos, clases, colores, cortes, tallas, pesos, glaseos, presentaciones, coches, ordenes] = await Promise.all([
+        this.servLotes.fun_listarLotes().toPromise(),
+        this.servUsuarios.fun_listarUsuarios().toPromise(),
+        this.servGrupos.fun_listarGrupos().toPromise(),
+        this.servMaquinas.fun_listarMaquinas().toPromise(),
+        this.servProveedores.fun_listarProveedores().toPromise(),
+        this.servTipos.fun_listarTipos().toPromise(),
+        this.servClases.fun_listarClases().toPromise(),
+        this.servColores.fun_listarColores().toPromise(),
+        this.servCortes.fun_listarCortes().toPromise(),
+        this.servTallas.fun_listarTallas().toPromise(),
+        this.servPesos.fun_listarPesos().toPromise(),
+        this.servGlaseos.fun_listarGlaseos().toPromise(),
+        this.servPresentaciones.fun_listarPresentaciones().toPromise(),
+        this.servCoches.fun_listarCoches().toPromise(),
+        this.servOrdenes.fun_listarOrdenes().toPromise()
+      ]);
+      this.listaLotes = lotes;
+      this.listaUsuarios = usuarios;
+      this.listaGrupos = grupos;
+      this.listaMaquinas = maquinas;
+      this.listaProveedores = proveedores;
+      this.listaTipos = tipos;
+      this.listaClases = clases;
+      this.listaColores = colores;
+      this.listaCortes = cortes;
+      this.listaCortesFiltrados = cortes;
+      this.listaTallas = tallas;
+      this.listaTallasFiltradas = tallas;
+      this.listaPesos = pesos;
+      this.listaGlaseos = glaseos;
+      this.listaPresentaciones = presentaciones;
+      this.listaCoches = coches;
+      this.listaOrdenes = ordenes;
+    } catch (err) {
+      this.servG.fun_Mensaje('Error cargando listas', 'danger');
+    } finally {
+      if (l) l.dismiss();
+    }
   }
 
   async cargarIngreso() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servIngreso.fun_IngresoTunelxId(this.id).subscribe(
-      (res: any) => {
-        this.objIngreso = res;
-        this.onTipoChange();
-        this.onLoteChange();
-        this.onTallaChange();
-        this.onPesoChange();
-        l.dismiss();
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar ingreso', 'danger');
-        this.servG.irA('/m4-clf-listar-ingreso-tunel');
-      }
-    );
+    let l;
+    try {
+      l = await this.loading.create({ message: 'Cargando...', duration: 5000 });
+      l.present();
+      const res = await this.servIngreso.fun_IngresoTunelxId(this.id).toPromise();
+      this.objIngreso = res;
+      this.onTipoChange();
+      this.onLoteChange();
+      this.onTallaChange();
+      this.onPesoChange();
+    } catch (err) {
+      this.servG.fun_Mensaje('Error al cargar ingreso', 'danger');
+      this.servG.irA('/m4-clf-listar-ingreso-tunel');
+    } finally {
+      if (l) l.dismiss();
+    }
   }
 
   onTipoChange() {
@@ -497,41 +210,104 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
   onLoteChange() {
     this.servLotes.fun_LotesxId(this.objIngreso.lote_id).subscribe(
       (lote: any) => {
-        this.objIngreso.proveedor_id = lote.proveedor_id;
-        this.objIngreso.clase_id = lote.clase_id;
-        this.objIngreso.color_id = lote.color_id;
-        this.objIngreso.lote_peso_promedio = lote.lote_peso_promedio;
+        this.objIngreso.proveedor_id = lote.proveedor_id || 0; // Fix NULL
+        this.objIngreso.clase_id = lote.clase_id || 0; // Fix NULL
+        this.objIngreso.color_id = lote.color_id || 0; // Fix NULL
+        this.objIngreso.lote_peso_promedio = lote.lote_peso_promedio || 0;
         this.objIngreso.parent_lote_id = lote.parent_lote_id || 0;
-        this.objIngreso.lote_tipo = lote.lote_tipo || ''; // Assuming lote_tipo is returned as string (e.g., tipo_descripcion)
-        this.calcularRendimiento(); // Update on lote
+        this.calcularRendimiento();
       }
     );
   }
 
-  onTallaChange() {
+  async onTallaChange() {
+    if (this.objIngreso.talla_id <= 0) return;
     this.servOrdenes.fun_OrdenesPendientes(this.objIngreso.talla_id).subscribe(
-      (res: any) => this.listaOrdenesFiltradas = res
+      async (res: any) => {
+        this.listaOrdenesFiltradas = res;
+        if (this.listaOrdenesFiltradas.length === 0) {
+          const toast = await this.toast.create({
+            message: 'No existe orden creada para esa talla',
+            duration: 3000,
+            color: 'warning'
+          });
+          toast.present();
+        }
+      }
     );
-  } 
+  }
+
+  async onOrdenChange() {
+    if (this.objIngreso.orden_id <= 0) {
+      this.librasPendientes = 0;
+      return;
+    }
+    this.servOrdenes.fun_OrdenesxId(this.objIngreso.orden_id).subscribe(
+      (res: any) => {
+        this.librasPendientes = res.orden_libras_pendientes || 0;
+
+        // Actualizar sobrante automáticamente cada vez que cambia total
+        this.actualizarSobrante();
+      },
+      err => {
+        console.error('Error cargando pendientes:', err);
+        this.servG.fun_Mensaje('Error cargando pendientes de orden', 'danger');
+      }
+    );
+  }
+
+  // Método para actualizar sobrante y libras pendientes en tiempo real
+  actualizarSobrante() {
+    const totalIngreso = this.objIngreso.ingresotunel_total || 0;
+    let pendientes = this.librasPendientes - totalIngreso;
+
+    if (pendientes < 0) {
+      this.objIngreso.ingresotunel_sobrante = Math.abs(pendientes);
+      pendientes = 0;
+    } else {
+      this.objIngreso.ingresotunel_sobrante = 0;
+    }
+
+    this.librasPendientes = pendientes;
+    this.calcularRendimiento();
+  }
+
+  // Llamar desde HTML cada vez que el usuario cambie "ingresotunel_total"
+  onTotalChange() {
+    this.actualizarSobrante();
+  }
 
   onPesoChange() {
     this.servPesos.fun_PesosxId(this.objIngreso.peso_id).subscribe(
       (peso: any) => {
         if (peso.peso_id > 0 && peso.peso_descripcion !== 'Otro') {
-          this.objIngreso.ingresotunel_peso_neto = peso.peso_descripcion;
-          this.objIngreso.ingresotunel_libras_netas = peso.peso_cantidad;
+          // EXTRAEMOS SOLO EL NÚMERO del string "1.358 Kg"
+          const numeroStr = peso.peso_descripcion.replace(/[^\d.,-]/g, '').replace(',', '.');
+          const numero = parseFloat(numeroStr);
+          this.objIngreso.ingresotunel_peso_neto = isNaN(numero) ? 0 : numero;
+
+          // libras_netas viene limpio desde la BD (peso_cantidad es DECIMAL)
+          this.objIngreso.ingresotunel_libras_netas = peso.peso_cantidad || 0;
           this.pesoDisabled = true;
         } else {
           this.pesoDisabled = false;
+          this.objIngreso.ingresotunel_peso_neto = 0;
+          this.objIngreso.ingresotunel_libras_netas = 0;
         }
         this.calcularSubtotalTotal();
+      },
+      err => {
+        this.pesoDisabled = false;
+        console.error('Error cargando peso:', err);
       }
     );
   }
 
   calcularSubtotalTotal() {
-    this.objIngreso.ingresotunel_subtotales = this.objIngreso.ingresotunel_n_cajas * this.objIngreso.ingresotunel_libras_netas;
-    this.objIngreso.ingresotunel_total = this.objIngreso.ingresotunel_subtotales + this.objIngreso.ingresotunel_sobrante;
+    const cajas = parseFloat(this.objIngreso.ingresotunel_n_cajas) || 0;
+    const librasNetas = parseFloat(this.objIngreso.ingresotunel_libras_netas) || 0;
+    this.objIngreso.ingresotunel_subtotales = cajas * librasNetas;
+    this.objIngreso.ingresotunel_total = this.objIngreso.ingresotunel_subtotales + (parseFloat(this.objIngreso.ingresotunel_sobrante) || 0);
     this.calcularRendimiento();
   }
 
@@ -542,20 +318,20 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
     const sobrante = this.objIngreso.ingresotunel_sobrante || 0;
     const basura = this.objIngreso.ingresotunel_basura || 0;
     let rendimiento = 0;
-    const loteTipo = this.objIngreso.lote_tipo.toLowerCase();
+    const loteTipo = this.objIngreso.tipo_id; // Fix: Use tipo_id (1=entero, 2=cola)
     let parentBasura = 0;
-    if (loteTipo.includes('cola') && this.objIngreso.parent_lote_id) {
+    if (loteTipo === 2 && this.objIngreso.parent_lote_id) {
       const parentIngresos = await firstValueFrom(this.servIngreso.fun_listarPorLote(this.objIngreso.parent_lote_id));
       parentBasura = parentIngresos.reduce((sum: number, item: any) => sum + (item.ingresotunel_basura || 0), 0);
     }
-    if (loteTipo.includes('entero')) {
+    if (loteTipo === 1) { // entero
       rendimiento = ((empacadas - sobrante) / promedio * 100);
     } else {
       rendimiento = (empacadas / (promedio - parentBasura - basura) * 100);
     }
     rendimiento = Math.max(0, Math.min(100, parseFloat(rendimiento.toFixed(2))));
     this.objIngreso.ingresotunel_rendimiento = rendimiento;
-    const minRend = loteTipo.includes('entero') ? 95 : 66;
+    const minRend = loteTipo === 1 ? 95 : 66;
     if (rendimiento < minRend) {
       const toast = await this.toast.create({
         message: `Rendimiento menor al ${minRend}%`,
@@ -571,52 +347,129 @@ export class M4ClfRegistrarIngresoTunelPage implements OnInit {
       this.servG.fun_Mensaje("Lote requerido", 'warning');
       return;
     }
+    if (this.objIngreso.tipo_id <= 0) {
+      this.servG.fun_Mensaje("Tipo requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.clase_id <= 0) {
+      this.servG.fun_Mensaje("Clase requerida", 'warning');
+      return;
+    }
+    if (this.objIngreso.color_id <= 0) {
+      this.servG.fun_Mensaje("Color requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.usuario_id <= 0) {
+      this.servG.fun_Mensaje("Usuario requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.grupo_id <= 0) {
+      this.servG.fun_Mensaje("Grupo requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.maquina_id <= 0) {
+      this.servG.fun_Mensaje("Máquina requerida", 'warning');
+      return;
+    }
+    if (this.objIngreso.corte_id <= 0) {
+      this.servG.fun_Mensaje("Corte requerido", 'warning');
+      return;
+    }
     if (this.objIngreso.talla_id <= 0) {
       this.servG.fun_Mensaje("Talla requerida", 'warning');
       return;
     }
-    if (this.objIngreso.orden_id <= 0) {
-      this.servG.fun_Mensaje("Orden requerida", 'warning');
+    if (this.objIngreso.peso_id <= 0) {
+      this.servG.fun_Mensaje("Peso requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.glaseo_id <= 0) {
+      this.servG.fun_Mensaje("Glaseo requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.presentacion_id <= 0) {
+      this.servG.fun_Mensaje("Presentación requerida", 'warning');
       return;
     }
     if (this.objIngreso.coche_id <= 0) {
       this.servG.fun_Mensaje("Coche requerido", 'warning');
       return;
     }
-    if (this.objIngreso.ingresotunel_total <= 0) {
-      this.servG.fun_Mensaje("Debe registrar al menos cajas, sobrante o basura", 'warning');
+    if (this.objIngreso.ingresotunel_n_cajas <= 0) {
+      this.servG.fun_Mensaje("# Cajas requerido", 'warning');
+      return;
+    }
+    if (this.objIngreso.ingresotunel_libras_netas <= 0) {
+      this.servG.fun_Mensaje("Libras Netas requeridas", 'warning');
       return;
     }
 
-    const l = await this.loading.create({ message: 'Guardando...' });
-    l.present();
-    this.servIngreso.GrabarIngresoTunel(this.objIngreso).subscribe(
-      (res: any) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Guardado con éxito');
-        this.socketService.emit('ingreso_nuevo', res);
-        this.servG.irA('/m4-clf-listar-ingreso-tunel');
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al guardar', 'danger');
-      }
-    );
+    if (this.objIngreso.orden_id === 0) {
+      const alert = await this.alertController.create({
+        header: 'Confirmar',
+        message: '¿Continuar sin orden? (Solicitado por gerencia)',
+        buttons: [
+          {
+            text: 'Cancelar',
+            role: 'cancel'
+          }, {
+            text: 'Sí',
+            handler: () => {
+              this.guardarIngreso();
+            }
+          }
+        ]
+      });
+      await alert.present();
+    } else {
+      this.guardarIngreso();
+    }
+  }
+
+  private async guardarIngreso() {
+    let l;
+    try {
+      l = await this.loading.create({ message: 'Guardando...', duration: 15000 });
+      l.present();
+
+      // USUARIO LOGUEADO
+      const usuarioLogueado = this.servG.getUsuarioLogueado();
+      this.objIngreso.usuario_id = usuarioLogueado?.usuario_id || 1;
+
+      // ENVIAR SOLO LO NECESARIO (c_calidad_id lo calcula el backend)
+      const payload = {
+        ...this.objIngreso,
+        usuario_id: this.objIngreso.usuario_id,
+        proveedor_id: this.objIngreso.proveedor_id || 0,
+        clase_id: this.objIngreso.clase_id || 0,
+        color_id: this.objIngreso.color_id || 0,
+        corte_id: this.objIngreso.corte_id || 0,
+        glaseo_id: this.objIngreso.glaseo_id || 0,
+        presentacion_id: this.objIngreso.presentacion_id || 0,
+        maquina_id: this.objIngreso.maquina_id || 0,
+        grupo_id: this.objIngreso.grupo_id || 0,
+        c_calidad_id: null,  // ← Backend lo asigna
+        defectos_id: null,   // ← Backend lo asigna
+        ingresotunel_observaciones: this.objIngreso.ingresotunel_observaciones || 'Todo Perfecto :D'
+      };
+
+      const res = await this.servIngreso.GrabarIngresoTunel(payload).toPromise();
+      this.servG.fun_Mensaje('Ingreso guardado con éxito', 'success');
+      this.socketService.emit(this.id === 0 ? 'ingreso_tunel_nuevo' : 'ingreso_tunel_actualizado', res);
+      this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel');
+
+    } catch (err: any) {
+      console.error('Error:', err);
+      this.servG.fun_Mensaje(err.error?.message || 'Error al guardar', 'danger');
+    } finally {
+      l?.dismiss();
+    }
   }
 
   getProveedorDescripcion(id: number): string {
     const proveedor = this.listaProveedores.find(p => p.proveedor_id === id);
     return proveedor ? proveedor.proveedor_nombre : '';
   }
-
-  getClaseDescripcion(id: number): string {
-    const clase = this.listaClases.find(c => c.clase_id === id);
-    return clase ? clase.clase_descripcion : '';
-  }
-
-  getColorDescripcion(id: number): string {
-    const color = this.listaColores.find(c => c.color_id === id);
-    return color ? color.color_descripcion : '';
-  }
-
 }
+
+// Breve explicación: Promise.all en cargarListas (optimiza demora). Set defaults in guardarIngreso (fix NULL). Rendimiento con tipo_id (1/2). Validaciones full in Grabar.

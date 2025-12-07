@@ -1,3 +1,4 @@
+// src/app/m3-df-registrar-defecto/m3-df-registrar-defecto.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -8,8 +9,10 @@ import { LoadingController } from '@ionic/angular';
 import { SocketService } from 'src/app/servicios/socket.service';
 import { DefectosService } from 'src/app/servicios/defectos.service';
 import { LotesService } from 'src/app/servicios/lotes.service';
-import { TiposService } from 'src/app/servicios/tipos.service';
 import { UsuariosService } from 'src/app/servicios/usuarios.service';
+import { TiposService } from 'src/app/servicios/tipos.service';
+import { ClasesService } from 'src/app/servicios/clases.service';
+import { ColoresService } from 'src/app/servicios/colores.service';
 
 @Component({
   selector: 'app-m3-df-registrar-defecto',
@@ -22,8 +25,11 @@ export class M3DfRegistrarDefectoPage implements OnInit {
 
   id: number = 0;
   listaLotes: any[] = [];
-  listaTipos: any[] = [];
   listaUsuarios: any[] = [];
+  listaTipos: any[] = [];
+  listaClases: any[] = [];
+  listaColores: any[] = [];
+  editCodigo: boolean = false; // Flag para edición
 
   objDefecto: any = {
     defectos_id: 0,
@@ -60,28 +66,30 @@ export class M3DfRegistrarDefectoPage implements OnInit {
     defectos_acciones_correctivas: "No necesario",
     lote_id: 0,
     usuario_id: 0,
-    defectos_codigo: ""
+    defectos_codigo: "Df-XXXX-20XX"
   };
 
   constructor(
     public servG: GeneralService,
     private servDefectos: DefectosService,
     private servLotes: LotesService,
-    private servTipos: TiposService,
     private servUsuarios: UsuariosService,
     private route: ActivatedRoute,
     private loading: LoadingController,
-    private socketService: SocketService
+    private socketService: SocketService,
+
+    private servTipos: TiposService,
+    private servClases: ClasesService,
+    private servColores: ColoresService,
   ) {
     this.id = this.route.snapshot.params['id'] ? +this.route.snapshot.params['id'] : 0;
   }
 
   ngOnInit() {
-    // Listeners WS para refresh si se edita desde otro dispositivo
-    this.socketService.listen('defecto_actualizado').subscribe(() => {
-      if (this.id > 0) this.cargarDefecto(); // Refresh si editing
-    });
     this.cargarListas();
+    this.socketService.listen('defecto_actualizado').subscribe(() => {
+      if (this.id > 0) this.cargarDefecto();
+    });
   }
 
   ionViewWillEnter() {
@@ -94,43 +102,12 @@ export class M3DfRegistrarDefectoPage implements OnInit {
     const l = await this.loading.create({ message: 'Cargando listas...' });
     l.present();
 
-    // Carga lotes
-    this.servLotes.fun_listarLotes().subscribe(
-      (res: any) => this.listaLotes = res,
-      () => this.servG.fun_Mensaje('Error al cargar lotes', 'danger')
-    );
+    this.servLotes.fun_listarLotes().subscribe(res => this.listaLotes = res);
+    this.servUsuarios.fun_listarUsuarios().subscribe(res => this.listaUsuarios = res);
 
-    // Carga tipos (si necesario para defectos)
-    this.servTipos.fun_listarTipos().subscribe(
-      (res: any) => this.listaTipos = res,
-      () => this.servG.fun_Mensaje('Error al cargar tipos', 'danger')
-    );
-
-    // Carga usuarios (filtrado por rol para calidad)
-    /*     this.servUsuarios.fun_listarUsuarios().subscribe(
-          (res: any) => {
-            this.listaUsuarios = res.filter((u: any) => u.usuario_rol === 'ControlCalidad' || u.usuario_rol === 'Administrador');
-            console.log("Usuarios cargados (filtrados para Calidad):", this.listaUsuarios);
-            if (this.listaUsuarios.length === 0) {
-              this.servG.fun_Mensaje('No hay usuarios para Calidad. Chequea BD.', 'danger');
-            }
-          },
-          () => this.servG.fun_Mensaje('Error al cargar usuarios', 'danger')
-        ); */
-
-    // Carga usuarios (comenté filtro para debug – descomenta si BD tiene roles correctos)
-    this.servUsuarios.fun_listarUsuarios().subscribe(
-      (res: any) => {
-        console.log("Usuarios crudos de API:", res); // Debug: ve qué retorna API
-        this.listaUsuarios = res; // Sin filtro para test – lista todos
-        // this.listaUsuarios = res.filter((u: any) => u.usuario_rol === 'RecepcionMateriaPrima'); // Filtro original
-        console.log("Usuarios cargados (post-filtro):", this.listaUsuarios); // Debug
-        if (this.listaUsuarios.length === 0) {
-          this.servG.fun_Mensaje('No hay usuarios responsables. Revisa BD o API (rol "RecepcionMateriaPrima").', 'danger');
-        }
-      },
-      () => this.servG.fun_Mensaje('Error al cargar usuarios – chequea conexión/API', 'danger')
-    );
+    this.servTipos.fun_listarTipos().subscribe(res => this.listaTipos = res);
+    this.servClases.fun_listarClases().subscribe(res => this.listaClases = res);
+    this.servColores.fun_listarColores().subscribe(res => this.listaColores = res);
 
     l.dismiss();
   }
@@ -183,7 +160,6 @@ export class M3DfRegistrarDefectoPage implements OnInit {
       this.servG.fun_Mensaje("Debe registrar al menos un defecto", 'warning');
       return;
     }
-    // Otras validaciones si quieres (ej. código único)
 
     const l = await this.loading.create({ message: 'Guardando...' });
     l.present();
@@ -201,9 +177,13 @@ export class M3DfRegistrarDefectoPage implements OnInit {
       },
       () => {
         l.dismiss();
-        this.servG.fun_Mensaje("Error al grabar el Defecto", 'danger');
+        this.servG.fun_Mensaje("Error al grabar", 'danger');
       }
     );
+  }
+
+  enableEditCodigo() {
+    this.editCodigo = true; // Habilitar edición on focus
   }
 
 }

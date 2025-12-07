@@ -1,3 +1,4 @@
+// src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-listar-ingreso-tunel/m4-clf-listar-ingreso-tunel.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -31,39 +32,51 @@ export class M4ClfListarIngresoTunelPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.lote_id = this.route.snapshot.params['lote_id'];
-    this.cargarResumen();
+    this.lote_id = +this.route.snapshot.params['id'] || 0;
+    console.log('Lote ID recibido:', this.lote_id);
+    if (this.lote_id > 0) {
+      this.cargarResumen();
+    } else {
+      this.servG.fun_Mensaje('ID de lote inválido. Redirigiendo...', 'danger');
+      this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel');
+    }
   }
 
   async cargarResumen() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servIngreso.fun_listarPorLote(this.lote_id).subscribe(
-      (res: any) => {
-        // Group entero/cola, calc totals/rend (use getRendimientoLote if per type)
-        const entero = res.filter((i: any) => i.tipo_descripcion.toLowerCase().includes('entero'));
-        const cola = res.filter((i: any) => i.tipo_descripcion.toLowerCase().includes('cola'));
-        this.total_entero = entero.reduce((sum: any, i: any) => sum + i.ingresotunel_total, 0);
-        this.rend_entero = entero.length > 0 ? entero[0].ingresotunel_rendimiento : 0; // Or avg
-        this.total_cola = cola.reduce((sum: any, i: any) => sum + i.ingresotunel_total, 0);
-        this.rend_cola = cola.length > 0 ? cola[0].ingresotunel_rendimiento : 0;
-        //this.lote_codigo = res[0].lote_codigo;
-        this.lote_codigo = res[0]?.lote_codigo || '';
-        l.dismiss();
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar resumen', 'danger');
-      }
-    );
+    let l;
+    try {
+      l = await this.loading.create({ message: 'Cargando...', duration: 5000 });
+      await l.present();
+      const res = await this.servIngreso.fun_listarPorLote(this.lote_id).toPromise();
+      console.log('Resumen por lote cargado:', res);
+      const entero = res.filter((i: any) => i.tipo_id === 1);
+      const cola = res.filter((i: any) => i.tipo_id === 2);
+      this.total_entero = entero.reduce((sum: number, i: any) => sum + parseFloat(i.ingresotunel_total || 0), 0); // Fix concatenación
+      this.rend_entero = entero.length > 0 ? entero[0].ingresotunel_rendimiento : 0;
+      this.total_cola = cola.reduce((sum: number, i: any) => sum + parseFloat(i.ingresotunel_total || 0), 0); // Fix concatenación
+      this.rend_cola = cola.length > 0 ? cola[0].ingresotunel_rendimiento : 0;
+      this.lote_codigo = res[0]?.lote_codigo || '';
+    } catch (err) {
+      console.error('Error al cargar resumen:', err);
+      this.servG.fun_Mensaje('Error al cargar resumen', 'danger');
+    } finally {
+      if (l) l.dismiss();
+    }
   }
 
   verEntero() {
-    this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel-entero/' + this.lote_id);
+    if (this.lote_id > 0) {
+      this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel-entero/' + this.lote_id);
+    } else {
+      this.servG.fun_Mensaje('ID de lote inválido', 'danger');
+    }
   }
 
   verCola() {
-    this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel-cola/' + this.lote_id);
+    if (this.lote_id > 0) {
+      this.servG.irA('/m4-clf-listadogeneral-ingreso-tunel-cola/' + this.lote_id);
+    } else {
+      this.servG.fun_Mensaje('ID de lote inválido', 'danger');
+    }
   }
-
 }

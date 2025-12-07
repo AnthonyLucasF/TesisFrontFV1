@@ -1,3 +1,4 @@
+// src/app/m2-vh-listar-detalle-vehiculos/m2-vh-listar-detalle-vehiculos.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -28,7 +29,7 @@ export class M2VhListarDetalleVehiculosPage implements OnInit {
     private route: ActivatedRoute,
     private loading: LoadingController,
     private alert: AlertController
-  ) {}
+  ) { }
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
@@ -58,7 +59,7 @@ export class M2VhListarDetalleVehiculosPage implements OnInit {
   async eliminar() {
     const alert = await this.alert.create({
       header: 'Confirmar',
-      message: '¿Eliminar este vehículo?',
+      message: `¿Eliminar vehículo ${this.objVehiculo.vehiculo_placa}?`,
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
         {

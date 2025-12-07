@@ -1,3 +1,4 @@
+// src/main.ts
 import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
@@ -6,6 +7,8 @@ import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
 import { provideHttpClient } from '@angular/common/http'; // Añadido para HttpClient
 import 'wicg-inert/dist/inert';
+
+import { Chart } from 'chart.js';  // Para M7 gráficos
 
 //agregar iconos
 import { addIcons } from 'ionicons';
@@ -69,6 +72,14 @@ import{
   bodyOutline,
   clipboardOutline,
   listOutline,
+  statsChartOutline,
+  colorFillOutline,
+  gitNetworkOutline,
+
+  snowOutline,
+  trendingUpOutline,
+
+
   }from 'ionicons/icons';
   addIcons({
   'lock-closed-outline': lockClosedOutline,   
@@ -120,7 +131,12 @@ import{
   'body-outline': bodyOutline,
   'clipboard-outline': clipboardOutline,
   'list-outline': listOutline,
-  'log-out-outline': logOutOutline
+  'log-out-outline': logOutOutline,
+  'stats-chart-outline': statsChartOutline,
+  'color-filter-outline': colorFillOutline,
+  'git-network-outline': gitNetworkOutline,
+  'snow-outline': snowOutline,
+  'trending-up-outline': trendingUpOutline
   });
 
   //fin agregar iconos

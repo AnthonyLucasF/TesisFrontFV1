@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m7-t-listado-general-historial"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Historial Lote {{ resumen.codigo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <!-- Resumen del lote -->
+  <ion-card class="summary-card" *ngIf="resumen && resumen.codigo">
+    <ion-card-header>
+      <ion-card-title>Resumen del Lote {{ resumen.codigo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div><strong>Proveedor:</strong> {{ resumen.proveedor }}</div>
+      <div><strong>Fecha Ingreso:</strong> {{ resumen.fecha | date:'short' }}</div>
+      <div><strong>Libras Remitidas:</strong> {{ resumen.libras | number:'1.2-2' }} lb</div>
+      <div><strong>Peso Promedio:</strong> {{ resumen.peso_promedio | number:'1.2-2' }} lb/bin</div>
+      <div><strong>Piscina:</strong> {{ resumen.piscina }}</div>
+      <div><strong>Bines:</strong> {{ resumen.bines }}</div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de etapas con cantidad de registros -->
+  <ion-list *ngIf="etapasResumen.length > 0" class="etapas-list">
+    <ion-item *ngFor="let e of etapasResumen">
+      <ion-icon [name]="e.icon" slot="start"></ion-icon>
+      <ion-label>
+        <h2>{{ e.nombre }}</h2>
+        <p>{{ e.descripcion }}</p>
+      </ion-label>
+      <ion-badge slot="end" color="tertiary">{{ e.cantidad }}</ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="etapasResumen.length === 0">
+    <ion-label>No hay información de procesos para este lote.</ion-label>
+  </ion-item>
+
+  <ion-button expand="block" class="btn-detalle" (click)="verDetalle()">
+    Ver Detalle Completo
+  </ion-button>
+
+</ion-content>

@@ -1,0 +1,68 @@
+// src/theme/variables.scss
+
+:root {
+  // === MODO CLARO ===
+  --primary-color: #2193b0;
+  --secondary-color: #6dd5fa;
+  --accent-color: #F58A42;
+  --neutral-color: #B0B0AF;
+  --background-color: #E2E3E3;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --icon-color: #1e40af;
+  --icon-hover: #f97316;
+  --shadow-color: rgba(0, 0, 0, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(255, 255, 255, 0.35);
+
+  // IONIC
+  --ion-color-primary: var(--secondary-color);
+  --ion-color-primary-contrast: #ffffff;
+  --ion-background-color: var(--background-color);
+  --ion-text-color: var(--text-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #0D1B2A;
+    --secondary-color: #1B263B;
+    --accent-color: #00BCD4;
+    --neutral-color: #778DA9;
+    --background-color: #0A1625;
+    --card-bg: rgba(27, 38, 59, 0.92);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --icon-color: #7dd3fc;
+    --icon-hover: #06b6d4;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --glass-bg: rgba(30, 40, 60, 0.75);
+    --glass-border: rgba(100, 120, 160, 0.35);
+
+    --ion-color-primary: var(--secondary-color);
+    --ion-color-primary-contrast: #ffffff;
+    --ion-background-color: var(--background-color);
+    --ion-text-color: var(--text-primary);
+  }
+}
+
+body.dark {
+  --primary-color: #0D1B2A;
+  --secondary-color: #1B263B;
+  --accent-color: #00BCD4;
+  --neutral-color: #778DA9;
+  --background-color: #0A1625;
+  --card-bg: rgba(27, 38, 59, 0.92);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --icon-color: #7dd3fc;
+  --icon-hover: #06b6d4;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(30, 40, 60, 0.75);
+  --glass-border: rgba(100, 120, 160, 0.35);
+
+  --ion-color-primary: var(--secondary-color);
+  --ion-color-primary-contrast: #ffffff;
+  --ion-background-color: var(--background-color);
+  --ion-text-color: var(--text-primary);
+}

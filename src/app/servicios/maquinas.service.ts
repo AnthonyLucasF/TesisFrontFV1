@@ -1,3 +1,4 @@
+// src/app/servicios/maquinas.service.ts
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { GeneralService } from './general.service';

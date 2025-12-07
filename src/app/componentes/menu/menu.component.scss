@@ -1,3 +1,4 @@
+/* src/app/componentes/menu/menu.component.scss (ajustes ligeros: mejorar transiciones) */
 @import "src/theme/variables.scss";
 
 .menu-fondo {
@@ -179,7 +180,7 @@
 .subsubmenu-container {
   background: rgba(0, 0, 0, 0.05);
   animation: slideDown 0.4s ease-out;
-  border-left: 3px solid var 无(--accent-color);
+  border-left: 3px solid var(--accent-color);
   margin-left: 20px;
   padding-left: 10px;
 }

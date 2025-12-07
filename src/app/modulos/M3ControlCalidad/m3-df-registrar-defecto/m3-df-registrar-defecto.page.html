@@ -1,3 +1,4 @@
+<!-- src/app/m3-df-registrar-defecto/m3-df-registrar-defecto.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
@@ -47,9 +48,13 @@
               }}</ion-select-option>
           </ion-select>
         </ion-item>
-        <ion-item>
+        <!--         <ion-item>
           <ion-label position="floating">Código Defecto</ion-label>
           <ion-input [(ngModel)]="objDefecto.defectos_codigo"></ion-input>
+        </ion-item> -->
+        <ion-item>
+          <ion-label position="floating">Código Defecto</ion-label>
+          <ion-input [(ngModel)]="objDefecto.defectos_codigo" placeholder="Df-XXXX-20XX" maxlength="15"></ion-input>
         </ion-item>
       </ion-list>
     </ion-tab>
@@ -212,7 +217,5 @@
       </ion-list>
     </ion-tab>
   </ion-tabs>
-
+  <!--   <ion-button expand="block" (click)="Grabar()">Grabar</ion-button> -->
 </ion-content>
-
-<!-- <ion-button expand="block" (click)="Grabar()">Grabar</ion-button> -->

@@ -1,3 +1,4 @@
+// src/app/servicios/ingresotunel.service.ts
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { GeneralService } from './general.service';
@@ -12,18 +13,18 @@ export class IngresotunelService {
     private servG: GeneralService
   ) { }
 
-  fun_listarIngresoTunel() {
+  fun_listarIngresos() {
     let miUrl = this.servG.URLAPI + 'ingresotunel';
     return this.http.get<any>(miUrl);
   }
 
   fun_listarPorLote(lote_id: number) {
-    let miUrl = this.servG.URLAPI + 'ingresotunel?lote_id=' + lote_id;
+    let miUrl = this.servG.URLAPI + 'ingresotunel/porlote/' + lote_id;
     return this.http.get<any>(miUrl);
   }
 
   fun_getRendimientoLote(lote_id: number) {
-    let miUrl = this.servG.URLAPI + 'ingresotunel/rendimiento?lote_id=' + lote_id;
+    let miUrl = this.servG.URLAPI + 'ingresotunel/rendimiento/' + lote_id;
     return this.http.get<any>(miUrl);
   }
 
@@ -44,9 +45,7 @@ export class IngresotunelService {
   }
 
   IngresoTunel_Borrar(id: number) {
-    /* Base de Datos */
     let url = this.servG.URLAPI + "ingresotunel/" + id;
     return this.http.delete<any>(url);
   }
-
 }

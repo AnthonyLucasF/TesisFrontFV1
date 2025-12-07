@@ -1,13 +1,75 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M5-M-listar-master</ion-title>
+<!-- src/app/modulos/M5MasterizadoyEmpaque/m5-m-listar-master/m5-m-listar-master.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Masterizado</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irANuevo()">
+        <ion-icon name="add-outline"></ion-icon>
+        Nuevo
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M5-M-listar-master</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-card class="resumen-card">
+    <ion-card-header>
+      <ion-card-title>Resumen</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="resumen-grid">
+        <div>
+          <h3>Total Masters</h3>
+          <p>{{ totalMasters }}</p>
+        </div>
+        <div>
+          <h3>Total Libras</h3>
+          <p>{{ totalLibras | number:'1.2-2' }} lb</p>
+        </div>
+        <div>
+          <h3>Pendientes</h3>
+          <p>{{ pendientes }}</p>
+        </div>
+        <div>
+          <h3>Despachados</h3>
+          <p>{{ despachados }}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-searchbar
+    class="search-bar"
+    placeholder="Buscar por lote o ID..."
+    (ionInput)="filtrar($event)">
+  </ion-searchbar>
+
+  <ion-list class="lista-masters">
+    <ion-item
+      *ngFor="let master of listaFiltrada"
+      (click)="verDetalle(master.masterizado_id)">
+      <ion-label>
+        <div class="fila-superior">
+          <span class="lote">Lote: <strong>{{ master.lote_codigo || 'Sin lote' }}</strong></span>
+          <ion-chip
+            [color]="master.masterizado_estado === 'despachado' ? 'success' : 'warning'"
+            class="chip-estado">
+            {{ master.masterizado_estado | titlecase }}
+          </ion-chip>
+        </div>
+        <div class="fila-media">
+          <span>Masters: <strong>{{ master.masterizado_total_master || 0 }}</strong></span>
+          <span>Cajas: <strong>{{ master.masterizado_total_cajas || 0 }}</strong></span>
+          <span>Libras: <strong>{{ master.masterizado_total_libras || 0 | number:'1.2-2' }}</strong></span>
+        </div>
+        <div class="fila-inferior">
+          <span>Fecha: {{ master.masterizado_fecha | date:'yyyy-MM-dd' }}</span>
+          <span *ngIf="master.coche_descripcion">Coche: {{ master.coche_descripcion }}</span>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

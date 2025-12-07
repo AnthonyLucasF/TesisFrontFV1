@@ -6,6 +6,7 @@ export interface ITarea {
 }
 
 export interface IPersona {
+  usuario_id: number;
   cedula: string;
   nombres: string;
   usuario: string;
@@ -89,4 +90,27 @@ export interface Masterizado {
   masterizado_total_cajas : number;
   masterizado_total_master : number;
   masterizado_observaciones : string;
+}
+
+
+export interface LiquidacionDetalle {
+  talla_descripcion: string;
+  orden_descripcion: string;
+  presentacion_descripcion: string;
+  total_libras: number;
+  total_basura: number;
+  rendimiento: number;
+}
+
+export interface Liquidacion {
+  liquidacion_id: number;
+  lote_codigo: string;
+  liquidacion_rendimiento: number;
+  liquidacion_basura: number;
+  liquidacion_total_empacado: number;
+  liquidacion_fecha: string;
+}
+
+export interface LiquidacionConDetalles extends Liquidacion {
+  detalles: LiquidacionDetalle[];
 }

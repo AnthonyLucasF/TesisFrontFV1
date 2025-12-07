@@ -1,9 +1,11 @@
-import { GeneralService } from './../../servicios/general.service';
+// src/app/componentes/menu/menu.component.ts (ajustes ligeros: mejorar toggle dark mode con localStorage)
+import { GeneralService } from 'src/app/servicios/general.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular'
 
 import { IMenuItem } from 'src/app/interfaces/interfaz';
+
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
@@ -22,6 +24,10 @@ export class MenuComponent implements OnInit {
   ngOnInit() {
     this.nombreUsuario = this.servG.usuarioLogueado?.nombres || '';
     this.cargarMenu();
+
+    // Cargar modo oscuro desde localStorage
+    const isDark = localStorage.getItem('darkMode') === 'true';
+    document.body.classList.toggle('dark', isDark);
   }
 
   cargarMenu() {
@@ -29,10 +35,8 @@ export class MenuComponent implements OnInit {
 
     this.servG.get_menu().subscribe((respuesta: IMenuItem[]) => {
       if (tipoUsuario === 'administrador') {
-        // ✅ Administrador accede a todo (no se filtra nada)
         this.listamenu = respuesta;
       } else {
-        // ✅ Otros roles solo acceden a sus propios ítems y los generales (rol vacío)
         this.listamenu = respuesta
           .filter(item =>
             item.rol.toLowerCase() === tipoUsuario || item.rol === ''
@@ -48,7 +52,6 @@ export class MenuComponent implements OnInit {
       }
     });
   }
-
 
   manejarClick(item: any) {
     if (item.descripcion.toLowerCase().includes('salir')) {
@@ -71,17 +74,11 @@ export class MenuComponent implements OnInit {
     this.servG.irAPagina(url);
   }
 
-
   // Toggle modo oscuro/claro
   toggleDarkMode(event: any) {
     const body = document.body;
-    if (event.detail.checked) {
-      body.classList.add('dark');
-      localStorage.setItem('darkMode', 'true');
-    } else {
-      body.classList.remove('dark');
-      localStorage.setItem('darkMode', 'false');
-    }
+    const isDark = event.detail.checked;
+    body.classList.toggle('dark', isDark);
+    localStorage.setItem('darkMode', isDark ? 'true' : 'false');
   }
-
 }

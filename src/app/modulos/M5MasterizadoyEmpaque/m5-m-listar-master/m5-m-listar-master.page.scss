@@ -1,0 +1,95 @@
+/* src/app/modulos/M5MasterizadoyEmpaque/m5-m-listar-master/m5-m-listar-master.page.scss */
+@import "src/theme/variables.scss";
+
+.fondo {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-size: 200% 200%;
+  animation: fondoMovimiento 20s ease-in-out infinite;
+  padding: 12px;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.resumen-card {
+  max-width: 900px;
+  margin: 8px auto 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px var(--shadow-color);
+  border-radius: 16px;
+}
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.resumen-grid h3 {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.resumen-grid p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 4px 0 0;
+  color: var(--text-primary);
+}
+
+.search-bar {
+  max-width: 900px;
+  margin: 0 auto 8px;
+}
+
+.lista-masters {
+  max-width: 900px;
+  margin: 0 auto 16px;
+  --background: transparent;
+}
+
+ion-item {
+  --background: var(--glass-bg);
+  margin: 6px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.fila-superior,
+.fila-media,
+.fila-inferior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.fila-media {
+  margin-top: 4px;
+}
+
+.fila-inferior {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.lote {
+  font-size: 0.95rem;
+}
+
+.chip-estado {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 768px) {
+  .resumen-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

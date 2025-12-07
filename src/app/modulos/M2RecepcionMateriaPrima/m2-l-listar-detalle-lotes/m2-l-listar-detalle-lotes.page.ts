@@ -1,3 +1,4 @@
+// src/app/m2-l-listar-detalle-lotes/m2-l-listar-detalle-lotes.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';

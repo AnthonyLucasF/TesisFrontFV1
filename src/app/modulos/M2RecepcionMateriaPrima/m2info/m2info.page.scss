@@ -1,3 +1,4 @@
+/* src/app/m2info/m2info.page.scss */
 .fondo {
   --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   background-size: 200% 200%;
@@ -21,7 +22,7 @@
 }
 
 ion-card-title {
-  color: var(--secondary-color);
+  color: var(--text-primary);
   font-weight: 700;
 }
 
@@ -31,7 +32,7 @@ ion-item {
 
 .text-instructivo {
   font-size: 16px;
-  color: var(--text-color);
+  color: var(--text-primary);
   line-height: 1.5;
 }
 

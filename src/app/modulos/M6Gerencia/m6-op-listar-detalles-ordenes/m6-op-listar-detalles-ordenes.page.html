@@ -8,42 +8,81 @@
 </ion-header>
 
 <ion-content class="fondo">
+
   <ion-card class="detalle-card">
     <ion-card-header>
       <ion-card-title>Orden: {{ objOrden.orden_microlote }}</ion-card-title>
-      <!-- <ion-card-title>Código: {{ objOrden.orden_codigo }}</ion-card-title> -->
-      <ion-label><strong>Código: </strong>{{ objOrden.orden_codigo }}</ion-label>
     </ion-card-header>
+
     <ion-card-content>
+
       <ion-list>
+
         <ion-item>
           <ion-label><strong>Talla:</strong> {{ objOrden.talla_descripcion }}</ion-label>
         </ion-item>
+
         <ion-item>
           <ion-label><strong>Total Master:</strong> {{ objOrden.orden_total_master }}</ion-label>
         </ion-item>
+
         <ion-item>
           <ion-label><strong>Total Libras:</strong> {{ objOrden.orden_total_libras }}</ion-label>
         </ion-item>
+
+        <!-- BLOQUE INTELIGENTE DE LIBRAS -->
         <ion-card>
-          <ion-card-header>Pendientes: {{ objOrden.orden_libras_pendientes }}</ion-card-header>
+          <ion-card-header>
+
+            <!-- PENDIENTES -->
+            <span *ngIf="objOrden.orden_libras_sobrantes === 0">
+              Pendientes: {{ objOrden.orden_libras_pendientes }}
+            </span>
+
+            <!-- SOBRANTES -->
+            <span *ngIf="objOrden.orden_libras_sobrantes > 0" style="color: green">
+              {{ objOrden.orden_libras_sobrantes }} Libras que sobraron
+            </span>
+
+          </ion-card-header>
         </ion-card>
+
         <ion-item>
           <ion-label><strong>Cliente:</strong> {{ objOrden.orden_cliente }}</ion-label>
         </ion-item>
+
         <ion-item>
-          <ion-label><strong>Fecha Producción:</strong> {{ objOrden.orden_fecha_produccion | date:'dd/MM/yyyy'
-            }}</ion-label>
+          <ion-label>
+            <strong>Fecha Producción:</strong>
+            {{ objOrden.orden_fecha_produccion | date:'dd/MM/yyyy' }}
+          </ion-label>
         </ion-item>
-        <ion-item>
-          <ion-label><strong>Estado:</strong> {{ objOrden.orden_estado }}</ion-label>
-        </ion-item>
+
+        <!-- ESTADO INTELIGENTE -->
+        <span [ngStyle]="{
+    'color': objOrden.orden_libras_sobrantes > 0
+      ? 'green'
+      : objOrden.orden_estado === 'pendiente'
+        ? 'orange'
+        : 'inherit'
+  }">
+          {{
+          objOrden.orden_libras_sobrantes > 0
+          ? 'cumplida'
+          : objOrden.orden_estado
+          }}
+        </span>
+
         <ion-item>
           <ion-label><strong>Observaciones:</strong> {{ objOrden.orden_descripcion }}</ion-label>
         </ion-item>
+
       </ion-list>
+
     </ion-card-content>
   </ion-card>
+
   <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
   <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+
 </ion-content>

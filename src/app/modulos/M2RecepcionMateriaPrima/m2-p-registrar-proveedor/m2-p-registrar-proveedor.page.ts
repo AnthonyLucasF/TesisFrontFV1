@@ -1,3 +1,4 @@
+// src/app/m2-p-registrar-proveedor/m2-p-registrar-proveedor.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -16,7 +17,7 @@ import { LoadingController } from '@ionic/angular';
 })
 export class M2PRegistrarProveedorPage implements OnInit {
 
-id: number = 0;
+  id: number = 0;
   objProveedor: any = {
     proveedor_id: 0,
     proveedor_ruc: '',
@@ -24,7 +25,7 @@ id: number = 0;
     proveedor_nombre: '',
     proveedor_camaronera: '',
     proveedor_contacto: '',
-    proveedor_direccion: ''  // Corregido typo
+    proveedor_direccion: ''
   };
 
   constructor(
@@ -65,6 +66,10 @@ id: number = 0;
       this.servG.fun_Mensaje('RUC requerido', 'warning');
       return;
     }
+    if (!/^\d{13}$/.test(this.objProveedor.proveedor_ruc)) {
+      this.servG.fun_Mensaje('RUC inválido (13 dígitos números)', 'warning');
+      return;
+    }
     if (!this.objProveedor.proveedor_codigo.trim()) {
       this.servG.fun_Mensaje('Código requerido', 'warning');
       return;
@@ -96,7 +101,11 @@ id: number = 0;
       },
       (err) => {
         l.dismiss();
-        this.servG.fun_Mensaje('Error al guardar', 'danger');
+        if (err.status === 409) { // Asumiendo backend retorna 409 para duplicado
+          this.servG.fun_Mensaje('No se puede ingresar un proveedor con un RUC ya existente', 'danger');
+        } else {
+          this.servG.fun_Mensaje('Error al guardar: ' + err.message, 'danger');
+        }
       }
     );
   }

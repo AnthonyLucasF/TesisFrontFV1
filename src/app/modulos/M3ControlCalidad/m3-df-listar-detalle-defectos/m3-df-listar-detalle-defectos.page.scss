@@ -1,38 +1,53 @@
+/* src/app/m3-df-listar-detalle-defectos/m3-df-listar-detalle-defectos.page.scss */
 .fondo {
-  --background: linear-gradient(135deg, #2193b0, #6dd5fa);
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   background-size: 200% 200%;
-  animation: fondoMovimiento 15s ease infinite;
+  animation: fondoMovimiento 20s ease infinite;
+  padding: 16px;
 }
 
-.detalle-card {
-  margin: 16px;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.detalle-card:hover {
-  transform: translateY(-5px);
+ion-tabs {
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-ion-card-title {
-  color: #2193b0;
-  font-weight: 700;
+ion-tab-bar {
+  --background: var(--glass-bg);
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+ion-tab-button {
+  --color-selected: var(--accent-color);
+}
+
+ion-list {
+  --background: var(--glass-bg);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 4px 12px var(--shadow-color);
 }
 
 ion-item {
   --background: transparent;
+  margin: 4px 0;
 }
 
 ion-button {
-  margin-top: 12px;
+  --background: var(--accent-color);
+  --border-radius: 12px;
+  --color: #FFFFFF;
+  margin: 16px auto;
+  width: 90%;
 }
 
-/* Tabs */
-ion-tab-bar {
-  --background: #fff;
-}
-
-ion-tab-button {
-  --color-selected: #2193b0;
+@media (min-width: 768px) {
+  ion-tabs {
+    max-width: 80%;
+  }
 }

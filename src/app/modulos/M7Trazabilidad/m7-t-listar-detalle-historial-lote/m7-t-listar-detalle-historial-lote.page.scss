@@ -1,0 +1,62 @@
+@import "src/theme/variables.scss";
+
+.fondo {
+  --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  background-size: 200% 200%;
+  animation: fondoMovimiento 20s ease-in-out infinite;
+  padding: 16px;
+}
+
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+ion-tabs {
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+
+ion-tab-bar {
+  --background: var(--glass-bg);
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+ion-tab-button {
+  --color-selected: var(--accent-color);
+}
+
+.tab-list {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 130px);
+  padding: 10px;
+  white-space: nowrap;
+  display: block;
+
+  -webkit-overflow-scrolling: touch; // iOS smooth scroll
+}
+
+ion-item {
+  min-width: 420px;
+}
+
+ion-button {
+  --background: var(--accent-color);
+  --border-radius: 12px;
+  --color: #ffffff;
+  margin: 16px auto;
+  width: 90%;
+}
+
+@media (min-width: 768px) {
+  ion-tabs {
+    max-width: 80%;
+  }
+}
+
+
+ion-content {
+  --overflow: auto;
+}

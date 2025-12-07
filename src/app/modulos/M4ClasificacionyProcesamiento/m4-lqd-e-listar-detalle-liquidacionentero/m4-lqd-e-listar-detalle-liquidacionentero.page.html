@@ -1,34 +1,92 @@
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-lqd-e-listar-detalle-liquidacionentero/m4-lqd-e-listar-detalle-liquidacionentero.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/m4-lqd-e-listar-liquidacionentero"></ion-back-button>
     </ion-buttons>
-    <ion-title>Detalle de Liquidación Entero ID: {{ objLiquidacion.liquidacion_id }}</ion-title>
+    <ion-title>Liquidación Entero #{{ objLiquidacion.liquidacion_id }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
+<ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
+<ion-button expand="block" color="secondary" (click)="generatePDF()">Generar PDF</ion-button>
+
 <ion-content class="fondo">
-  <ion-card class="detalle-card">
-    <ion-card-header>
-      <ion-card-title>Código: {{ objLiquidacion.liquidacion_codigo }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
+
+  <ion-tabs>
+
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        General
+      </ion-tab-button>
+
+      <ion-tab-button tab="totales">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+        Totales
+      </ion-tab-button>
+
+      <ion-tab-button tab="detalles">
+        <ion-icon name="list-outline"></ion-icon>
+        Detalles
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <!-- TAB GENERAL -->
+    <ion-tab tab="general">
       <ion-list>
+        <ion-item><ion-label><strong>Lote:</strong> {{ objLiquidacion.lote_codigo }}</ion-label></ion-item>
+        <ion-item><ion-label><strong>Proveedor:</strong> {{ objLiquidacion.proveedor_nombre }}</ion-label></ion-item>
+        <ion-item><ion-label><strong>Piscina:</strong> {{ objLiquidacion.lote_n_piscina }}</ion-label></ion-item>
+        <ion-item><ion-label><strong>Bines:</strong> {{ objLiquidacion.lote_n_bines }}</ion-label></ion-item>
+        <ion-item><ion-label><strong>Libras Remitidas:</strong> {{ objLiquidacion.lote_libras_remitidas | number:'1.2-2' }} lb</ion-label></ion-item>
+        <ion-item><ion-label><strong>Peso Promedio:</strong> {{ objLiquidacion.peso_promedio | number:'1.2-2' }} lb/bin</ion-label></ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <!-- TAB TOTALES -->
+    <ion-tab tab="totales">
+      <ion-list>
+        <ion-item><ion-label><strong>Total Empacado:</strong> {{ objLiquidacion.total_libras | number:'1.2-2' }} lb</ion-label></ion-item>
+
+        <ion-item><ion-label><strong>Sobrante:</strong> {{ objLiquidacion.liquidacion_sobrante | number:'1.2-2' }} lb</ion-label></ion-item>
+
+        <ion-item><ion-label><strong>Basura Total:</strong> {{ objLiquidacion.liquidacion_basura }} lb</ion-label></ion-item>
+
         <ion-item>
-          <ion-label>Lote: {{ objLiquidacion.lote_codigo }}</ion-label>
+          <ion-label>
+            <strong>Rendimiento:</strong>
+            <span [ngStyle]="{ color: getRendimientoColor(objLiquidacion.liquidacion_rendimiento) }">
+              {{ objLiquidacion.liquidacion_rendimiento | number:'1.2-2' }}%
+            </span>
+          </ion-label>
         </ion-item>
+
+        <ion-item><ion-label><strong>Fecha:</strong> {{ objLiquidacion.liquidacion_fecha | date:'short' }}</ion-label></ion-item>
+      </ion-list>
+    </ion-tab>
+
+    <!-- TAB DETALLES -->
+    <ion-tab tab="detalles">
+      <ion-list *ngFor="let det of listaDetalles">
         <ion-item>
-          <ion-label>Rendimiento: {{ objLiquidacion.liquidacion_rendimiento }}%</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Basura: {{ objLiquidacion.liquidacion_basura }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Observaciones: {{ objLiquidacion.liquidacion_observaciones }}</ion-label>
+          <ion-label>
+            <strong>Clase:</strong> {{ det.clase }}<br>
+            <strong>Talla:</strong> {{ det.talla }}<br>
+            <strong>Orden:</strong> {{ det.orden }}<br>
+            <strong>Glaseo:</strong> {{ det.glaseo }}<br>
+            <strong>Color:</strong> {{ det.color }}<br>
+            <strong>Corte:</strong> {{ det.corte }}<br>
+            <strong>Presentación:</strong> {{ det.presentacion }}<br>
+            <strong>Peso:</strong> {{ det.peso }}<br>
+            <strong>Cajas:</strong> {{ det.cajas }}<br>
+            <strong>Coches:</strong> {{ det.coches }}<br>
+            <strong>Libras:</strong> {{ det.libras | number:'1.2-2' }} lb
+          </ion-label>
         </ion-item>
       </ion-list>
-    </ion-card-content>
-  </ion-card>
-  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
-  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
+    </ion-tab>
+
+  </ion-tabs>
+
 </ion-content>

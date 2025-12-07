@@ -1,3 +1,4 @@
+// src/app/m3-cc-listar-detalle-controlcalidad/m3-cc-listar-detalle-controlcalidad.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -35,7 +36,7 @@ export class M3CcListarDetalleControlcalidadPage implements OnInit {
     c_calidad_sabor: "",
     c_calidad_observaciones: "",
     defectos_id: 0,
-    c_calidad_codigo: ""
+    c_calidad_codigo: "",
   };
 
   constructor(
@@ -48,8 +49,10 @@ export class M3CcListarDetalleControlcalidadPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    // Listener WS para refresh si actualizado
-    this.socketService.listen('control_calidad_actualizado').subscribe(() => this.cargarDetalle(this.route.snapshot.params['id']));
+    // Listener WS para refresh si se edita desde otro dispositivo
+    this.socketService.listen('control_calidad_actualizado').subscribe(() => {
+      this.cargarDetalle(this.route.snapshot.params['id']);
+    });
   }
 
   ionViewWillEnter() {
@@ -57,33 +60,11 @@ export class M3CcListarDetalleControlcalidadPage implements OnInit {
     this.cargarDetalle(id);
   }
 
-  /*   async cargarDetalle(id: number) {
-      const l = await this.loading.create({ message: 'Cargando...' });
-      l.present();
-      this.servControlCalidad.fun_ControlCalidadxId(id).subscribe(
-        (res: any) => {
-          this.objControlCalidad = res;
-          l.dismiss();
-        },
-        (err) => {
-          l.dismiss();
-          this.servG.fun_Mensaje('Error al cargar detalle', 'danger');
-          this.servG.irA('/m3-cc-listar-controlcalidad');
-        }
-      );
-    } */
-
   async cargarDetalle(id: number) {
     const l = await this.loading.create({ message: 'Cargando...' });
     l.present();
     this.servControlCalidad.fun_ControlCalidadxId(id).subscribe(
       (res: any) => {
-        if (res.message) { // Handle no encontrado
-          l.dismiss();
-          this.servG.fun_Mensaje(res.message, 'danger');
-          this.servG.irA('/m3-cc-listar-controlcalidad');
-          return;
-        }
         this.objControlCalidad = res;
         l.dismiss();
       },
@@ -102,7 +83,7 @@ export class M3CcListarDetalleControlcalidadPage implements OnInit {
   async eliminar() {
     const alert = await this.alert.create({
       header: 'Confirmar',
-      message: `¿Eliminar análisis ID ${this.objControlCalidad.c_calidad_id}?`,
+      message: `¿Eliminar análisis código ${this.objControlCalidad.c_calidad_codigo}?`,
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
         {
@@ -113,6 +94,7 @@ export class M3CcListarDetalleControlcalidadPage implements OnInit {
             this.servControlCalidad.ControlCalidad_Borrar(this.objControlCalidad.c_calidad_id).subscribe(
               () => {
                 l.dismiss();
+                this.socketService.emit('control_calidad_eliminado', { c_calidad_id: this.objControlCalidad.c_calidad_id });
                 this.servG.fun_Mensaje('Eliminado con éxito');
                 this.servG.irA('/m3-cc-listar-controlcalidad');
               },

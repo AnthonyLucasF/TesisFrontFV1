@@ -1,0 +1,246 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m7-t-listar-historial-lote/{{ loteId }}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle Historial Lote {{ resumen.codigo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-button expand="block" color="primary" (click)="generatePDF()">
+  Generar PDF Trazabilidad
+</ion-button>
+
+<ion-content class="fondo">
+
+  <!-- ===== SEGMENTO DE TABS ===== -->
+  <ion-segment [(ngModel)]="tab" mode="md" color="primary" class="tabs-segment">
+
+    <ion-segment-button value="resumen">
+      <ion-label>Resumen</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="calidad">
+      <ion-label>Calidad</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="descabezado">
+      <ion-label>Descab.</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="pelado">
+      <ion-label>Pelado</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="tunel">
+      <ion-label>Túnel</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="masterizado">
+      <ion-label>Master</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="liquidacion">
+      <ion-label>Liquid.</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
+  <div class="tab-body" [ngSwitch]="tab">
+
+    <!-- ========== TAB RESUMEN ========== -->
+    <div *ngSwitchCase="'resumen'">
+      <ion-card class="glass-card">
+        <ion-card-header>
+          <ion-card-title>{{ resumen.codigo }}</ion-card-title>
+          <ion-card-subtitle>Proveedor: {{ resumen.proveedor }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Fecha:</strong> {{ resumen.fecha | date:'short' }}<br>
+          <strong>Libras:</strong> {{ resumen.libras }} lb<br>
+          <strong>Peso Promedio:</strong> {{ resumen.peso_promedio }} lb/bin<br>
+          <strong>Piscina:</strong> {{ resumen.piscina }}<br>
+          <strong>Bines:</strong> {{ resumen.bines }}
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- ========== TAB CALIDAD ========== -->
+    <div *ngSwitchCase="'calidad'">
+
+      <ion-card *ngFor="let c of calidad" class="glass-card">
+
+        <ion-card-header>
+          <ion-card-title>Control de Calidad</ion-card-title>
+          <ion-card-subtitle>{{ c.c_calidad_fecha | date:'short' }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <ion-item lines="none" class="card-row">
+            <ion-label>
+              <strong>Responsable:</strong> {{ c.usuario_nombre }}<br>
+              <strong>Color:</strong> {{ c.color_descripcion }}
+            </ion-label>
+          </ion-item>
+
+          <ion-item-divider color="secondary">Análisis de Materia Prima</ion-item-divider>
+
+          <ion-item lines="none" class="card-row">
+            <ion-label>
+              <strong>Talla:</strong> {{ c.c_calidad_talla_real }} (Real) / {{ c.c_calidad_talla_marcada }} (Marcada)<br>
+              <strong>Peso Bruto/Neto:</strong> {{ c.c_calidad_peso_bruto }} / {{ c.c_calidad_peso_neto }} lb<br>
+              <strong>Cuenta x Libra:</strong> {{ c.c_calidad_cuenta_x_libra }}<br>
+              <strong>Total:</strong> {{ c.c_calidad_total }} lb
+            </ion-label>
+          </ion-item>
+
+          <ion-item-divider color="secondary">Características Organolépticas</ion-item-divider>
+
+          <ion-item lines="none" class="card-row">
+            <ion-label>
+              <strong>Uniformidad:</strong> {{ c.c_calidad_uniformidad }}<br>
+              <strong>Olor:</strong> {{ c.c_calidad_olor }}<br>
+              <strong>Sabor:</strong> {{ c.c_calidad_sabor }}<br>
+              <strong>Observaciones:</strong> {{ c.c_calidad_observaciones || '---' }}
+            </ion-label>
+          </ion-item>
+
+          <ion-item-divider color="secondary">Defectos Encontrados</ion-item-divider>
+
+          <ion-item lines="none" class="card-row">
+            <ion-label>
+              <ng-container *ngIf="getDefectos(c).length > 0; else noDef">
+                <ul>
+                  <li *ngFor="let d of getDefectos(c)">{{ d }}</li>
+                </ul>
+              </ng-container>
+              <ng-template #noDef>
+                <i>No se registraron defectos.</i>
+              </ng-template>
+            </ion-label>
+          </ion-item>
+
+        </ion-card-content>
+      </ion-card>
+
+      <ion-item *ngIf="calidad.length === 0">
+        <ion-label>No hay registros de Control de Calidad.</ion-label>
+      </ion-item>
+
+    </div>
+
+    <!-- ========== TAB DESCABEZADO ========== -->
+    <div *ngSwitchCase="'descabezado'">
+      <ion-card class="glass-card" *ngFor="let d of descabezado">
+        <ion-card-header>
+          <ion-card-title>Descabezado</ion-card-title>
+          <ion-card-subtitle>{{ d.descabezado_fecha | date:'short' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Libras:</strong> {{ d.descabezado_libras }} lb<br>
+          <strong>Coche:</strong> {{ d.coche_descripcion }}<br>
+          <strong>Obs:</strong> {{ d.descabezado_observaciones }}
+        </ion-card-content>
+      </ion-card>
+      <ion-item *ngIf="descabezado.length === 0">
+        <ion-label>No hay registros.</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- ========== TAB PELADO ========== -->
+    <div *ngSwitchCase="'pelado'">
+      <ion-card class="glass-card" *ngFor="let p of pelado">
+        <ion-card-header>
+          <ion-card-title>Pelado</ion-card-title>
+          <ion-card-subtitle>{{ p.pelado_fecha | date:'short' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Libras:</strong> {{ p.pelado_libras }} lb<br>
+          <strong>Coche:</strong> {{ p.coche_descripcion }}<br>
+          <strong>Obs:</strong> {{ p.pelado_observaciones }}
+        </ion-card-content>
+      </ion-card>
+      <ion-item *ngIf="pelado.length === 0">
+        <ion-label>No hay registros.</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- ========== TAB TÚNEL ========== -->
+    <div *ngSwitchCase="'tunel'">
+      <ion-card class="glass-card" *ngFor="let it of ingreso_tunel">
+        <ion-card-header>
+          <ion-card-title>Ingreso a Túnel</ion-card-title>
+          <ion-card-subtitle>{{ it.ingresotunel_fecha | date:'short' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Coche:</strong> {{ it.coche_descripcion }}<br>
+          <strong>Clase/Talla:</strong> {{ it.clase }} / {{ it.talla }}<br>
+          <strong>Presentación:</strong> {{ it.presentacion }}<br>
+          <strong>Cajas:</strong> {{ it.ingresotunel_cajas }}<br>
+          <strong>Libras:</strong> {{ it.ingresotunel_total }} lb
+        </ion-card-content>
+      </ion-card>
+
+      <ion-item *ngIf="ingreso_tunel.length === 0">
+        <ion-label>No hay ingresos a Túnel.</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- ========== TAB MASTERIZADO ========== -->
+    <div *ngSwitchCase="'masterizado'">
+      <ion-card class="glass-card" *ngFor="let m of masterizado">
+        <ion-card-header>
+          <ion-card-title>Masterizado</ion-card-title>
+          <ion-card-subtitle>{{ m.masterizado_fecha | date:'short' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Tipo:</strong> {{ m.master_tipo }}<br>
+          <strong>Masters:</strong> {{ m.master_cantidad }}<br>
+          <strong>Cajas:</strong> {{ m.master_total_cajas }}<br>
+          <strong>Libras:</strong> {{ m.master_total_libras }} lb<br>
+          <strong>Obs:</strong> {{ m.masterizado_observaciones }}
+        </ion-card-content>
+      </ion-card>
+
+      <ion-item *ngIf="masterizado.length === 0">
+        <ion-label>No hay registros.</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- ========== TAB LIQUIDACIONES ========== -->
+    <div *ngSwitchCase="'liquidacion'">
+
+      <ion-card class="glass-card" *ngIf="liqEntero">
+        <ion-card-header>
+          <ion-card-title>Liquidación Entero</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Empacado:</strong> {{ liqEntero.liquidacion_total_libras }} lb<br>
+          <strong>Basura:</strong> {{ liqEntero.liquidacion_basura }} lb<br>
+          <strong>Sobrante:</strong> {{ liqEntero.liquidacion_sobrante }} lb<br>
+          <strong>Rendimiento:</strong> {{ liqEntero.liquidacion_rendimiento }} %
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="glass-card" *ngIf="liqCola">
+        <ion-card-header>
+          <ion-card-title>Liquidación Cola</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <strong>Empacado:</strong> {{ liqCola.liquidacion_total_libras }} lb<br>
+          <strong>Basura:</strong> {{ liqCola.liquidacion_basura }} lb<br>
+          <strong>Sobrante:</strong> {{ liqCola.liquidacion_sobrante }} lb<br>
+          <strong>Rendimiento:</strong> {{ liqCola.liquidacion_rendimiento }} %
+        </ion-card-content>
+      </ion-card>
+
+      <ion-item *ngIf="!liqEntero && !liqCola">
+        <ion-label>No hay liquidaciones registradas.</ion-label>
+      </ion-item>
+
+    </div>
+
+  </div>
+
+</ion-content>

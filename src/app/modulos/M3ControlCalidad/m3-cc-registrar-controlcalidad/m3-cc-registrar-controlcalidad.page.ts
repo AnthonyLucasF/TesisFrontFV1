@@ -1,3 +1,4 @@
+// src/app/m3-cc-registrar-controlcalidad/m3-cc-registrar-controlcalidad.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -33,6 +34,7 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
   listaDefectos: any[] = [];
   listaTallas: any[] = [];
   listaTallasFiltradas: any[] = [];
+  editCodigo: boolean = false;
 
   objControlCalidad: any = {
     c_calidad_id: 0,
@@ -53,7 +55,7 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
     c_calidad_observaciones: 'Todo Perfecto :D',
     defectos_id: 0,
     color_id: 0,
-    c_calidad_codigo: ''
+    c_calidad_codigo: 'Cc-XXXX-20XX',
   };
 
   constructor(
@@ -92,7 +94,6 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
     this.servClases.fun_listarClases().subscribe(res => this.listaClases = res);
     this.servColores.fun_listarColores().subscribe(res => this.listaColores = res);
     this.servDefectos.fun_listarDefectos().subscribe(res => this.listaDefectos = res);
-    //this.servTallas.fun_listarTallas().subscribe(res => this.listaTallas = res);
     this.servTallas.fun_listarTallas().subscribe(res => {
       this.listaTallas = res;
       this.listaTallasFiltradas = res;
@@ -107,7 +108,6 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
       (res: any) => {
         this.objControlCalidad = res;
         this.onTipoChange();
-        //this.onTallaChange();
         l.dismiss();
       },
       (err) => {
@@ -122,9 +122,16 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
     this.listaTallasFiltradas = this.listaTallas.filter(t => t.tipo_id === this.objControlCalidad.tipo_id);
   }
 
+  /*   calcularTotal() {
+      this.objControlCalidad.c_calidad_total = this.objControlCalidad.c_calidad_peso_bruto - this.objControlCalidad.c_calidad_peso_neto;
+    } */
+
   calcularTotal() {
-    this.objControlCalidad.c_calidad_total = this.objControlCalidad.c_calidad_peso_bruto - this.objControlCalidad.c_calidad_peso_neto;
+    const bruto = Number(this.objControlCalidad.c_calidad_peso_bruto) || 0;
+    const neto = Number(this.objControlCalidad.c_calidad_peso_neto) || 0;
+    this.objControlCalidad.c_calidad_total = bruto - neto;
   }
+
 
   async Grabar() {
     if (this.objControlCalidad.lote_id <= 0) {
@@ -151,24 +158,24 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
       this.servG.fun_Mensaje("Hora de Control requerida", 'warning');
       return;
     }
-    if (!this.objControlCalidad.c_calidad_talla_real) {
+    if (this.objControlCalidad.c_calidad_talla_real <= 0) {
       this.servG.fun_Mensaje("Talla Real requerida", 'warning');
       return;
     }
-    if (!this.objControlCalidad.c_calidad_talla_marcada) {
+    if (this.objControlCalidad.c_calidad_talla_marcada <= 0) {
       this.servG.fun_Mensaje("Talla Marcada requerida", 'warning');
       return;
     }
     if (this.objControlCalidad.c_calidad_peso_bruto <= 0) {
-      this.servG.fun_Mensaje("Peso Bruto debe ser mayor a 0", 'warning');
+      this.servG.fun_Mensaje("Peso Bruto debe ser > 0", 'warning');
       return;
     }
     if (this.objControlCalidad.c_calidad_peso_neto <= 0) {
-      this.servG.fun_Mensaje("Peso Neto debe ser mayor a 0", 'warning');
+      this.servG.fun_Mensaje("Peso Neto debe ser > 0", 'warning');
       return;
     }
     if (this.objControlCalidad.c_calidad_cuenta_x_libra <= 0) {
-      this.servG.fun_Mensaje("Cuenta por Libra debe ser mayor a 0", 'warning');
+      this.servG.fun_Mensaje("Cuenta por Libra debe ser > 0", 'warning');
       return;
     }
     if (!this.objControlCalidad.c_calidad_uniformidad) {
@@ -183,10 +190,10 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
       this.servG.fun_Mensaje("Sabor requerido", 'warning');
       return;
     }
-    if (this.objControlCalidad.defectos_id <= 0) {
-      this.servG.fun_Mensaje("Debe asociar un Defecto", 'warning');
-      return;
-    }
+    /*     if (this.objControlCalidad.defectos_id <= 0) {
+          this.servG.fun_Mensaje("Debe asociar un Defecto", 'warning');
+          return;
+        } */
 
     this.calcularTotal();
 
@@ -207,4 +214,12 @@ export class M3CcRegistrarControlcalidadPage implements OnInit {
     );
   }
 
+  enableEditCodigo() {
+    this.editCodigo = true;
+  }
+
+  getLoteCodigo(loteId: number): string {
+    const lote = this.listaLotes.find(l => l.lote_id === loteId);
+    return lote ? lote.lote_codigo : 'N/A';
+  }
 }

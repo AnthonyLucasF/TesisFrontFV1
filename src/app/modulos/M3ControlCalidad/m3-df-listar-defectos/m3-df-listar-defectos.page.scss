@@ -1,3 +1,4 @@
+/* src/app/m3-df-listar-defectos/m3-df-listar-defectos.page.scss */
 @import "src/theme/variables.scss";
 
 .fondo {
@@ -23,7 +24,7 @@
 }
 
 ion-button[fill="clear"] {
-  --color: var(--text-color);
+  --color: var(--text-primary);
   font-weight: 600;
   transition: color 0.3s ease;
 }
@@ -62,7 +63,7 @@ ion-item:hover {
 
 ion-label {
   font-weight: 600;
-  color: var(--text-color);
+  color: var(--text-primary);
   white-space: pre-wrap;
 }
 

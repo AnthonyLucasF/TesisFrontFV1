@@ -1,13 +1,51 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M4info</ion-title>
+<!-- src/app/m4info/m4info.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Guía de Clasificación y Procesamiento</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M4info</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>Instrucciones para el Módulo 4</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            Bienvenido al Módulo de Clasificación y Procesamiento de PROMAROSA. Este módulo gestiona el empaque y liquidaciones del camarón.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Ingreso Túnel:</strong> Registra coches para túnel (lote, orden, talla, rendimiento). Drill-down: lotes → entero/cola → coches → detalle.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Órdenes:</strong> Gerencia crea órdenes (talla, total libras). Actualizadas en tiempo real al empaquetar (pendientes--, cumplida si 0).
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Liquidaciones:</strong> Genera desde ingreso (auto-calc rendimiento/basura). Separadas entero/cola. Edits posibles.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Valor Agregado:</strong> Procesa sobrantes (descabezado/pelado) → sublote cola/pelado.
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label class="text-instructivo">
+            <strong>Consejo:</strong> Verifica rendimiento al registrar (alerta si bajo). WS sincroniza cambios.
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

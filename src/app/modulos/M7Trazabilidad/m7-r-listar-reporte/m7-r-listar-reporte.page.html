@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reporte y Estadística</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <ion-card *ngFor="let r of reportes" class="glass-card" button (click)="abrir(r.id)">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon [name]="r.icon"></ion-icon>
+        &nbsp; {{ r.titulo }}
+      </ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+</ion-content>

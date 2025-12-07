@@ -1,17 +1,17 @@
+<!-- src/app/m3-cc-listar-detalle-controlcalidad/m3-cc-listar-detalle-controlcalidad.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/m3-cc-listar-controlcalidad"></ion-back-button>
     </ion-buttons>
-    <!-- <ion-title>Detalle de Análisis ID: {{ objControlCalidad.c_calidad_id }}</ion-title> -->
-    <ion-title>Código: {{ objControlCalidad.c_calidad_codigo || 'Sin código' }}</ion-title>
+    <ion-title>Detalle de Lote: {{ objControlCalidad.lote_codigo || 'Desconocido' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="fondo">
   <ion-grid class="detalle-grid">
     <ion-row>
-      <ion-col size="12">Lote: {{ objControlCalidad.lote_codigo || 'Ninguno' }}</ion-col>
+      <ion-col size="12">Defecto: {{ objControlCalidad.defectos_codigo || 'Ninguno' }}</ion-col>
     </ion-row>
     <ion-row>
       <ion-col size="12">Proveedor: {{ objControlCalidad.proveedor_nombre || 'Ninguno' }}</ion-col>

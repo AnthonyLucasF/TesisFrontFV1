@@ -1,397 +1,208 @@
-<!-- <ion-header>
-  <ion-toolbar color="primary">
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
-    </ion-buttons>
-    <ion-title>{{ id === 0 ? 'Nuevo Ingreso de Túnel' : 'Editar Ingreso de Túnel' }}</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
-
-<ion-content class="fondo">
-  <ion-tabs>
-    <ion-tab-bar slot="bottom">
-      <ion-tab-button tab="general">
-        <ion-icon name="information-circle-outline"></ion-icon>
-        General
-      </ion-tab-button>
-      <ion-tab-button tab="empaque">
-        <ion-icon name="cube-outline"></ion-icon>
-        Empaque
-      </ion-tab-button>
-      <ion-tab-button tab="coche">
-        <ion-icon name="car-sport-outline"></ion-icon>
-        Coche
-      </ion-tab-button>
-      <ion-tab-button tab="sobrante">
-        <ion-icon name="trash-outline"></ion-icon>
-        Sobrante/Basura
-      </ion-tab-button>
-    </ion-tab-bar>
-
-    <ion-tab tab="general">
-      <ion-list>
-        <ion-item>
-          <ion-label>Lote</ion-label>
-          <ion-select [(ngModel)]="objIngreso.lote_id">
-            <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Orden</ion-label>
-          <ion-select [(ngModel)]="objIngreso.orden_id">
-            <ion-select-option *ngFor="let orden of listaOrdenes" [value]="orden.orden_id">{{ orden.orden_microlote
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Usuario</ion-label>
-          <ion-select [(ngModel)]="objIngreso.usuario_id">
-            <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Grupo</ion-label>
-          <ion-select [(ngModel)]="objIngreso.grupo_id">
-            <ion-select-option *ngFor="let grupo of listaGrupos" [value]="grupo.grupo_id">{{ grupo.grupo_nombre
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Máquina</ion-label>
-          <ion-select [(ngModel)]="objIngreso.maquina_id">
-            <ion-select-option *ngFor="let maquina of listaMaquinas" [value]="maquina.maquina_id">{{
-              maquina.maquina_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Proveedor</ion-label>
-          <ion-select [(ngModel)]="objIngreso.proveedor_id">
-            <ion-select-option *ngFor="let proveedor of listaProveedores" [value]="proveedor.proveedor_id">{{
-              proveedor.proveedor_nombre }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-      </ion-list>
-    </ion-tab>
-
-    <ion-tab tab="empaque">
-      <ion-list>
-        <ion-item>
-          <ion-label>Tipo Camarón</ion-label>
-          <ion-select [(ngModel)]="objIngreso.tipo_id">
-            <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Clase</ion-label>
-          <ion-select [(ngModel)]="objIngreso.clase_id">
-            <ion-select-option *ngFor="let clase of listaClases" [value]="clase.clase_id">{{ clase.clase_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Color</ion-label>
-          <ion-select [(ngModel)]="objIngreso.color_id">
-            <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">{{ color.color_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Corte</ion-label>
-          <ion-select [(ngModel)]="objIngreso.corte_id">
-            <ion-select-option *ngFor="let corte of listaCortes" [value]="corte.corte_id">{{ corte.corte_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Talla</ion-label>
-          <ion-select [(ngModel)]="objIngreso.talla_id">
-            <ion-select-option *ngFor="let talla of listaTallas" [value]="talla.talla_id">{{ talla.talla_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Peso</ion-label>
-          <ion-select [(ngModel)]="objIngreso.peso_id">
-            <ion-select-option *ngFor="let peso of listaPesos" [value]="peso.peso_id">{{ peso.peso_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Glaseo</ion-label>
-          <ion-select [(ngModel)]="objIngreso.glaseo_id">
-            <ion-select-option *ngFor="let glaseo of listaGlaseos" [value]="glaseo.glaseo_id">{{ glaseo.glaseo_cantidad
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Presentación</ion-label>
-          <ion-select [(ngModel)]="objIngreso.presentacion_id">
-            <ion-select-option *ngFor="let presentacion of listaPresentaciones"
-              [value]="presentacion.presentacion_id">{{ presentacion.presentacion_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Peso Neto</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.clasificacion_peso_neto"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating"># Cajas</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.clasificacion_n_cajas"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Libras Netas</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.clasificacion_libras_netas"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Subtotales</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.clasificacion_subtotales"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Total</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.clasificacion_total"></ion-input>
-        </ion-item>
-      </ion-list>
-    </ion-tab>
-
-    <ion-tab tab="coche">
-      <ion-list>
-        <ion-item>
-          <ion-label>Coche</ion-label>
-          <ion-select [(ngModel)]="objIngreso.coche_id">
-            <ion-select-option *ngFor="let coche of listaCoches" [value]="coche.coche_id">{{ coche.coche_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Fecha Coche</ion-label>
-          <ion-datetime [(ngModel)]="objIngreso.clasificacion_coche_fecha"></ion-datetime>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Hora Coche</ion-label>
-          <ion-datetime presentation="time" [(ngModel)]="objIngreso.clasificacion_coche_hora"></ion-datetime>
-        </ion-item>
-      </ion-list>
-    </ion-tab>
-
-    <ion-tab tab="sobrante">
-      <ion-list>
-        <ion-item>
-          <ion-label position="floating">Sobrante (lb)</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.sobrantes_lb"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Basura (lb)</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.basura_lb"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label>Rendimiento (%): {{ objIngreso.clasificacion_rendimiento }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Observaciones</ion-label>
-          <ion-input [(ngModel)]="objIngreso.clasificacion_observaciones"></ion-input>
-        </ion-item>
-      </ion-list>
-    </ion-tab>
-  </ion-tabs>
-
-</ion-content>
- -->
-
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-registrar-ingreso-tunel/m4-clf-registrar-ingreso-tunel.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+      <ion-back-button defaultHref="/m4-clf-listadogeneral-ingreso-tunel"></ion-back-button>
     </ion-buttons>
     <ion-title>{{ id === 0 ? 'Nuevo Ingreso de Túnel' : 'Editar Ingreso de Túnel' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
+<ion-button expand="block" (click)="Grabar()" class="sticky-button">Grabar</ion-button>
 
-<ion-content class="fondo">
+<!-- Card pendientes -->
+<ion-card class="pendientes-card" *ngIf="objIngreso.orden_id > 0">
+  <ion-card-header>
+    <ion-card-title>Libras Pendientes</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    {{ librasPendientes | number:'1.2-2'}} lb por empacar en esta orden :D
+  </ion-card-content>
+</ion-card>
+
+<ion-content class="fondo" fullscreen="true" scrollY="true">
   <ion-tabs>
     <ion-tab-bar slot="bottom">
-      <ion-tab-button tab="general">
-        <ion-icon name="information-circle-outline"></ion-icon>
-        General
-      </ion-tab-button>
-      <ion-tab-button tab="empaque">
-        <ion-icon name="cube-outline"></ion-icon>
-        Empaque
-      </ion-tab-button>
-      <ion-tab-button tab="coche">
-        <ion-icon name="car-sport-outline"></ion-icon>
-        Coche
-      </ion-tab-button>
-      <ion-tab-button tab="sobrante">
-        <ion-icon name="trash-outline"></ion-icon>
-        Sobrante/Basura
-      </ion-tab-button>
+      <ion-tab-button tab="general"><ion-icon name="information-circle-outline"></ion-icon> General</ion-tab-button>
+      <ion-tab-button tab="empaque"><ion-icon name="cube-outline"></ion-icon> Empaque</ion-tab-button>
+      <ion-tab-button tab="coche"><ion-icon name="car-sport-outline"></ion-icon> Coche</ion-tab-button>
+      <ion-tab-button tab="sobrante"><ion-icon name="trash-outline"></ion-icon> Sobrante/Basura</ion-tab-button>
     </ion-tab-bar>
 
     <ion-tab tab="general">
-      <ion-list>
-        <ion-item>
-          <ion-label>Lote</ion-label>
-          <ion-select [(ngModel)]="objIngreso.lote_id" (ionChange)="onLoteChange()">
-            <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Proveedor: {{ getProveedorDescripcion(objIngreso.proveedor_id) }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Clase: {{ getClaseDescripcion(objIngreso.clase_id) }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Color: {{ getColorDescripcion(objIngreso.color_id) }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Orden</ion-label>
-          <ion-select [(ngModel)]="objIngreso.orden_id">
-            <ion-select-option *ngFor="let orden of listaOrdenesFiltradas" [value]="orden.orden_id">{{
-              orden.orden_microlote }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Usuario</ion-label>
-          <ion-select [(ngModel)]="objIngreso.usuario_id">
-            <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Grupo</ion-label>
-          <ion-select [(ngModel)]="objIngreso.grupo_id">
-            <ion-select-option *ngFor="let grupo of listaGrupos" [value]="grupo.grupo_id">{{ grupo.grupo_nombre
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Máquina</ion-label>
-          <ion-select [(ngModel)]="objIngreso.maquina_id">
-            <ion-select-option *ngFor="let maquina of listaMaquinas" [value]="maquina.maquina_id">{{
-              maquina.maquina_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-      </ion-list>
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Lote</ion-label>
+            <ion-select [(ngModel)]="objIngreso.lote_id" (ionChange)="onLoteChange()">
+              <ion-select-option *ngFor="let lote of listaLotes" [value]="lote.lote_id">{{ lote.lote_codigo
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Proveedor: {{ getProveedorDescripcion(objIngreso.proveedor_id) }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Clase</ion-label>
+            <ion-select [(ngModel)]="objIngreso.clase_id">
+              <ion-select-option *ngFor="let clase of listaClases" [value]="clase.clase_id">{{ clase.clase_descripcion
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Color</ion-label>
+            <ion-select [(ngModel)]="objIngreso.color_id">
+              <ion-select-option *ngFor="let color of listaColores" [value]="color.color_id">{{ color.color_descripcion
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Usuario</ion-label>
+            <ion-select [(ngModel)]="objIngreso.usuario_id">
+              <ion-select-option *ngFor="let u of listaUsuarios" [value]="u.usuario_id">{{ u.usuario_nombre
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Grupo</ion-label>
+            <ion-select [(ngModel)]="objIngreso.grupo_id">
+              <ion-select-option *ngFor="let grupo of listaGrupos" [value]="grupo.grupo_id">{{ grupo.grupo_nombre
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Máquina</ion-label>
+            <ion-select [(ngModel)]="objIngreso.maquina_id">
+              <ion-select-option *ngFor="let maquina of listaMaquinas" [value]="maquina.maquina_id">{{
+                maquina.maquina_descripcion }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-list>
+      </ion-content>
     </ion-tab>
 
     <ion-tab tab="empaque">
-      <ion-list>
-        <ion-item>
-          <ion-label>Tipo Camarón</ion-label>
-          <ion-select [(ngModel)]="objIngreso.tipo_id" (ionChange)="onTipoChange()">
-            <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Corte</ion-label>
-          <ion-select [(ngModel)]="objIngreso.corte_id">
-            <ion-select-option *ngFor="let corte of listaCortesFiltrados" [value]="corte.corte_id">{{
-              corte.corte_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Talla</ion-label>
-          <ion-select [(ngModel)]="objIngreso.talla_id" (ionChange)="onTallaChange()">
-            <ion-select-option *ngFor="let talla of listaTallasFiltradas" [value]="talla.talla_id">{{
-              talla.talla_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Peso</ion-label>
-          <ion-select [(ngModel)]="objIngreso.peso_id" (ionChange)="onPesoChange()">
-            <ion-select-option *ngFor="let peso of listaPesos" [value]="peso.peso_id">{{ peso.peso_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Peso Neto</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_peso_neto" [disabled]="pesoDisabled"
-            (ionChange)="calcularSubtotalTotal()"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label># Cajas</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_n_cajas"
-            (ionChange)="calcularSubtotalTotal()"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label>Libras Netas</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_libras_netas"
-            (ionChange)="calcularSubtotalTotal()"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label>Glaseo</ion-label>
-          <ion-select [(ngModel)]="objIngreso.glaseo_id">
-            <ion-select-option *ngFor="let glaseo of listaGlaseos" [value]="glaseo.glaseo_id">{{ glaseo.glaseo_cantidad
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Presentación</ion-label>
-          <ion-select [(ngModel)]="objIngreso.presentacion_id">
-            <ion-select-option *ngFor="let presentacion of listaPresentaciones"
-              [value]="presentacion.presentacion_id">{{ presentacion.presentacion_descripcion }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label>Subtotales: {{ objIngreso.ingresotunel_subtotales }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Total: {{ objIngreso.ingresotunel_total }}</ion-label>
-        </ion-item>
-      </ion-list>
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Tipo Camarón</ion-label>
+            <ion-select [(ngModel)]="objIngreso.tipo_id" (ionChange)="onTipoChange()">
+              <ion-select-option *ngFor="let tipo of listaTipos" [value]="tipo.tipo_id">{{ tipo.tipo_descripcion
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Corte</ion-label>
+            <ion-select [(ngModel)]="objIngreso.corte_id">
+              <ion-select-option *ngFor="let corte of listaCortesFiltrados" [value]="corte.corte_id">{{
+                corte.corte_descripcion }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Talla</ion-label>
+            <ion-select [(ngModel)]="objIngreso.talla_id" (ionChange)="onTallaChange()">
+              <ion-select-option *ngFor="let talla of listaTallasFiltradas" [value]="talla.talla_id">{{
+                talla.talla_descripcion }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Orden</ion-label>
+            <ion-select [(ngModel)]="objIngreso.orden_id" (ionChange)="onOrdenChange()">
+              <ion-select-option value="0">Sin Orden</ion-select-option>
+              <ion-select-option *ngFor="let orden of listaOrdenesFiltradas" [value]="orden.orden_id">{{
+                orden.orden_microlote }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Peso</ion-label>
+            <ion-select [(ngModel)]="objIngreso.peso_id" (ionChange)="onPesoChange()">
+              <ion-select-option *ngFor="let peso of listaPesos" [value]="peso.peso_id">{{ peso.peso_descripcion
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Peso Neto</ion-label>
+            <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_peso_neto" [disabled]="pesoDisabled"
+              (ionChange)="calcularSubtotalTotal()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label># Cajas</ion-label>
+            <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_n_cajas"
+              (ionChange)="calcularSubtotalTotal()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label>Libras Netas</ion-label>
+            <ion-input type="number"  [(ngModel)]="objIngreso.ingresotunel_libras_netas"
+              (ionChange)="calcularSubtotalTotal()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label>Glaseo</ion-label>
+            <ion-select [(ngModel)]="objIngreso.glaseo_id">
+              <ion-select-option *ngFor="let glaseo of listaGlaseos" [value]="glaseo.glaseo_id">{{
+                glaseo.glaseo_cantidad }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Presentación</ion-label>
+            <ion-select [(ngModel)]="objIngreso.presentacion_id">
+              <ion-select-option *ngFor="let presentacion of listaPresentaciones"
+                [value]="presentacion.presentacion_id">{{ presentacion.presentacion_descripcion }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label>Subtotales: {{ objIngreso.ingresotunel_subtotales | number:'1.4-4' }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Total: {{ objIngreso.ingresotunel_total | number:'1.4-4'}} lbs</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
     </ion-tab>
 
     <ion-tab tab="coche">
-      <ion-list>
-        <ion-item>
-          <ion-label>Coche</ion-label>
-          <ion-select [(ngModel)]="objIngreso.coche_id">
-            <ion-select-option *ngFor="let coche of listaCoches" [value]="coche.coche_id">{{ coche.coche_descripcion
-              }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Fecha Coche</ion-label>
-          <ion-datetime [(ngModel)]="objIngreso.ingresotunel_fecha"></ion-datetime>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Hora Coche</ion-label>
-          <ion-datetime presentation="time" [(ngModel)]="objIngreso.ingresotunel_fecha"></ion-datetime>
-        </ion-item>
-      </ion-list>
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Coche</ion-label>
+            <ion-select [(ngModel)]="objIngreso.coche_id">
+              <ion-select-option *ngFor="let coche of listaCoches" [value]="coche.coche_id">{{ coche.coche_descripcion
+                }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Fecha Coche</ion-label>
+            <ion-datetime [(ngModel)]="objIngreso.ingresotunel_fecha"></ion-datetime>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Hora Coche</ion-label>
+            <ion-datetime presentation="time" [(ngModel)]="objIngreso.ingresotunel_hora"></ion-datetime>
+          </ion-item>
+        </ion-list>
+      </ion-content>
     </ion-tab>
 
     <ion-tab tab="sobrante">
-      <ion-list>
-        <ion-item>
-          <ion-label>Sobrante (lb)</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_sobrante"
-            (ionChange)="calcularSubtotalTotal()"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label>Basura (lb)</ion-label>
-          <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_basura"
-            (ionChange)="calcularRendimiento()"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label>Rendimiento (%): {{ objIngreso.ingresotunel_rendimiento }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Observaciones</ion-label>
-          <ion-textarea [(ngModel)]="objIngreso.ingresotunel_observaciones"></ion-textarea>
-        </ion-item>
-      </ion-list>
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Sobrante (lb)</ion-label>
+            <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_sobrante"
+              (ionChange)="calcularSubtotalTotal()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label>Basura (lb)</ion-label>
+            <ion-input type="number" [(ngModel)]="objIngreso.ingresotunel_basura"
+              (ionChange)="calcularRendimiento()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label>Rendimiento(%): {{ objIngreso.ingresotunel_rendimiento | number:'1.2-2' }}%</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Observaciones</ion-label>
+            <ion-textarea [(ngModel)]="objIngreso.ingresotunel_observaciones"></ion-textarea>
+          </ion-item>
+        </ion-list>
+      </ion-content>
     </ion-tab>
   </ion-tabs>
-
 </ion-content>

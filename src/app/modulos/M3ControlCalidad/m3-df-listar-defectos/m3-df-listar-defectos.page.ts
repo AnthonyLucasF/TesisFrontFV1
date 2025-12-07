@@ -1,3 +1,4 @@
+// src/app/m3-df-listar-defectos/m3-df-listar-defectos.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -18,10 +19,10 @@ export class M3DfListarDefectosPage implements OnInit {
 
   listaDefectos: any[] = [];
   fechaActual: string = new Date().toISOString().slice(0, 10);
-  fechaUsada: string = '';
   listaFiltrada: any[] = [];
+  fechaUsada: string = '';
   query: string = '';
-  showAll: boolean = false; // Default: último
+  showAll: boolean = false;
 
   constructor(
     public servG: GeneralService,
@@ -31,7 +32,6 @@ export class M3DfListarDefectosPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    // Listeners WS para refresh
     this.socketService.listen('defecto_nuevo').subscribe(() => this.cargarDefectos());
     this.socketService.listen('defecto_actualizado').subscribe(() => this.cargarDefectos());
     this.socketService.listen('defecto_eliminado').subscribe(() => this.cargarDefectos());
@@ -41,37 +41,13 @@ export class M3DfListarDefectosPage implements OnInit {
     this.cargarDefectos();
   }
 
-  cambiarDia(dias: number) {
-    const fecha = new Date();
-    fecha.setDate(fecha.getDate() + dias);
-    this.fechaActual = fecha.toISOString().slice(0, 10);
-    this.cargarDefectos();
-  }
-
-  /* async cargarDefectos() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servDefectos.fun_listarDefectos().subscribe(
-      (res: any) => {
-        this.listaDefectos = res;
-        console.log('Defectos cargados:', this.listaDefectos); // Debug
-        l.dismiss();
-      },
-      (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar defectos', 'danger');
-      }
-    );
-  } */
-
   async cargarDefectos() {
     const l = await this.loading.create({ message: 'Cargando...' });
     l.present();
     this.servDefectos.fun_listarDefectos().subscribe(
       (res: any) => {
-        this.listaDefectos = res.data || res;
-        this.fechaUsada = res.fecha || this.fechaActual;
-        console.log('Defectos cargados para fecha:', this.fechaUsada);
+        this.listaDefectos = res;
+        this.filtrar({ target: { value: this.query } });
         l.dismiss();
       },
       (err) => {
@@ -90,7 +66,7 @@ export class M3DfListarDefectosPage implements OnInit {
     this.query = event.target.value.toLowerCase();
     let lista = this.listaDefectos;
     if (!this.showAll && lista.length > 0) {
-      lista = [lista[lista.length - 1]]; // Último (más reciente)
+      lista = [lista[lista.length - 1]];
     }
     this.listaFiltrada = lista.filter(d =>
       d.defectos_codigo.toLowerCase().includes(this.query)
@@ -104,5 +80,4 @@ export class M3DfListarDefectosPage implements OnInit {
   irANuevo() {
     this.servG.irA('/m3-df-registrar-defecto/0');
   }
-
 }

@@ -1,3 +1,4 @@
+// src/app/m2info/m2info.page.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

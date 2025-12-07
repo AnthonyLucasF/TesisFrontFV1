@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lotes - Trazabilidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <ion-searchbar
+    placeholder="Buscar por código de lote..."
+    (ionInput)="filtrar($event)"
+    class="search-bar">
+  </ion-searchbar>
+
+  <ion-list>
+    <ion-item
+      *ngFor="let lote of listaFiltrada"
+      (click)="verHistorial(lote.lote_id)">
+      <ion-label>
+        <strong>Lote:</strong> {{ lote.lote_codigo }}<br>
+        <strong>Proveedor:</strong> {{ lote.proveedor_nombre || 'N/D' }}<br>
+        <strong>Libras Remitidas:</strong> {{ lote.lote_libras_remitidas | number:'1.2-2' }} lb<br>
+        <strong>Peso Promedio:</strong> {{ lote.lote_peso_promedio | number:'1.2-2' }} lb/bin
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="listaFiltrada.length === 0">
+    <ion-label>No hay lotes para mostrar</ion-label>
+  </ion-item>
+
+</ion-content>

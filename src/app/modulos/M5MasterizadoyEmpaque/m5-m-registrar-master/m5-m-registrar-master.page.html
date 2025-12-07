@@ -1,13 +1,117 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M5-M-registrar-master</ion-title>
+<!-- src/app/modulos/M5MasterizadoyEmpaque/m5-m-registrar-master/m5-m-registrar-master.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m5-m-listar-master"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id === 0 ? 'Nuevo Master' : 'Editar Master' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M5-M-registrar-master</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-list>
+    <!-- LOTE -->
+    <ion-item>
+      <ion-label>Lote</ion-label>
+      <ion-select [(ngModel)]="objMaster.lote_id" (ionChange)="cargarCoches()">
+        <ion-select-option
+          *ngFor="let lote of listaLotes"
+          [value]="lote.lote_id">
+          {{ lote.lote_codigo }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- RESPONSABLE -->
+    <ion-item>
+      <ion-label>Responsable</ion-label>
+      <ion-select [(ngModel)]="objMaster.usuario_id">
+        <ion-select-option
+          *ngFor="let u of listaUsuarios"
+          [value]="u.usuario_id">
+          {{ u.usuario_nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- COCHE (según ingresos del túnel del lote) -->
+    <ion-item>
+      <ion-label>Coche</ion-label>
+      <ion-select [(ngModel)]="objMaster.coche_id" (ionChange)="actualizarPesaje()">
+        <ion-select-option
+          *ngFor="let coche of listaCoches"
+          [value]="coche.coche_id">
+          {{ coche.coche_descripcion }} 
+          ({{ coche.presentacion_descripcion }} - {{ coche.ingresotunel_peso_neto }} lb/caja)
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- INFO TIPO CAJA -->
+    <ion-item *ngIf="objMaster.coche_id">
+      <ion-label>
+        Tipo de Caja: <strong>{{ tipoCaja || 'N/D' }}</strong><br>
+        Peso por Caja: <strong>{{ pesoPorCaja | number:'1.2-2' }} lb</strong>
+      </ion-label>
+    </ion-item>
+
+    <!-- TIPO MASTER -->
+    <ion-item>
+      <ion-label>Tipo de Master</ion-label>
+      <ion-select [(ngModel)]="objMaster.master_type" (ionChange)="calcularTotales()">
+        <ion-select-option value="6">6 cajas por master</ion-select-option>
+        <ion-select-option value="10">10 cajas por master</ion-select-option>
+        <ion-select-option value="12">12 cajas por master</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- CANTIDAD MASTERS -->
+    <ion-item>
+      <ion-label position="stacked">Total Masters</ion-label>
+      <ion-input
+        type="number"
+        [(ngModel)]="objMaster.masterizado_total_master"
+        (ionChange)="calcularTotales()">
+      </ion-input>
+    </ion-item>
+
+    <!-- TOTALES CALCULADOS -->
+    <ion-item>
+      <ion-label>
+        Total Cajas: <strong>{{ objMaster.masterizado_total_cajas || 0 }}</strong><br>
+        Total Libras: <strong>{{ objMaster.masterizado_total_libras || 0 | number:'1.2-2' }} lb</strong>
+      </ion-label>
+    </ion-item>
+
+    <!-- FECHA -->
+    <ion-item>
+      <ion-label position="stacked">Fecha</ion-label>
+      <ion-datetime
+        presentation="date"
+        [(ngModel)]="objMaster.masterizado_fecha">
+      </ion-datetime>
+    </ion-item>
+
+    <!-- OBSERVACIONES -->
+    <ion-item>
+      <ion-label position="stacked">Observaciones</ion-label>
+      <ion-textarea
+        autoGrow="true"
+        [(ngModel)]="objMaster.masterizado_observaciones">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- ESTADO -->
+    <ion-item>
+      <ion-label>Estado</ion-label>
+      <ion-select [(ngModel)]="objMaster.masterizado_estado">
+        <ion-select-option value="pendiente">Pendiente</ion-select-option>
+        <ion-select-option value="despachado">Despachado</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="Grabar()">
+    Grabar
+  </ion-button>
 </ion-content>

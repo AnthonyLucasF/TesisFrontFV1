@@ -1,3 +1,4 @@
+// src/app/m3-cc-listar-controlcalidad/m3-cc-listar-controlcalidad.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -21,7 +22,7 @@ export class M3CcListarControlcalidadPage implements OnInit {
   listaFiltrada: any[] = [];
   fechaUsada: string = '';
   query: string = '';
-  showAll: boolean = false; // Default: último
+  showAll: boolean = false;
 
   constructor(
     public servG: GeneralService,
@@ -31,7 +32,6 @@ export class M3CcListarControlcalidadPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    // Listeners WS para refresh
     this.socketService.listen('control_calidad_nuevo').subscribe(() => this.cargarControles());
     this.socketService.listen('control_calidad_actualizado').subscribe(() => this.cargarControles());
     this.socketService.listen('control_calidad_eliminado').subscribe(() => this.cargarControles());
@@ -41,47 +41,13 @@ export class M3CcListarControlcalidadPage implements OnInit {
     this.cargarControles();
   }
 
-    cambiarDia(dias: number) {
-    const fecha = new Date();
-    fecha.setDate(fecha.getDate() + dias);
-    this.fechaActual = fecha.toISOString().slice(0, 10);
-    this.cargarControles();
-  }
-
-  /*   async cargarControles() {
-      const l = await this.loading.create({ message: 'Cargando...' });
-      l.present();
-      try {
-        this.servControlCalidad.fun_listarControlCalidad().subscribe(
-          (res: any) => {
-            this.listaControles = res;
-            console.log('Controles cargados con JOINs:', this.listaControles); // Debug
-            if (this.listaControles.length === 0) {
-              this.servG.fun_Mensaje('No hay análisis de calidad registrados', 'warning');
-            }
-            l.dismiss();
-          },
-          (err) => {
-            l.dismiss();
-            this.servG.fun_Mensaje('Error al cargar controles', 'danger');
-            console.error('Error API:', err); // Debug
-          }
-        );
-      } catch (error) {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar controles', 'danger');
-        console.error('Error catch:', error); // Debug
-      }
-    } */
-
   async cargarControles() {
     const l = await this.loading.create({ message: 'Cargando...' });
     l.present();
     this.servControlCalidad.fun_listarControlCalidad().subscribe(
       (res: any) => {
-        this.listaControles = res.data || res;
-        this.fechaUsada = res.fecha || this.fechaActual;
-        console.log('Controles cargados para fecha:', this.fechaUsada);
+        this.listaControles = res;
+        this.filtrar({ target: { value: this.query } });
         l.dismiss();
       },
       (err) => {
@@ -100,9 +66,9 @@ export class M3CcListarControlcalidadPage implements OnInit {
     this.query = event.target.value.toLowerCase();
     let lista = this.listaControles;
     if (!this.showAll && lista.length > 0) {
-      lista = [lista[lista.length - 1]]; // Último (más reciente, asumiendo ordered ASC)
+      lista = [lista[lista.length - 1]];
     }
-    this.listaFiltrada = lista.filter(c => 
+    this.listaFiltrada = lista.filter(c =>
       c.c_calidad_codigo.toLowerCase().includes(this.query)
     );
   }

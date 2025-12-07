@@ -101,4 +101,61 @@
       "estado": true,
       "tipo": "Administrador"
     }
+
+
+
+
+
+
+
+    ,[
+  {
+    "cedula": "9999900001",
+    "nombres": "Proveedor Simple",
+    "usuario": "Proveedor01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "Proveedor"
+  },
+  {
+    "cedula": "9999900002",
+    "nombres": "Recepción Simple",
+    "usuario": "Recepcion01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "RecepcionMateriaPrima"
+  },
+  {
+    "cedula": "9999900003",
+    "nombres": "Calidad Simple",
+    "usuario": "Calidad01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "ControlCalidad"
+  },
+  {
+    "cedula": "9999900004",
+    "nombres": "Liquidador Simple",
+    "usuario": "Liquidador01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "ClasificacionyProcesamiento"
+  },
+  {
+    "cedula": "9999900005",
+    "nombres": "Masterizado Simple",
+    "usuario": "Master01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "Masterizado"
+  },
+  {
+    "cedula": "9999900006",
+    "nombres": "Gerencia Simple",
+    "usuario": "Gerencia01",
+    "clave": "00000",
+    "estado": true,
+    "tipo": "Gerencia"
+  }
+]
   ]

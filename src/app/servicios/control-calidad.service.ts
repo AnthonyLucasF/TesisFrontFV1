@@ -22,6 +22,11 @@ export class ControlCalidadService {
     return this.http.get<any>(miUrl);
   }
 
+  fun_ControlCalidadPorLote(loteId: number) {
+    let url = this.servG.URLAPI + "controlcalidad?lote_id=" + loteId; // Asumir endpoint
+    return this.http.get<any>(url);
+  }
+
   GrabarControlCalidad(objControlCalidad: any) {
     let url = "";
     if (objControlCalidad.c_calidad_id  > 0) {

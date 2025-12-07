@@ -1,3 +1,4 @@
+// src/app/m2-ch-registrar-chofer/m2-ch-registrar-chofer.page.ts (agregar WS emit en grabar)
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -7,6 +8,7 @@ import { GeneralService } from 'src/app/servicios/general.service';
 import { ChoferesService } from 'src/app/servicios/choferes.service';
 import { VehiculosService } from 'src/app/servicios/vehiculos.service';
 import { LoadingController } from '@ionic/angular';
+import { SocketService } from 'src/app/servicios/socket.service';
 
 @Component({
   selector: 'app-m2-ch-registrar-chofer',
@@ -34,7 +36,8 @@ export class M2ChRegistrarChoferPage implements OnInit {
     private servChoferes: ChoferesService,
     private servVehiculos: VehiculosService,
     private route: ActivatedRoute,
-    private loading: LoadingController
+    private loading: LoadingController,
+    private socketService: SocketService
   ) {
     this.id = this.route.snapshot.params['id'] ? +this.route.snapshot.params['id'] : 0;
   }
@@ -106,10 +109,6 @@ export class M2ChRegistrarChoferPage implements OnInit {
       this.servG.fun_Mensaje('Licencia requerida', 'warning');
       return;
     }
-/*     if (!/^\d{10}$/.test(this.objChofer.chofer_licencia)) {
-      this.servG.fun_Mensaje('Licencia inválida (10 dígitos números)', 'warning');
-      return;
-    } */
     if (!this.objChofer.chofer_telefono.trim()) {
       this.servG.fun_Mensaje('Teléfono requerido', 'warning');
       return;
@@ -123,17 +122,34 @@ export class M2ChRegistrarChoferPage implements OnInit {
       return;
     }
 
+    // Check if vehículo assigned to another chofer
+    const vehiculoAsignado = this.listaChoferes.some(c => c.vehiculo_id === this.objChofer.vehiculo_id && c.chofer_id !== this.objChofer.chofer_id);
+    if (vehiculoAsignado) {
+      this.servG.fun_Mensaje('Vehículo ya asignado a otro chofer', 'warning');
+      return;
+    }
+
     const l = await this.loading.create({ message: 'Guardando...' });
     l.present();
     this.servChoferes.GrabarChofer(this.objChofer).subscribe(
       (res: any) => {
         l.dismiss();
         this.servG.fun_Mensaje('Guardado con éxito');
+        // Emit WS
+        if (this.id === 0) {
+          this.socketService.emit('chofer_nuevo', { ...this.objChofer, chofer_id: res.id });
+        } else {
+          this.socketService.emit('chofer_actualizado', this.objChofer);
+        }
         this.servG.irA('/m2-ch-listar-choferes');
       },
       (err) => {
         l.dismiss();
-        this.servG.fun_Mensaje('Error al guardar', 'danger');
+        if (err.status === 409) { // Asumiendo backend retorna 409 para duplicado
+          this.servG.fun_Mensaje('No se puede ingresar un chofer con una cédula ya existente', 'danger');
+        } else {
+          this.servG.fun_Mensaje('Error al guardar: ' + err.message, 'danger');
+        }
       }
     );
   }

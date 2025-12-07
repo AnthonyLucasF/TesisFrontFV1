@@ -1,3 +1,4 @@
+// src/app/m2-vh-registrar-vehiculo/m2-vh-registrar-vehiculo.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -69,7 +70,7 @@ export class M2VhRegistrarVehiculoPage implements OnInit {
       this.servG.fun_Mensaje('Tipo requerido', 'warning');
       return;
     }
-    if (!this.objVehiculo.vehiculo_capacidad.trim()) {
+    if (!this.objVehiculo.vehiculo_capacidad && this.objVehiculo.vehiculo_capacidad !== 0) {
       this.servG.fun_Mensaje('Capacidad requerida', 'warning');
       return;
     }
@@ -84,7 +85,11 @@ export class M2VhRegistrarVehiculoPage implements OnInit {
       },
       (err) => {
         l.dismiss();
-        this.servG.fun_Mensaje('Error al guardar', 'danger');
+        if (err.status === 409) { // Asumiendo backend retorna 409 para duplicado
+          this.servG.fun_Mensaje('No se puede ingresar un vehículo con una placa ya existente', 'danger');
+        } else {
+          this.servG.fun_Mensaje('Error al guardar: ' + err.message, 'danger');
+        }
       }
     );
   }

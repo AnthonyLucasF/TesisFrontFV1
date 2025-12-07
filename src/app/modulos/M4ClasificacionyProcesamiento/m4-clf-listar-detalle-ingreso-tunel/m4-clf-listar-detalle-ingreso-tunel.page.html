@@ -1,162 +1,144 @@
-<!-- <ion-header>
-  <ion-toolbar color="primary">
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
-    </ion-buttons>
-    <ion-title>Detalle de Ingreso ID: {{ objIngreso.clasificacion_id }}</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="fondo">
-  <ion-card class="detalle-card">
-    <ion-card-header>
-      <ion-card-title>Código: {{ objIngreso.clasificacion_codigo }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-label>Lote: {{ objIngreso.lote_codigo }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Proveedor: {{ objIngreso.proveedor_nombre }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Tipo: {{ objIngreso.tipo_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Clase: {{ objIngreso.clase_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Color: {{ objIngreso.color_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Corte: {{ objIngreso.corte_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Talla: {{ objIngreso.talla_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Peso: {{ objIngreso.peso_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Glaseo: {{ objIngreso.glaseo_cantidad }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Presentación: {{ objIngreso.presentacion_descripcion }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label># Cajas: {{ objIngreso.clasificacion_n_cajas }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Libras Netas: {{ objIngreso.clasificacion_libras_netas }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Total: {{ objIngreso.clasificacion_total }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Rendimiento: {{ objIngreso.clasificacion_rendimiento }}%</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Coche: {{ objIngreso.coche_descripcion }} (Estado: {{ objIngreso.coche_estado }})</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Orden: {{ objIngreso.orden_codigo }} (Estado: {{ objIngreso.orden_estado }})</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Sobrante (lb): {{ objIngreso.sobrantes_lb }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Basura (lb): {{ objIngreso.basura_lb }}</ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-label>Observaciones: {{ objIngreso.clasificacion_observaciones }}</ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-  <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
-  <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
-  <ion-button expand="block" color="success" (click)="generarLiquidacion()">Generar Liquidación</ion-button>
-</ion-content> -->
-
-
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-listar-detalle-ingreso-tunel/m4-clf-listar-detalle-ingreso-tunel.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+      <ion-back-button
+        [defaultHref]="tipo && loteId ? '/m4-clf-listadogeneral-ingreso-tunel-'+tipo+'/'+loteId : '/m4-clf-listadogeneral-ingreso-tunel'"></ion-back-button>
     </ion-buttons>
-    <ion-title>Detalle de Ingreso ID: {{ objIngreso.ingresotunel_id }}</ion-title>
+    <ion-title>Detalle Ingreso {{ objIngreso.coche_descripcion }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="fondo">
-  <ion-card>
+<ion-content class="fondo" fullscreen="true">
+
+  <!-- Card resumen con Totales y Rendimiento -->
+  <ion-card class="pendientes-card">
     <ion-card-header>
-      Código: {{ objIngreso.ingresotunel_codigo }}
+      <ion-card-title>Resumen</ion-card-title>
     </ion-card-header>
+    <ion-card-content>
+      <p><strong># Cajas:</strong> {{ objIngreso.ingresotunel_n_cajas }}</p>
+      <p><strong>Libras Netas:</strong> {{ objIngreso.ingresotunel_libras_netas }}</p>
+      <p><strong>Subtotal:</strong> {{ subtotal | number:'1.2-2' }}</p>
+      <p><strong>Total:</strong> {{ total | number:'1.2-2' }} lbs</p>
+      <p><strong>Sobrante:</strong> {{ objIngreso.ingresotunel_sobrante | number:'1.2-2' }}</p>
+      <p><strong>Basura:</strong> {{ objIngreso.ingresotunel_basura | number:'1.2-2' }}</p>
+      <p><strong>Rendimiento:</strong> {{ rendimiento | number:'1.2-2' }}%</p>
+    </ion-card-content>
   </ion-card>
 
-  <ion-list>
-    <ion-item>
-      <ion-label>Lote: {{ objIngreso.lote_codigo }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Proveedor: {{ objIngreso.proveedor_nombre }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Tipo: {{ objIngreso.tipo_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Clase: {{ objIngreso.clase_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Color: {{ objIngreso.color_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Corte: {{ objIngreso.corte_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Talla: {{ objIngreso.talla_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Peso: {{ objIngreso.peso_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Glaseo: {{ objIngreso.glaseo_cantidad }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Presentación: {{ objIngreso.presentacion_descripcion }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label># Cajas: {{ objIngreso.ingresotunel_n_cajas }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Libras Netas: {{ objIngreso.ingresotunel_libras_netas }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Total: {{ objIngreso.ingresotunel_total }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Rendimiento: {{ objIngreso.ingresotunel_rendimiento }}%</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Coche: {{ objIngreso.coche_descripcion }} (Estado: {{ objIngreso.coche_estado }})</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Orden: {{ objIngreso.orden_codigo }} (Estado: {{ objIngreso.orden_estado }})</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Sobrante (lb): {{ objIngreso.ingresotunel_sobrante }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Basura (lb): {{ objIngreso.ingresotunel_basura }}</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Observaciones: {{ objIngreso.ingresotunel_observaciones }}</ion-label>
-    </ion-item>
-  </ion-list>
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="general"><ion-icon name="information-circle-outline"></ion-icon> General</ion-tab-button>
+      <ion-tab-button tab="empaque"><ion-icon name="cube-outline"></ion-icon> Empaque</ion-tab-button>
+      <ion-tab-button tab="coche"><ion-icon name="car-sport-outline"></ion-icon> Coche</ion-tab-button>
+      <ion-tab-button tab="sobrante"><ion-icon name="trash-outline"></ion-icon> Sobrante/Basura</ion-tab-button>
+    </ion-tab-bar>
+
+    <!-- Tab General -->
+    <ion-tab tab="general">
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Lote</ion-label>
+            <ion-note slot="end">{{ objIngreso.lote_codigo }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Proveedor</ion-label>
+            <ion-note slot="end">{{ objIngreso.proveedor_nombre }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Clase</ion-label>
+            <ion-note slot="end">{{ objIngreso.clase_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Color</ion-label>
+            <ion-note slot="end">{{ objIngreso.color_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Usuario</ion-label>
+            <ion-note slot="end">{{ objIngreso.usuario_nombre }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Grupo</ion-label>
+            <ion-note slot="end">{{ objIngreso.grupo_nombre }}</ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-tab>
+
+    <!-- Tab Empaque -->
+    <ion-tab tab="empaque">
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Tipo Camarón</ion-label>
+            <ion-note slot="end">{{ objIngreso.tipo_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Corte</ion-label>
+            <ion-note slot="end">{{ objIngreso.corte_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Talla</ion-label>
+            <ion-note slot="end">{{ objIngreso.talla_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Peso</ion-label>
+            <ion-note slot="end">{{ objIngreso.peso_descripcion }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Glaseo</ion-label>
+            <ion-note slot="end">{{ objIngreso.glaseo_cantidad }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Presentación</ion-label>
+            <ion-note slot="end">{{ objIngreso.presentacion_descripcion }}</ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-tab>
+
+    <!-- Tab Coche -->
+    <ion-tab tab="coche">
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Coche</ion-label>
+            <ion-note slot="end">{{ objIngreso.coche_descripcion }} (Estado: {{ objIngreso.coche_estado }})</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Fecha</ion-label>
+            <ion-note slot="end">{{ objIngreso.ingresotunel_fecha | date:'dd/MM/yyyy HH:mm' }}</ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-tab>
+
+    <!-- Tab Sobrante/Basura -->
+    <ion-tab tab="sobrante">
+      <ion-content class="tab-content" scrollY="true">
+        <ion-list>
+          <ion-item>
+            <ion-label>Sobrante</ion-label>
+            <ion-note slot="end">{{ objIngreso.ingresotunel_sobrante | number:'1.2-2' }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Basura</ion-label>
+            <ion-note slot="end">{{ objIngreso.ingresotunel_basura | number:'1.2-2' }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Observaciones</ion-label>
+            <ion-note slot="end">{{ objIngreso.ingresotunel_observaciones }}</ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-tab>
+
+  </ion-tabs>
 
   <ion-button expand="block" color="primary" (click)="editar()">Editar</ion-button>
   <ion-button expand="block" color="danger" (click)="eliminar()">Eliminar</ion-button>
   <ion-button expand="block" color="secondary" (click)="generarLiquidacion()">Generar Liquidación</ion-button>
+
 </ion-content>

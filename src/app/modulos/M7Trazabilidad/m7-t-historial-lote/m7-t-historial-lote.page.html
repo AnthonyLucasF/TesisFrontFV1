@@ -1,0 +1,110 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Trazabilidad del Lote</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <ion-card class="card-buscar">
+    <ion-card-header>
+      <ion-card-title>Buscar Lote</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-searchbar
+        debounce="300"
+        type="text"
+        [(ngModel)]="codigo"
+        placeholder="Ingrese Código del Lote (ej: C-XXXX-XXXX)"
+        (ionInput)="buscarCodigo($event)">
+      </ion-searchbar>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="data" class="card-resumen">
+    <ion-card-header>
+      <ion-card-title>Resumen del Lote</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <div class="fila">
+        <div><b>Código:</b> {{ resumen.codigo }}</div>
+        <div><b>Proveedor:</b> {{ resumen.proveedor }}</div>
+      </div>
+
+      <div class="fila">
+        <div><b>Chofer:</b> {{ resumen.chofer }}</div>
+        <div><b>Fecha Ingreso:</b> {{ resumen.fecha | date:'short' }}</div>
+      </div>
+
+      <div class="fila">
+        <div><b>Libras:</b> {{ resumen.libras }}</div>
+        <div><b>Peso Promedio:</b> {{ resumen.peso_promedio }}</div>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="data" class="card-timeline">
+    <ion-card-header>
+      <ion-card-title>Etapas del Proceso</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-accordion-group expand="inset">
+
+        <ion-accordion *ngFor="let e of etapas">
+          <ion-item slot="header">
+            <ion-label>
+              <ion-icon [name]="e.icon" class="icon-etapa"></ion-icon>
+              {{ e.nombre }} ({{ e.cantidad }})
+            </ion-label>
+          </ion-item>
+
+          <ion-list slot="content">
+
+            <ion-item
+              *ngFor="let x of e.data"
+              [routerLink]="['/m7-info']"
+              [queryParams]="{
+                etapa: e.nombre,
+                data: json(x)
+              }">
+
+              <ion-label>
+                <b>ID:</b>
+                {{
+                  x.lote_id ??
+                  x.c_calidad_id ??
+                  x.clasificacion_id ??
+                  x.descabezado_id ??
+                  x.pelado_id ??
+                  x.ingresotunel_id ??
+                  x.masterizado_id ??
+                  x.liquidacion_id ??
+                  'N/A'
+                }}
+                <br />
+                <small>Ver Detalle</small>
+              </ion-label>
+
+            </ion-item>
+
+          </ion-list>
+
+        </ion-accordion>
+
+      </ion-accordion-group>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+ -->

@@ -1,3 +1,4 @@
+// src/app/loginxd/loginxd.page.ts (ajustes ligeros: agregar validación básica y animación en login)
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,20 +17,19 @@ import { AnimationController } from '@ionic/angular';
 })
 export class LoginxdPage implements OnInit {
 
-username = '';
+  username = '';
   password = '';
-  showPassword = false; // Nueva variable para toggle
+  showPassword = false;
 
   constructor(
     private servG: GeneralService,
-    private animationCtrl: AnimationController // Para animaciones
+    private animationCtrl: AnimationController
   ) {}
 
   ngOnInit() {
-    this.animateLoginForm(); // Animación de entrada al cargar
+    this.animateLoginForm();
   }
 
-  // Función toggle para mostrar/ocultar contraseña con animación
   togglePassword() {
     this.showPassword = !this.showPassword;
     const eyeIcon = document.querySelector('#eye-icon');
@@ -37,34 +37,37 @@ username = '';
       const animation = this.animationCtrl.create()
         .addElement(eyeIcon)
         .duration(300)
-        .fromTo('transform', 'rotate(0deg)', 'rotate(180deg)') // Animación de rotación
-        .fromTo('opacity', 1, 0.5) // Fade sutil
+        .fromTo('transform', 'rotate(0deg)', 'rotate(180deg)')
+        .fromTo('opacity', 1, 0.5)
         .fromTo('opacity', 0.5, 1);
       animation.play();
     }
   }
 
-  // Animación de fade-in para el formulario (dinámico y premium)
   animateLoginForm() {
     const formElement = document.querySelector('.login-card');
     if (formElement) {
       const animation = this.animationCtrl.create()
         .addElement(formElement)
         .duration(800)
-        .fromTo('opacity', 0, 1) // Fade-in
-        .fromTo('transform', 'translateY(50px)', 'translateY(0)') // Slide-up
+        .fromTo('opacity', 0, 1)
+        .fromTo('transform', 'translateY(50px)', 'translateY(0)')
         .easing('ease-out');
       animation.play();
     }
   }
 
   login() {
+    if (!this.username || !this.password) {
+      this.servG.fun_Mensaje('Por favor, ingrese usuario y contraseña.', 'danger');
+      return;
+    }
+
     if (this.servG.login(this.username, this.password)) {
       this.servG.irAPagina('/principal');
     } else {
-      this.servG.fun_Mensaje('Usuario o Password incorrectos. Consulte en gerencia.', 'danger'); // Usamos toast en vez de alert para premium
+      this.servG.fun_Mensaje('Usuario o Password incorrectos. Consulte en gerencia.', 'danger');
     }
-    // Limpiar campos
     this.username = '';
     this.password = '';
   }

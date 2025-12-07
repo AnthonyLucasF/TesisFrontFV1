@@ -1,9 +1,8 @@
-@import "src/theme/variables.scss";
-
+/* src/app/m2-l-listar-lotes/m2-l-listar-lotes.page.scss */
 .fondo {
   --background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   background-size: 200% 200%;
-  animation: fondoMovimiento 20s ease-in-out infinite;
+  animation: fondoMovimiento 20s ease infinite;
   padding: 16px;
 }
 
@@ -13,7 +12,7 @@
   100% { background-position: 0% 50%; }
 }
 
-.nav-toolbar {
+ion-toolbar {
   --background: var(--glass-bg);
   margin: 8px 16px;
   border-radius: 12px;
@@ -23,7 +22,7 @@
 }
 
 ion-button[fill="clear"] {
-  --color: var(--text-color);
+  --color: var(--text-primary);
   font-weight: 600;
   transition: color 0.3s ease;
 }
@@ -38,7 +37,7 @@ ion-button[fill="clear"]:hover {
   --box-shadow: 0 2px 6px var(--shadow-color);
   margin: 16px auto;
   max-width: 800px;
-  --placeholder-color: var(--neutral-color);
+  --placeholder-color: #ffffff; /* Cambio: Placeholder a blanco */
 }
 
 ion-list {
@@ -62,7 +61,7 @@ ion-item:hover {
 
 ion-label {
   font-weight: 600;
-  color: var(--text-color);
+  color: var(--text-primary);
   white-space: pre-wrap;
 }
 

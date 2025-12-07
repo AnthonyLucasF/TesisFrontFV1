@@ -44,7 +44,7 @@ export class RegistrarMasterizadoPage implements OnInit {
 
   constructor(
     public servG: GeneralService,
-    private servMasterizado: MasterizadoService,
+    //private servMasterizado: MasterizadoService,
     private servLotes: LotesService,
     private servClasificacion: ClasificacionService,
     private servUsuarios: UsuariosService,
@@ -174,7 +174,7 @@ export class RegistrarMasterizadoPage implements OnInit {
 
 
   async cargarMasterizadoPorId() {
-    const l = await this.loading.create({ message: 'Cargando datos...' });
+/*     const l = await this.loading.create({ message: 'Cargando datos...' });
     await l.present();
 
     this.servMasterizado.fun_MasterizadoxId(this.id).subscribe(
@@ -186,7 +186,7 @@ export class RegistrarMasterizadoPage implements OnInit {
         l.dismiss();
         this.servG.fun_Mensaje("Error al cargar el registro", "danger");
       }
-    );
+    ); */
   }
 
   async Grabar() {
@@ -216,14 +216,14 @@ export class RegistrarMasterizadoPage implements OnInit {
     }
 
     try {
-      const response = await this.servMasterizado.GrabarMasterizado(this.objMasterizado).toPromise();
+/*       const response = await this.servMasterizado.GrabarMasterizado(this.objMasterizado).toPromise();
       const id = response.id || this.objMasterizado.masterizado_id;
       const masterizadoEmitido = { ...this.objMasterizado, masterizado_id: id };
 
       this.socketService.emit(this.id === 0 ? 'masterizado_nuevo' : 'masterizado_actualizado', masterizadoEmitido);
 
       this.servG.fun_Mensaje("Masterizado guardado con éxito");
-      this.servG.irA('/mostrar-masterizado');
+      this.servG.irA('/mostrar-masterizado'); */
     } catch (error) {
       this.servG.fun_Mensaje("Error al guardar el masterizado", "danger");
       console.error(error);

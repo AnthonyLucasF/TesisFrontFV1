@@ -1,3 +1,4 @@
+<!-- src/app/m2-ch-registrar-chofer/m2-ch-registrar-chofer.page.html (sin cambios) -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
@@ -7,33 +8,11 @@
   </ion-toolbar>
 </ion-header>
 
-<!-- <ion-content class="fondo">
-  <ion-list>
-    <ion-item>
-      <ion-label position="floating">Cédula</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_cedula"></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Nombre</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_nombre"></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Licencia</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_licencia"></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Teléfono</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_telefono"></ion-input>
-    </ion-item>
-  </ion-list>
-  <ion-button expand="block" (click)="Grabar()">Grabar</ion-button>
-</ion-content> -->
-
 <ion-content class="fondo">
   <ion-list>
     <ion-item>
       <ion-label position="floating">Cédula</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_cedula"></ion-input>
+      <ion-input [(ngModel)]="objChofer.chofer_cedula" maxlength="13"></ion-input>
     </ion-item>
     <ion-item>
       <ion-label position="floating">Nombre</ion-label>
@@ -41,11 +20,11 @@
     </ion-item>
     <ion-item>
       <ion-label position="floating">Licencia</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_licencia"></ion-input>
+      <ion-input [(ngModel)]="objChofer.chofer_licencia" maxlength="25"></ion-input>
     </ion-item>
     <ion-item>
       <ion-label position="floating">Teléfono</ion-label>
-      <ion-input [(ngModel)]="objChofer.chofer_telefono"></ion-input>
+      <ion-input [(ngModel)]="objChofer.chofer_telefono" maxlength="15"></ion-input>
     </ion-item>
     <ion-item>
       <ion-label>Vehículo</ion-label>

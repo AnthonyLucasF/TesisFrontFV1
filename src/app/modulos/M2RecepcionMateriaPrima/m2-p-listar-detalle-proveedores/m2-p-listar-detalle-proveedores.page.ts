@@ -1,3 +1,4 @@
+// src/app/m2-p-listar-detalle-proveedores/m2-p-listar-detalle-proveedores.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -16,7 +17,7 @@ import { LoadingController, AlertController } from '@ionic/angular';
 })
 export class M2PListarDetalleProveedoresPage implements OnInit {
 
-objProveedor: any = {
+  objProveedor: any = {
     proveedor_id: 0,
     proveedor_ruc: '',
     proveedor_codigo: '',
@@ -32,7 +33,7 @@ objProveedor: any = {
     private route: ActivatedRoute,
     private loading: LoadingController,
     private alert: AlertController
-  ) {}
+  ) { }
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
@@ -87,5 +88,4 @@ objProveedor: any = {
     });
     await alert.present();
   }
-
 }

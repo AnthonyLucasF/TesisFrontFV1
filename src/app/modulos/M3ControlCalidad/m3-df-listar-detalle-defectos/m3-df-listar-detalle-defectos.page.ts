@@ -1,3 +1,4 @@
+// src/app/m3-df-listar-detalle-defectos/m3-df-listar-detalle-defectos.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -6,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/servicios/general.service';
 import { DefectosService } from 'src/app/servicios/defectos.service';
 import { LoadingController, AlertController } from '@ionic/angular';
+import { SocketService } from 'src/app/servicios/socket.service';
 
 @Component({
   selector: 'app-m3-df-listar-detalle-defectos',
@@ -59,10 +61,15 @@ export class M3DfListarDetalleDefectosPage implements OnInit {
     private servDefectos: DefectosService,
     private route: ActivatedRoute,
     private loading: LoadingController,
-    private alert: AlertController
+    private alert: AlertController,
+    private socketService: SocketService
   ) { }
 
   ngOnInit() {
+    this.socketService.listen('defecto_actualizado').subscribe(() => this.cargarDetalle(this.route.snapshot.params['id']));
+  }
+
+  ionViewWillEnter() {
     const id = this.route.snapshot.params['id'];
     this.cargarDetalle(id);
   }
@@ -90,7 +97,7 @@ export class M3DfListarDetalleDefectosPage implements OnInit {
   async eliminar() {
     const alert = await this.alert.create({
       header: 'Confirmar',
-      message: `¿Eliminar defecto ID ${this.objDefecto.defectos_id}?`,
+      message: `¿Eliminar defecto código ${this.objDefecto.defectos_codigo}?`,
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
         {
@@ -101,6 +108,7 @@ export class M3DfListarDetalleDefectosPage implements OnInit {
             this.servDefectos.Defectos_Borrar(this.objDefecto.defectos_id).subscribe(
               () => {
                 l.dismiss();
+                this.socketService.emit('defecto_eliminado', { defectos_id: this.objDefecto.defectos_id });
                 this.servG.fun_Mensaje('Eliminado con éxito');
                 this.servG.irA('/m3-df-listar-defectos');
               },

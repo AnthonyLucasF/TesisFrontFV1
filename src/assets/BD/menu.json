@@ -94,7 +94,7 @@
             {
                 "descripcion": "Ingreso de Túnel",
                 "icono": "enter-outline",
-                "url": "/m4-clf-listar-ingreso-tunel",
+                "url": "/m4-clf-listadogeneral-ingreso-tunel",
                 "rol": "ClasificacionyProcesamiento"
             },
             {
@@ -132,10 +132,16 @@
                     {
                         "descripcion": "Liquidación (Cola)",
                         "icono": "receipt-outline",
-                        "url": "/m4-lqd-c-listar-liquidacioncola'",
+                        "url": "/m4-lqd-c-listar-liquidacioncola",
                         "rol": "ClasificacionyProcesamiento"
                     }
                 ]
+            },
+            {
+                "descripcion": "Trazabilidad Lotes",
+                "icono": "trail-sign-outline",
+                "url": "/m7-t-listado-general-historial",
+                "rol": "ClasificacionyProcesamiento"
             }
         ]
     },
@@ -174,13 +180,13 @@
                     {
                         "descripcion": "Liquidación de entero",
                         "icono": "receipt-outline",
-                        "url": "/liquidaciones-enteros",
+                        "url": "/m4-lqd-e-listar-liquidacionentero",
                         "rol": "Gerencia"
                     },
                     {
                         "descripcion": "Liquidación de cola",
                         "icono": "receipt-outline",
-                        "url": "/liquidaciones-colas",
+                        "url": "/m4-lqd-c-listar-liquidacioncola",
                         "rol": "Gerencia"
                     }
                 ]
@@ -188,7 +194,13 @@
             {
                 "descripcion": "Trazabilidad Lotes",
                 "icono": "trail-sign-outline",
-                "url": "/trazabilidad",
+                "url": "/m7-t-listado-general-historial",
+                "rol": "Gerencia"
+            },
+            {
+                "descripcion": "Reportes y Estadística",
+                "icono": "trending-up-outline",
+                "url": "/m7-r-listar-reporte",
                 "rol": "Gerencia"
             }
         ]
@@ -216,25 +228,25 @@
     {
         "descripcion": "Información",
         "icono": "information-circle-outline",
-        "url": "/pantallavacia",
+        "url": "/m3info",
         "rol": "ControlCalidad"
     },
     {
         "descripcion": "Información",
         "icono": "information-circle-outline",
-        "url": "/pantallavacia",
+        "url": "/m4info",
         "rol": "ClasificacionyProcesamiento"
     },
     {
         "descripcion": "Información",
         "icono": "information-circle-outline",
-        "url": "/pantallavacia",
+        "url": "/m5info",
         "rol": "Masterizado"
     },
     {
         "descripcion": "Información",
         "icono": "information-circle-outline",
-        "url": "/pantallavacia",
+        "url": "/m6info",
         "rol": "Gerencia"
     },
     {

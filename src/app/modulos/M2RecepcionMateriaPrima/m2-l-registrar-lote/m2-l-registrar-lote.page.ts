@@ -1,3 +1,4 @@
+// src/app/m2-l-registrar-lote/m2-l-registrar-lote.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -30,8 +31,9 @@ export class M2LRegistrarLotePage implements OnInit {
   public listaChoferes: any[] = [];
   public listaUsuarios: any[] = [];
   public listaProveedores: any[] = [];
+  vehiculoSeleccionado: any = null;
 
-objLote: any = {
+  objLote: any = {
     lote_id: 0,
     tipo_id: 0,
     vehiculo_id: 0,
@@ -53,8 +55,6 @@ objLote: any = {
     usuario_id: 0
   };
 
-  vehiculoSeleccionado: string = ''; // Para show placa read-only
-
   constructor(
     public servG: GeneralService,
     private servLotes: LotesService,
@@ -71,7 +71,7 @@ objLote: any = {
   }
 
   ngOnInit() {
-    this.cargarListas(); // Carga listas al init
+    this.cargarListas();
   }
 
   ionViewWillEnter() {
@@ -102,18 +102,15 @@ objLote: any = {
       () => this.servG.fun_Mensaje('Error al cargar choferes', 'danger')
     );
 
-    // Carga usuarios (comenté filtro para debug – descomenta si BD tiene roles correctos)
+    // Carga usuarios (responsables)
     this.servUsuarios.fun_listarUsuarios().subscribe(
       (res: any) => {
-        console.log("Usuarios crudos de API:", res); // Debug: ve qué retorna API
-        this.listaUsuarios = res; // Sin filtro para test – lista todos
-        // this.listaUsuarios = res.filter((u: any) => u.usuario_rol === 'RecepcionMateriaPrima'); // Filtro original
-        console.log("Usuarios cargados (post-filtro):", this.listaUsuarios); // Debug
+        this.listaUsuarios = res;
         if (this.listaUsuarios.length === 0) {
-          this.servG.fun_Mensaje('No hay usuarios responsables. Revisa BD o API (rol "RecepcionMateriaPrima").', 'danger');
+          this.servG.fun_Mensaje('No hay usuarios responsables', 'danger');
         }
       },
-      () => this.servG.fun_Mensaje('Error al cargar usuarios – chequea conexión/API', 'danger')
+      () => this.servG.fun_Mensaje('Error al cargar usuarios', 'danger')
     );
 
     // Carga proveedores
@@ -128,10 +125,10 @@ objLote: any = {
   async cargarLote() {
     const l = await this.loading.create({ message: 'Cargando...' });
     l.present();
-    this.servLotes.fun_LotesxId(this.id).subscribe( // Corregí typo: servLotes (no servLotes en constructor, pero consistente)
+    this.servLotes.fun_LotesxId(this.id).subscribe(
       (res: any) => {
         this.objLote = res;
-        // Ajusta hora si incluye 'T'
+        this.onChoferChange();
         if (this.objLote.lote_hora_ingreso.includes('T')) {
           this.objLote.lote_hora_ingreso = this.objLote.lote_hora_ingreso.split('T')[1];
         }
@@ -143,6 +140,19 @@ objLote: any = {
         this.servG.irA('/m2-l-listar-lotes');
       }
     );
+  }
+
+  onChoferChange() {
+    if (this.objLote.chofer_id > 0) {
+      this.servChoferes.fun_ChoferesxId(this.objLote.chofer_id).subscribe(
+        (chofer: any) => {
+          this.vehiculoSeleccionado = { vehiculo_placa: chofer.vehiculo_placa || 'N/A' };
+        },
+        err => console.error('Error fetching vehículo:', err)
+      );
+    } else {
+      this.vehiculoSeleccionado = null;
+    }
   }
 
   autoFillVehiculo() {
@@ -157,7 +167,6 @@ objLote: any = {
   }
 
   async Grabar() {
-    // Validaciones completas – expandí basándome en contexto/ILote (todos obligatorios)
     if (!this.objLote.lote_codigo.trim()) {
       this.servG.fun_Mensaje("Código de lote requerido", 'warning');
       return;
@@ -166,10 +175,6 @@ objLote: any = {
       this.servG.fun_Mensaje("Tipo de camarón requerido", 'warning');
       return;
     }
-    /*     if (this.objLote.vehiculo_id <= 0) {
-          this.servG.fun_Mensaje("Vehículo requerido", 'warning');
-          return;
-        } */
     if (this.objLote.vehiculo_id <= 0) {
       this.servG.fun_Mensaje('Vehículo requerido (selecciona chofer)', 'warning');
       return;
@@ -206,7 +211,6 @@ objLote: any = {
       this.servG.fun_Mensaje("Responsable requerido", 'warning');
       return;
     }
-    // Campos opcionales como bines, gavetas, sacos, observaciones – no valido, pero puedes agregar si mandatory
 
     const l = await this.loading.create({ message: 'Guardando...' });
     l.present();
@@ -214,7 +218,6 @@ objLote: any = {
       (res: any) => {
         l.dismiss();
         this.servG.fun_Mensaje('Guardado con éxito');
-        // Emit WS
         if (this.id === 0) {
           this.socketService.emit('nuevo_lote', { ...this.objLote, lote_id: res.lote_id });
         } else {

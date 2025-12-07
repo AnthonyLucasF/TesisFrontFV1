@@ -1,3 +1,4 @@
+/* src/app/m4-clf-listar-ingreso-tunel/m4-clf-listar-ingreso-tunel.page.scss */
 @import "src/theme/variables.scss";
 
 .fondo {
@@ -5,21 +6,13 @@
   background-size: 200% 200%;
   animation: fondoMovimiento 20s ease-in-out infinite;
   padding: 16px;
+  overflow-y: auto;
 }
 
 @keyframes fondoMovimiento {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
-}
-
-.search-bar {
-  --background: var(--glass-bg);
-  --border-radius: 12px;
-  --box-shadow: 0 2px 6px var(--shadow-color);
-  margin: 16px auto;
-  max-width: 800px;
-  --placeholder-color: var(--neutral-color);
 }
 
 ion-list {
@@ -43,39 +36,12 @@ ion-item:hover {
 
 ion-label {
   font-weight: 600;
-  color: var(--text-color);
+  color: var(--text-primary);
   white-space: pre-wrap;
-}
-
-.no-data {
-  text-align: center;
-  font-size: 16px;
-  color: var(--neutral-color);
-  margin: 20px auto;
-  max-width: 800px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.no-data ion-icon {
-  font-size: 24px;
-  color: var(--accent-color);
-}
-
-ion-button {
-  --background: var(--accent-color);
-  --border-radius: 12px;
-  --color: #FFFFFF;
 }
 
 @media (min-width: 768px) {
   ion-list {
-    max-width: 80%;
-  }
-
-  .search-bar {
     max-width: 80%;
   }
 }

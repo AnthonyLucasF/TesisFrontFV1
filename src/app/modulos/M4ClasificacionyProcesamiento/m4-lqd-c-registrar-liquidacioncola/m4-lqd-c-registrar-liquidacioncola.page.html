@@ -1,13 +1,32 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>M4-Lqd-C-registrar-liquidacioncola</ion-title>
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-lqd-c-registrar-liquidacioncola/m4-lqd-c-registrar-liquidacioncola.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-lqd-c-listar-detalle-liquidacioncola/{{ id }}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Editar Liquidación Cola</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">M4-Lqd-C-registrar-liquidacioncola</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="fondo">
+  <ion-list>
+    <ion-item>
+      <ion-label>Lote ID</ion-label>
+      <ion-input type="number" [(ngModel)]="objLiquidacion.lote_id"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Rendimiento (%)</ion-label>
+      <ion-input type="number" [(ngModel)]="objLiquidacion.liquidacion_rendimiento"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Basura (lb)</ion-label>
+      <ion-input type="number" [(ngModel)]="objLiquidacion.liquidacion_basura"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Total Empacado (lb)</ion-label>
+      <ion-input type="number" [(ngModel)]="objLiquidacion.liquidacion_total_empacado"></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="Grabar()">Guardar Cambios</ion-button>
 </ion-content>

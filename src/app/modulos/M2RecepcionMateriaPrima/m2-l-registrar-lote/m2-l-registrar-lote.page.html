@@ -1,3 +1,4 @@
+<!-- src/app/m2-l-registrar-lote/m2-l-registrar-lote.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
@@ -11,7 +12,7 @@
   <ion-list>
     <ion-item>
       <ion-label position="floating">Código Lote</ion-label>
-      <ion-input [(ngModel)]="objLote.lote_codigo"></ion-input>
+      <ion-input [(ngModel)]="objLote.lote_codigo" maxlength="20"></ion-input>
     </ion-item>
     <ion-item>
       <ion-label>Responsable</ion-label>
@@ -44,29 +45,15 @@
     </ion-item>
     <ion-item>
       <ion-label>Chofer</ion-label>
-      <ion-select [(ngModel)]="objLote.chofer_id" (ionChange)="autoFillVehiculo()">
+      <ion-select [(ngModel)]="objLote.chofer_id" (ionChange)="onChoferChange()">
         <ion-select-option *ngFor="let chofer of listaChoferes" [value]="chofer.chofer_id">{{ chofer.chofer_nombre
           }}</ion-select-option>
       </ion-select>
     </ion-item>
     <ion-item>
-      <ion-label>Vehículo</ion-label>
-      <ion-input [(ngModel)]="vehiculoSeleccionado" readonly></ion-input>
+      <ion-label>Vehículo: {{ vehiculoSeleccionado ? vehiculoSeleccionado.vehiculo_placa : 'Seleccione chofer'
+        }}</ion-label>
     </ion-item>
-    <!--     <ion-item>
-      <ion-label>Chofer</ion-label>
-      <ion-select [(ngModel)]="objLote.chofer_id" (ionChange)="onChoferChange($event)">
-        <ion-select-option *ngFor="let chofer of listaChoferes" [value]="chofer.chofer_id">{{ chofer.chofer_nombre
-          }}</ion-select-option>
-      </ion-select>
-    </ion-item>
-    <ion-item>
-      <ion-label>Vehículo</ion-label>
-      <ion-select [(ngModel)]="objLote.vehiculo_id" [disabled]="true"> Deshabilitado
-        <ion-select-option *ngFor="let vehiculo of listaVehiculos" [value]="vehiculo.vehiculo_id">{{
-          vehiculo.vehiculo_placa }}</ion-select-option>
-      </ion-select>
-    </ion-item> -->
     <ion-item>
       <ion-label position="floating">Libras Remitidas</ion-label>
       <ion-input type="number" [(ngModel)]="objLote.lote_libras_remitidas"></ion-input>

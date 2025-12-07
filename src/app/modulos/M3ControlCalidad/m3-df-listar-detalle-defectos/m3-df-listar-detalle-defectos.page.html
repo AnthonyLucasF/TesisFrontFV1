@@ -1,10 +1,10 @@
+<!-- src/app/m3-df-listar-detalle-defectos/m3-df-listar-detalle-defectos.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/m3-df-listar-defectos"></ion-back-button>
     </ion-buttons>
-    <!-- <ion-title>Detalle de Defecto ID: {{ objDefecto.defectos_id }}</ion-title> -->
-    <ion-title>Código: {{ objDefecto.defectos_codigo || 'Sin código' }}</ion-title>
+    <ion-title>Código: {{ objDefecto.lote_codigo || 'Sin código' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -38,7 +38,7 @@
           <ion-label><strong>Lote:</strong> {{ objDefecto.lote_codigo || 'Ninguno' }}</ion-label>
         </ion-item>
         <ion-item>
-          <ion-label><strong>Proveedor:</strong> {{ objDefecto.proveedor_nombre || 'Ninguno' }}</ion-label>
+          <ion-label><strong>Proveedor:</strong> {{ objDefecto.lote_proveedor_nombre || 'Ninguno' }}</ion-label>
         </ion-item>
         <ion-item>
           <ion-label><strong>Libras Remitidas:</strong> {{ objDefecto.lote_libras_remitidas || 0 }} lbs</ion-label>

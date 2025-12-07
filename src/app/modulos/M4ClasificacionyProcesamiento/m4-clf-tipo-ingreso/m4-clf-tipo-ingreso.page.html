@@ -1,0 +1,60 @@
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-tipo-ingreso/m4-clf-tipo-ingreso.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m4-clf-listadogeneral-ingreso-tunel"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Seleccionar Tipo de Ingreso para Lote {{ loteCodigo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <ion-card class="summary-card">
+    <ion-card-header>
+      <ion-card-title>Resumen Lote {{ loteCodigo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Libras Remitidas: {{ librasRemitidas | number:'1.2-2' }} lbs<br>
+      Libras Procesadas: {{ librasProcesadas | number:'1.2-2' }} lbs<br>
+      Rendimiento: {{ rendimiento | number:'1.2-2' }} %
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="6">
+        <ion-card (click)="seleccionarTipo('entero')">
+          <ion-card-header>
+            <ion-card-title>Entero</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Registrar ingreso para camarón entero.<br>
+            Total Procesado Entero: {{ librasProcesadasEntero | number:'1.2-2' }} lbs
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-card (click)="seleccionarTipo('cola')">
+          <ion-card-header>
+            <ion-card-title>Cola</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Registrar ingreso para camarón cola.<br>
+            Total Procesado Cola: {{ librasProcesadasCola | number:'1.2-2' }} lbs
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-card (click)="verBasura()">
+          <ion-card-header>
+            <ion-card-title>Basura</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Suma de basura de ingresos entero.<br>
+            Total Basura: {{ totalBasura | number:'1.2-2' }} lbs
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

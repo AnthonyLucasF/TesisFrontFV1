@@ -1,3 +1,4 @@
+// src/app/principal/principal.page.ts (ajustes ligeros: agregar carga de menu al init)
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +25,9 @@ export class PrincipalPage implements OnInit {
   ) { }
 
   ngOnInit() {
+    // Carga adicional si necesario, e.g., verificar login
+    if (!this.servG.usuarioLogueado) {
+      this.servG.irAPagina('/loginxd');
+    }
   }
-
-
 }

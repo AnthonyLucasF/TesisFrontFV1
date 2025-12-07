@@ -5,8 +5,9 @@
 export const environment = {
   production: false,
 
-  apiUrl: 'http://localhost:3001/api',
-  /* apiUrl: 'https://api-tesis-nv1.onrender.com/api/', */
+  //apiUrl: 'http://localhost:3001/api',
+  apiUrl: 'https://tesisbackfv1-2.onrender.com/api/',
+  //apiUrl: 'https://aHR0cHM6Ly90ZXNpc2JhY2tmdjEtMi5vbnJlbmRlcjMuY29t.onrender.com/api/',
 };
 
 /*

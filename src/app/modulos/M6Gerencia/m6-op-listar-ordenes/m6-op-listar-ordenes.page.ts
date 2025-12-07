@@ -1,3 +1,4 @@
+// src/app/m6-op-listar-ordenes/m6-op-listar-ordenes.page.ts
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -38,56 +39,53 @@ export class M6OPListarOrdenesPage implements OnInit {
     this.cargarOrdenes();
   }
 
-/*   async cargarOrdenes() {
+  async cargarOrdenes() {
     const l = await this.loading.create({ message: 'Cargando...' });
     l.present();
     this.servOrdenes.fun_listarOrdenes().subscribe(
       (res: any) => {
-        if (!this.showAll) {
-          this.listaOrdenes = res.slice(-1); // Mostrar último
-        } else {
-          this.listaOrdenes = res; // Mostrar todos
-        }
-        // Ordenar por talla_descripcion ASC
-        this.listaOrdenes.sort((a, b) => a.talla_descripcion.localeCompare(b.talla_descripcion));
+        console.log('Órdenes cargadas:', res); // Log para depuración
+        this.listaOrdenes = res.sort((a: any, b: any) => {
+          const tallaA = a.talla_descripcion || ''; // Manejar null
+          const tallaB = b.talla_descripcion || '';
+          return tallaA.localeCompare(tallaB);
+        });
+        if (!this.showAll && res.length > 0) this.listaOrdenes = [res[res.length - 1]];
         this.filtrar({ target: { value: this.query } });
         l.dismiss();
       },
       (err) => {
-        l.dismiss();
-        this.servG.fun_Mensaje('Error al cargar órdenes', 'danger');
-      }
-    );
-  } */
-
-    async cargarOrdenes() {
-    const l = await this.loading.create({ message: 'Cargando...' });
-    l.present();
-    this.servOrdenes.fun_listarOrdenes().subscribe(
-      (res: any) => {
-        this.listaOrdenes = res.sort((a: any, b: any) => a.talla_descripcion.localeCompare(b.talla_descripcion)); // Sort ASC talla
-        if (!this.showAll && res.length > 0) this.listaOrdenes = [res[res.length - 1]]; // Último if not all
-        this.filtrar({ target: { value: this.query } });
-        l.dismiss();
-      },
-      (err) => {
+        console.error('Error al cargar órdenes:', err); // Log para depuración
         l.dismiss();
         this.servG.fun_Mensaje('Error al cargar órdenes', 'danger');
       }
     );
   }
+
+  /*   filtrar(event: any) {
+      this.query = event.target.value.toLowerCase();
+      this.listaFiltrada = this.listaOrdenes.filter(o => {
+        const codigo = o.orden_codigo || ''; // Manejar null
+        return codigo.toLowerCase().includes(this.query);
+      });
+    } */
 
   filtrar(event: any) {
     this.query = event.target.value.toLowerCase();
-    this.listaFiltrada = this.listaOrdenes.filter(o =>
-      o.orden_codigo.toLowerCase().includes(this.query)
-    );
+
+    this.listaFiltrada = this.listaOrdenes.filter(o => {
+      const micro = o.orden_microlote?.toLowerCase() || '';
+      const lote = o.orden_lote_cliente?.toLowerCase() || '';
+      const talla = o.talla_descripcion?.toLowerCase() || '';
+
+      return (
+        micro.includes(this.query) ||
+        lote.includes(this.query) ||
+        talla.includes(this.query)
+      );
+    });
   }
 
-  mostrarTodas() {
-    this.query = '';
-    this.listaFiltrada = [...this.listaOrdenes];
-  }
 
   verDetalle(id: number) {
     this.servG.irA(`/m6-op-listar-detalles-ordenes/${id}`);

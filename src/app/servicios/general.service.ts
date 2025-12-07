@@ -1,3 +1,4 @@
+// src/app/servicios/general.service.ts (ajustes ligeros: mejorar login con localStorage para persistencia)
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
@@ -12,13 +13,8 @@ import { ToastController } from '@ionic/angular';
 })
 export class GeneralService {
 
-  public URLAPI: string = "http://localhost:3001/api/"; //OJO: Antes 3001
-  public URLSERV: string = "http://localhost:3001";
-
-/*   public URLAPI: string = "https://api-tesis-nv1.onrender.com/api/";
-  public URLSERV: string = "https://api-tesis-nv1..com/"; */
-
-  /* usuarios:any[]=[]; */
+  public URLAPI: string = "https://tesisbackfv1-2.onrender.com/api/";
+  public URLSERV: string = "https://tesisbackfv1-2.onrender.com";
 
   usuarios: IPersona[] = [];
   usuarioLogueado!: IPersona;
@@ -29,13 +25,20 @@ export class GeneralService {
     private toast: ToastController
   ) {
     this.cargarUsuarios();
+    this.cargarUsuarioLogueado(); // Cargar de localStorage si existe
+  }
+
+  private cargarUsuarioLogueado() {
+    const storedUser = localStorage.getItem('usuarioLogueado');
+    if (storedUser) {
+      this.usuarioLogueado = JSON.parse(storedUser);
+    }
   }
 
   irA(url: string) {
     this.router.navigateByUrl(url);
   }
 
-  //funcion emite mensaje
   async fun_Mensaje(texto: string, tipo: string = 'success') {
     let t = await this.toast.create({
       message: texto,
@@ -58,21 +61,32 @@ export class GeneralService {
     );
     if (encontrado) {
       this.usuarioLogueado = encontrado;
+      localStorage.setItem('usuarioLogueado', JSON.stringify(encontrado)); // Persistir
       return true;
     }
     return false;
   }
 
+  logout() {
+    this.usuarioLogueado = undefined!;
+    localStorage.removeItem('usuarioLogueado');
+    this.irAPagina('/loginxd');
+  }
+
   get_menu() {
     let url = "assets/BD/menu.json";
-    //return this.http.get(url);
     return this.http.get<IMenuItem[]>(url);
   }
   irAPagina(url: any) {
-    //permite navegar a otra página
     (document.activeElement as HTMLElement)?.blur();
     this.router.navigateByUrl(url);
   }
 
-
+  getUsuarioLogueado(): IPersona | null {
+  const stored = localStorage.getItem('usuarioLogueado');
+  if (stored) {
+    this.usuarioLogueado = JSON.parse(stored);
+  }
+  return this.usuarioLogueado || null;
+}
 }

@@ -29,7 +29,7 @@ export class MostrarMasterizadoPage implements OnInit {
     private loading: LoadingController,
     private servLotes: LotesService,
     private servClasificacion: ClasificacionService,
-    private servMasterizado: MasterizadoService,
+    //private servMasterizado: MasterizadoService,
     private alert: AlertController,
     private toastCtrl: ToastController
   ) { }
@@ -41,7 +41,7 @@ export class MostrarMasterizadoPage implements OnInit {
   }
 
   async cargarLotes() {
-    const loading = await this.loading.create({ message: 'Cargando masterizados...' });
+/*     const loading = await this.loading.create({ message: 'Cargando masterizados...' });
     await loading.present();
 
     try {
@@ -75,7 +75,7 @@ export class MostrarMasterizadoPage implements OnInit {
       this.servG.fun_Mensaje("Error al cargar los lotes con masterizado", 'danger');
     } finally {
       loading.dismiss();
-    }
+    } */
   }
 
   fun_irAMasterizadosPorLote(lote_id: number) {

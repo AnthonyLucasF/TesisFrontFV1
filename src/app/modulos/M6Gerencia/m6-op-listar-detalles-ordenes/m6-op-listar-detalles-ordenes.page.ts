@@ -33,7 +33,8 @@ export class M6OPListarDetallesOrdenesPage implements OnInit {
     talla_id: 0,
     talla_descripcion: '',
     orden_estado: 'pendiente',
-    orden_libras_pendientes: 0
+    orden_libras_pendientes: 0,
+    orden_libras_sobrantes: 0   // ⭐ NUEVO
   };
 
   constructor(

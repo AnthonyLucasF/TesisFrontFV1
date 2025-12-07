@@ -1,21 +1,43 @@
+<!-- src/app/modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-cola/m4-clf-listadogeneral-ingreso-tunel-cola.page.html -->
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/m4-clf-listar-ingreso-tunel"></ion-back-button>
+      <ion-back-button defaultHref="/m4-clf-tipo-ingreso/{{ loteId }}"></ion-back-button>
     </ion-buttons>
-    <ion-title>Ingresos Cola para Lote {{ lote_codigo }}</ion-title>
+    <ion-title>Ingresos Túnel - Cola ({{ loteCodigo }})</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="fondo">
-  <ion-searchbar placeholder="Buscar coche..." (ionInput)="filtrar($event)" class="search-bar"></ion-searchbar>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Resumen</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Total procesado:</strong> {{ totalProcesado | number:'1.2-2' }} lb</p>
+      <p><strong>Rendimiento:</strong> {{ rendimiento | number:'1.2-2' }}%</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-searchbar placeholder="Buscar por coche..." (ionInput)="filtrar($event)">
+  </ion-searchbar>
+
   <ion-list>
-    <ion-item *ngFor="let coche of listaFiltrada" (click)="verDetalle(coche.ingresotunel_id)">
+    <ion-item *ngFor="let ing of listaFiltrada" (click)="verDetalle(ing.ingresotunel_id)">
       <ion-label>
-        Código: {{ coche.ingresotunel_codigo }}<br>
-        Talla: {{ coche.talla_descripcion }}<br>
-        Rendimiento: {{ coche.ingresotunel_rendimiento }}%
+        <strong>Coche:</strong> {{ ing.coche_descripcion }}<br>
+        <strong>Talla:</strong> {{ ing.talla_descripcion }}<br>
+        <strong>Peso:</strong> {{ ing.peso_descripcion }}<br>
+        <strong>Total:</strong> {{ ing.ingresotunel_total }} lb
       </ion-label>
     </ion-item>
   </ion-list>
+
+  <ion-button expand="block" color="success" (click)="generarLiquidacion()" [disabled]="listaIngresos.length === 0">
+    Generar Liquidación Cola
+  </ion-button>
+
+  <ion-button expand="block" color="medium" (click)="irALiquidaciones()">
+    Ver Liquidaciones Cola
+  </ion-button>
 </ion-content>

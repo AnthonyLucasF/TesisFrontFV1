@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/m7-r-listar-reporte"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+
+  <ion-button expand="block" color="secondary" (click)="generatePDF()">
+    Generar PDF
+  </ion-button>
+
+  <div class="card-glass">
+    <h2 class="titulo">{{ titulo }}</h2>
+    <p class="sub">Tipo: {{ tipo }}</p>
+  </div>
+
+  <!-- GRÁFICO -->
+  <div id="chartContainer" class="chart-box">
+    <canvas id="grafico" width="400" height="300"></canvas>
+  </div>
+
+  <!-- KPIs -->
+  <ion-card *ngIf="kpi && (kpi | keyvalue).length > 0">
+    <ion-card-header>
+      <ion-card-title>Indicadores</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngFor="let k of (kpi | keyvalue)">
+        <strong>{{ (k.key + '') | uppercase }}:</strong>
+        {{ k.value !== null && k.value !== undefined ? k.value : '-' }}
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- TABLA -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Detalle</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <table class="tabla">
+        <tr>
+          <th>Lote / Proveedor</th>
+          <th>Valor</th>
+        </tr>
+
+        <tr *ngFor="let r of data">
+          <td>{{ r.label }}</td>
+          <td>{{ r.valor }}</td>
+        </tr>
+      </table>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

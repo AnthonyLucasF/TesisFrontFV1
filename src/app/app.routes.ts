@@ -388,7 +388,7 @@ export const routes: Routes = [
     loadComponent: () => import('./modulos/M3ControlCalidad/m3-cc-registrar-controlcalidad/m3-cc-registrar-controlcalidad.page').then(m => m.M3CcRegistrarControlcalidadPage)
   },
 
-  //Módulo 4
+  // Módulo 4 - Clasificación y Procesamiento - Primera Versión
   {
     path: 'm4info',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4info/m4info.page').then(m => m.M4infoPage)
@@ -398,65 +398,30 @@ export const routes: Routes = [
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel/m4-clf-listadogeneral-ingreso-tunel.page').then(m => m.M4ClfListadogeneralIngresoTunelPage)
   },
   {
-    path: 'm4-clf-listadogeneral-ingreso-tunel/:lote_id', //Revisar
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel/m4-clf-listadogeneral-ingreso-tunel.page').then(m => m.M4ClfListadogeneralIngresoTunelPage)
+    path: 'm4-clf-tipo-ingreso/:id',
+    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-tipo-ingreso/m4-clf-tipo-ingreso.page').then(m => m.M4ClfTipoIngresoPage)
   },
   {
-    path: 'm4-clf-listadogeneral-ingreso-tunel-cola',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-cola/m4-clf-listadogeneral-ingreso-tunel-cola.page').then(m => m.M4ClfListadogeneralIngresoTunelColaPage)
-  },
-  {
-    path: 'm4-clf-listadogeneral-ingreso-tunel-cola:lote_id', //Revisar
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-cola/m4-clf-listadogeneral-ingreso-tunel-cola.page').then(m => m.M4ClfListadogeneralIngresoTunelColaPage)
-  },
-  {
-    path: 'm4-clf-listadogeneral-ingreso-tunel-entero',
+    path: 'm4-clf-listadogeneral-ingreso-tunel-entero/:id',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-entero/m4-clf-listadogeneral-ingreso-tunel-entero.page').then(m => m.M4ClfListadogeneralIngresoTunelEnteroPage)
   },
   {
-    path: 'm4-clf-listadogeneral-ingreso-tunel-entero:lote_id', //Revisar
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-entero/m4-clf-listadogeneral-ingreso-tunel-entero.page').then(m => m.M4ClfListadogeneralIngresoTunelEnteroPage)
-  },
-  {
-    path: 'm4-clf-listar-ingreso-tunel',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listar-ingreso-tunel/m4-clf-listar-ingreso-tunel.page').then(m => m.M4ClfListarIngresoTunelPage)
-  },
-  {
-    path: 'm4-clf-listar-ingreso-tunel:lote_id', //Revisar
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listar-ingreso-tunel/m4-clf-listar-ingreso-tunel.page').then(m => m.M4ClfListarIngresoTunelPage)
+    path: 'm4-clf-listadogeneral-ingreso-tunel-cola/:id',
+    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listadogeneral-ingreso-tunel-cola/m4-clf-listadogeneral-ingreso-tunel-cola.page').then(m => m.M4ClfListadogeneralIngresoTunelColaPage)
   },
   {
     path: 'm4-clf-listar-detalle-ingreso-tunel/:id',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-listar-detalle-ingreso-tunel/m4-clf-listar-detalle-ingreso-tunel.page').then(m => m.M4ClfListarDetalleIngresoTunelPage)
   },
   {
-    path: 'm4-clf-registrar-ingreso-tunel/:id',
+    path: 'm4-clf-registrar-ingreso-tunel',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-registrar-ingreso-tunel/m4-clf-registrar-ingreso-tunel.page').then(m => m.M4ClfRegistrarIngresoTunelPage)
   },
   {
-    path: 'm4-va-listar-descabezado',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-listar-descabezado/m4-va-listar-descabezado.page').then(m => m.M4VAListarDescabezadoPage)
+    path: 'm4-clf-registrar-ingreso-tunel/:id',
+    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-clf-registrar-ingreso-tunel/m4-clf-registrar-ingreso-tunel.page').then(m => m.M4ClfRegistrarIngresoTunelPage)
   },
-  {
-    path: 'm4-va-listar-detalle-descabezado/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-listar-detalle-descabezado/m4-va-listar-detalle-descabezado.page').then(m => m.M4VAListarDetalleDescabezadoPage)
-  },
-  {
-    path: 'm4-va-registrar-descabezado/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-registrar-descabezado/m4-va-registrar-descabezado.page').then(m => m.M4VARegistrarDescabezadoPage)
-  },
-  {
-    path: 'm4-va-listar-pelado',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-listar-pelado/m4-va-listar-pelado.page').then(m => m.M4VAListarPeladoPage)
-  },
-  {
-    path: 'm4-va-listar-detalle-pelado/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-listar-detalle-pelado/m4-va-listar-detalle-pelado.page').then(m => m.M4VAListarDetallePeladoPage)
-  },
-  {
-    path: 'm4-va-registrar-pelado/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-va-registrar-pelado/m4-va-registrar-pelado.page').then(m => m.M4VARegistrarPeladoPage)
-  },
+  // Liquidaciones
   {
     path: 'm4-lqd-c-listar-liquidacioncola',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-c-listar-liquidacioncola/m4-lqd-c-listar-liquidacioncola.page').then(m => m.M4LqdCListarLiquidacioncolaPage)
@@ -466,20 +431,12 @@ export const routes: Routes = [
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-c-listar-detalle-liquidacioncola/m4-lqd-c-listar-detalle-liquidacioncola.page').then(m => m.M4LqdCListarDetalleLiquidacioncolaPage)
   },
   {
-    path: 'm4-lqd-c-registrar-liquidacioncola/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-c-registrar-liquidacioncola/m4-lqd-c-registrar-liquidacioncola.page').then(m => m.M4LqdCRegistrarLiquidacioncolaPage)
-  },
-  {
     path: 'm4-lqd-e-listar-liquidacionentero',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-e-listar-liquidacionentero/m4-lqd-e-listar-liquidacionentero.page').then(m => m.M4LqdEListarLiquidacionenteroPage)
   },
   {
     path: 'm4-lqd-e-listar-detalle-liquidacionentero/:id',
     loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-e-listar-detalle-liquidacionentero/m4-lqd-e-listar-detalle-liquidacionentero.page').then(m => m.M4LqdEListarDetalleLiquidacionenteroPage)
-  },
-  {
-    path: 'm4-lqd-e-registrar-liquidacionentero/:id',
-    loadComponent: () => import('./modulos/M4ClasificacionyProcesamiento/m4-lqd-e-registrar-liquidacionentero/m4-lqd-e-registrar-liquidacionentero.page').then(m => m.M4LqdERegistrarLiquidacionenteroPage)
   },
 
   //Módulo 5
@@ -516,6 +473,40 @@ export const routes: Routes = [
   {
     path: 'm6-op-registrar-orden/:id',
     loadComponent: () => import('./modulos/M6Gerencia/m6-op-registrar-orden/m6-op-registrar-orden.page').then(m => m.M6OPRegistrarOrdenPage)
+  },
+
+  //Módulo 6
+  {
+    path: 'm7-t-historial-lote',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-t-historial-lote/m7-t-historial-lote.page').then(m => m.M7THistorialLotePage)
+  },
+  {
+    path: 'm7-info',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-info/m7-info.page').then(m => m.M7InfoPage)
+  },
+  {
+    path: 'm7-t-listar-historial-lote/:id',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-t-listar-historial-lote/m7-t-listar-historial-lote.page').then(m => m.M7TListarHistorialLotePage)
+  },
+  {
+    path: 'm7-t-listar-detalle-historial-lote/:id',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-t-listar-detalle-historial-lote/m7-t-listar-detalle-historial-lote.page').then(m => m.M7TListarDetalleHistorialLotePage)
+  },
+  {
+    path: 'm7-t-tipo-ingreso',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-t-tipo-ingreso/m7-t-tipo-ingreso.page').then(m => m.M7TTipoIngresoPage)
+  },
+  {
+    path: 'm7-t-listado-general-historial',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-t-listado-general-historial/m7-t-listado-general-historial.page').then(m => m.M7TListadoGeneralHistorialPage)
+  },
+  {
+    path: 'm7-r-listar-reporte',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-r-listar-reporte/m7-r-listar-reporte.page').then( m => m.M7RListarReportePage)
+  },
+  {
+    path: 'm7-r-listar-detalle-reporte/:tipo',
+    loadComponent: () => import('./modulos/M7Trazabilidad/m7-r-listar-detalle-reporte/m7-r-listar-detalle-reporte.page').then( m => m.M7RListarDetalleReportePage)
   },
 
 
